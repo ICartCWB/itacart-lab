@@ -1,0 +1,7 @@
+Family,Objects,Encodings,Objects with more than one blob,Round-trip failures,Refused inputs,Refusals by class/stage
+catalog items,436,"2,180",0,0,0,-
+random polygon,"1,990","9,950",0,0,10,GeoJSONIngestError/: 10
+random multipolygon,299,"1,495",0,0,1,GeoJSONIngestError/: 1
+random line,500,"2,500",0,0,0,-
+random multipoint,300,"1,500",0,0,0,-
+fresh interpreter (PYTHONHASHSEED=4242),40,40,0,0,0,-

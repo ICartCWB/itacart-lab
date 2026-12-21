@@ -1,0 +1,6 @@
+Point,Lon (deg),Lat (deg),Family at Res 13,Angle at Res 13 (deg),Relation (deg),Reach at Res 13 (cm),First-order law (cm),"Reach / side, Res 1","Reach / side, Res 7","Reach / side, Res 13",|Independent - library| at Res 13 (m)
+Sao Paulo (Praca da Se),-46.6329,-23.5509,parallelogram,55.9887,55.9887,0.9753,0.9753,0.9754,0.9753,0.9753,1.0e-12
+Greenwich (Royal Observatory),-0.0015,51.4778,parallelogram,45.0006,45.0006,1.1180,1.1180,1.0538,1.1180,1.1180,1.6e-10
+Equator at 47 W,-47.0000,-0.0001,parallelogram,45.0000,45.0000,1.1180,1.1180,1.1179,1.1180,1.1180,3.0e-11
+"100 W, 35 S",-100.0000,-35.0000,parallelogram,90.0619,90.0619,0.7075,0.7075,0.7079,0.7075,0.7075,2.5e-10
+"160 W, 80 S",-160.0000,-80.0000,parallelogram,150.2566,150.2566,1.4631,1.4631,1.4647,1.4631,1.4631,3.6e-09

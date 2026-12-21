@@ -1,0 +1,3 @@
+Platform,Cells (library),Exact half-open count,"Row cut, parts minus whole","Oblique cut, parts minus whole",Change with +-1 ulp,Equal to 1.2.2
+Linux,"706,758,480","706,758,480",0,0,0,yes
+Windows,"706,758,480","706,758,480",0,0,0,yes

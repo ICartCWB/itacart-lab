@@ -1,0 +1,84 @@
+Polygon,Class,Grid,Resolution,Mean cell (m²),ITACaRT resolutions read,Extrapolated,"ITACaRT time, coarser resolution (s)","ITACaRT time, finer resolution (s)",ITACaRT time at the cell (s),Grid time (s),Ratio (grid ÷ ITACaRT)
+Brazil,Large countries,S2,10,75119398.66,1-2,no,1.90,1.92,1.90,40.7,21.4
+India,Large countries,S2,10,93554778.24,1-2,no,1.42,1.44,1.42,14.9,10.5
+India,Large countries,S2,11,23387904.21,2-3,no,1.44,1.50,1.44,61.4,42.7
+India,Large countries,rHEALPix,7,17773675.09,2-3,no,1.44,1.50,1.44,171,118
+Argentina,Large countries,H3,6,29517685.7,1-2,no,1.06,1.07,1.06,3.93,3.69
+Argentina,Large countries,S2,10,79380217.32,1-2,no,1.06,1.07,1.06,9.17,8.67
+Argentina,Large countries,S2,11,19844423.75,2-3,no,1.07,1.14,1.07,37.7,35.2
+Kazakhstan,Large countries,S2,10,73297793.85,1-2,no,0.989,1.01,0.993,8.38,8.44
+Kazakhstan,Large countries,S2,11,18324892.56,2-3,no,1.01,1.09,1.01,34.4,33.9
+South Africa,Large countries,S2,10,88042434.06,1-2,no,0.560,0.570,0.561,2.27,4.05
+South Africa,Large countries,S2,11,22006582.25,2-3,no,0.570,0.645,0.573,9.24,16.1
+South Africa,Large countries,rHEALPix,7,17773675.08,2-3,no,0.570,0.645,0.578,36.9,63.8
+France,Medium countries,H3,6,34494866.55,1-2,no,0.606,0.618,0.615,0.393,0.639
+Ukraine,Medium countries,H3,6,34697386.23,1-2,no,0.437,0.440,0.439,0.408,0.928
+Ukraine,Medium countries,S2,10,81330066.77,1-2,no,0.437,0.440,0.437,1.14,2.61
+Ukraine,Medium countries,S2,11,20332587.52,2-3,no,0.440,0.477,0.443,4.48,10.1
+Madagascar,Medium countries,rHEALPix,7,17773675.09,2-3,no,0.358,0.381,0.361,17.3,47.9
+Sweden,Medium countries,H3,6,25742167.42,1-2,no,0.428,0.448,0.448,0.366,0.817
+Sweden,Medium countries,S2,10,90025663.76,1-2,no,0.428,0.448,0.429,0.953,2.22
+Sweden,Medium countries,S2,11,22504696.91,2-3,no,0.448,0.452,0.448,3.77,8.42
+Kenya,Medium countries,rHEALPix,7,17773675.09,2-3,no,0.313,0.340,0.316,15.2,48.0
+Uruguay,Medium countries,H3,6,27281085.36,1-2,no,0.155,0.148,0.148,0.0586,0.395
+Uruguay,Medium countries,S2,10,73781981.71,1-2,no,0.155,0.148,0.153,0.239,1.56
+Uruguay,Medium countries,S2,11,18446481.13,2-3,no,0.148,0.165,0.149,0.957,6.41
+Uruguay,Medium countries,S2,13,1152887.923,2-3,no,0.148,0.165,0.164,16.4,100
+Uruguay,Medium countries,rHEALPix,7,17773675.09,2-3,no,0.148,0.165,0.150,3.90,26.1
+Sri Lanka,Small countries,H3,8,796385.1202,3-4,no,0.196,0.204,0.197,0.689,3.49
+Sri Lanka,Small countries,S2,11,23296558.75,2-3,no,0.182,0.196,0.182,0.312,1.71
+Sri Lanka,Small countries,rHEALPix,7,17773675.09,2-3,no,0.182,0.196,0.183,1.56,8.53
+Sri Lanka,Small countries,rHEALPix,9,219428.0875,4-5,no,0.204,0.290,0.207,125,602
+Jamaica,Small countries,rHEALPix,9,219428.0875,4-5,no,0.0702,0.0838,0.0707,24.5,347
+Austria,Small countries,H3,8,728697.4969,3-4,no,0.219,0.217,0.219,1.16,5.32
+Austria,Small countries,S2,13,1066924.374,2-3,no,0.198,0.219,0.219,11.6,52.9
+Austria,Small countries,S2,14,266731.7875,3-4,no,0.219,0.217,0.217,49.1,226
+Austria,Small countries,rHEALPix,7,17773675.09,2-3,no,0.198,0.219,0.200,390,"1,950"
+Estonia,Small countries,H3,6,28399653.58,1-2,no,0.195,0.186,0.187,0.0290,0.155
+Estonia,Small countries,S2,11,23311460.7,2-3,no,0.186,0.199,0.186,0.228,1.23
+Estonia,Small countries,rHEALPix,7,17773675.09,2-3,no,0.186,0.199,0.187,186,992
+Faroe Islands,Small countries,H3,10,11733.03906,4-5,no,0.0804,0.112,0.111,0.166,1.50
+Faroe Islands,Small countries,S2,13,1299265.904,2-3,no,0.0687,0.0783,0.0775,0.198,2.55
+Faroe Islands,Small countries,S2,14,324812.5815,3-4,no,0.0783,0.0804,0.0800,0.694,8.68
+Lesotho,Small countries,H3,8,785683.7431,3-4,no,0.0863,0.0832,0.0858,0.151,1.76
+Lesotho,Small countries,S2,11,21408265.39,2-3,no,0.0739,0.0863,0.0744,0.165,2.22
+Lesotho,Small countries,S2,13,1338023.129,2-3,no,0.0739,0.0863,0.0851,2.48,29.1
+Lesotho,Small countries,S2,14,334506.9211,3-4,no,0.0863,0.0832,0.0838,10.3,123
+Lesotho,Small countries,rHEALPix,7,17773675.09,2-3,no,0.0739,0.0863,0.0751,0.798,10.6
+Lesotho,Small countries,rHEALPix,9,219428.0875,4-5,no,0.0832,0.109,0.0841,63.1,750
+Falkland Islands,Small countries,S2,13,1346445.887,2-3,no,0.228,0.239,0.238,1.47,6.18
+Falkland Islands,Small countries,S2,14,336617.7808,3-4,no,0.239,0.260,0.256,5.77,22.6
+Singapore,Microstates and islands,H3,11,2442.055943,6-7,no,0.0148,0.0132,0.0148,0.238,16.1
+Singapore,Microstates and islands,S2,14,335878.5806,3-4,no,0.00917,0.0100,0.00982,0.143,14.6
+Singapore,Microstates and islands,rHEALPix,9,219428.0875,4-5,no,0.0100,0.0123,0.0101,0.997,98.8
+Singapore,Microstates and islands,rHEALPix,11,2708.988735,5-6,no,0.0123,0.0148,0.0146,76.0,"5,190"
+Malta,Microstates and islands,H3,11,2462.066021,6-7,no,0.0145,0.0189,0.0145,0.149,10.3
+Malta,Microstates and islands,S2,14,310877.3305,3-4,no,0.0102,0.0111,0.0109,0.125,11.4
+Malta,Microstates and islands,rHEALPix,9,219428.0875,4-5,no,0.0111,0.0138,0.0112,0.683,61.1
+Malta,Microstates and islands,rHEALPix,11,2708.988734,5-6,no,0.0138,0.0145,0.0145,52.6,"3,640"
+Monaco,Microstates and islands,H3,11,2152.613956,6-7,no,0.00223,0.00267,0.00225,0.00762,3.39
+Monaco,Microstates and islands,rHEALPix,11,2708.988734,5-6,no,0.00254,0.00223,0.00224,443,"197,000"
+Isle of Man,Microstates and islands,H3,10,13579.87732,4-5,no,0.0128,0.0161,0.0157,0.0575,3.66
+Isle of Man,Microstates and islands,H3,11,1939.983079,6-7,no,0.0206,0.0182,0.0204,0.376,18.4
+Isle of Man,Microstates and islands,S2,14,275940.4204,3-4,no,0.0119,0.0128,0.0127,0.250,19.6
+Isle of Man,Microstates and islands,rHEALPix,9,219428.0875,4-5,no,0.0128,0.0161,0.0129,236,"18,200"
+Nauru,Microstates and islands,H3,10,12017.93528,4-5,no,0.00239,0.00286,0.00283,0.00248,0.876
+Nauru,Microstates and islands,rHEALPix,11,2708.988735,5-6,no,0.00286,0.00260,0.00262,3.68,"1,400"
+Norfolk Island,Microstates and islands,H3,11,2403.188025,6-7,no,0.00516,0.00514,0.00516,0.0190,3.68
+Norfolk Island,Microstates and islands,rHEALPix,11,2708.988734,5-6,no,0.00476,0.00516,0.00514,7.01,"1,360"
+Heard Island and McDonald Islands,Microstates and islands,H3,11,2251.359603,6-7,no,0.0197,0.0189,0.0197,0.214,10.8
+Heard Island and McDonald Islands,Microstates and islands,S2,14,312827.5787,3-4,no,0.0105,0.0180,0.0165,0.179,10.9
+Heard Island and McDonald Islands,Microstates and islands,rHEALPix,9,219428.0875,4-5,no,0.0180,0.0149,0.0179,189,"10,600"
+Lot 12 m2,Lots,S2,30,7.171746208e-05,12-13,yes,0.000608,0.00111,0.00118,18.7,"15,900"
+"Lot 1,200 m2",Lots,H3,15,0.9943215336,9-10,no,0.000724,0.000847,0.000724,0.00173,2.39
+Lot 1.2 ha,Lots,H3,15,0.9737951123,9-10,no,0.00108,0.00137,0.00109,0.0103,9.51
+Lot 1.2 ha,Lots,S2,23,1.253714022,8-9,no,0.000731,0.00108,0.00105,0.865,821
+Lot 1.2 ha,Lots,S2,24,0.3134285062,9-10,no,0.00108,0.00137,0.00132,3.66,"2,780"
+Lot 12 ha,Lots,H3,15,0.854664691,9-10,no,0.000779,0.000811,0.000783,0.254,324
+Lot 12 ha,Lots,S2,20,71.78167341,7-8,no,0.000643,0.000641,0.000643,0.143,223
+Lot 12 ha,Lots,S2,21,17.94541823,8-9,no,0.000641,0.000779,0.000654,0.588,898
+Lot 12 ha,Lots,S2,23,1.121588658,8-9,no,0.000641,0.000779,0.000774,9.99,"12,900"
+Lot 12 ha,Lots,rHEALPix,13,33.44430538,7-8,no,0.000643,0.000641,0.000642,1.45,"2,260"
+Lot 0.9 km2,Lots,H3,13,33.87948432,7-8,no,0.000737,0.000879,0.000845,0.0230,27.2
+Lot 0.9 km2,Lots,S2,20,89.39430564,7-8,no,0.000737,0.000879,0.000747,0.981,"1,310"
+Lot 0.9 km2,Lots,S2,21,22.34857599,8-9,no,0.000879,0.000960,0.000881,3.96,"4,490"

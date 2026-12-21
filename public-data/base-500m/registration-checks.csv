@@ -1,0 +1,8 @@
+Check,Expected,Observed,Passed
+duplicate registration refused,StateRevertError:RecordAlreadyExists,StateRevertError:RecordAlreadyExists,yes
+"same blob, other type and subtype: another recordId","registered, recordId differs","registered, recordId differs",yes
+cross-quadrant blob: registered; 35 B commitment refused,registered; MalformedGeometryBlob:cross-quadrant polygon (MVP),registered; MalformedGeometryBlob:cross-quadrant polygon (MVP),yes
+"catalog items with the same (blob, type, subtype) as an earlier one: refused",6 x StateRevertError:RecordAlreadyExists,6 x StateRevertError:RecordAlreadyExists,yes
+read-back of the 430 registrations without divergence,0 divergences,0 divergences,yes
+"PolygonRegistered events: one per record, blob and tokenId equal","430 seen, 0 mismatched","430 seen, 0 mismatched",yes
+runtime code of the deployed contracts equals the artifacts,all equal,all equal,yes

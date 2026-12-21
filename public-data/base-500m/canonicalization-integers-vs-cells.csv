@@ -1,0 +1,10 @@
+Item,Objects,Visibility,Type,Spellings,"Cells, raw","Cells, canonicalized","Integers, raw","Integers, canonicalized"
+SBMT land parcel,1,public-aerodrome,POLYGON,20,20,1,20,1
+SBGR land parcel,1,public-aerodrome,POLYGON,20,20,1,20,1
+SBMT.HI,1,public-plan,POLYGON,20,20,1,20,1
+SBMT.CON,1,public-plan,POLYGON,20,20,1,20,1
+SBMT.HE,1,public-plan,POLYGON,20,20,1,20,1
+SBCG.HE,1,public-plan,POLYGON,20,20,1,20,1
+"Synthetic contour, 10 km, 256 vertices",1,synthetic,POLYGON,20,20,1,20,1
+"Synthetic contour, uneven spacing (SD 1.5), draw 1",1,synthetic,POLYGON,20,20,1,20,1
+"Restricted objects, together",15,"restricted, together",-,20,7 to 20,1,7 to 20,1

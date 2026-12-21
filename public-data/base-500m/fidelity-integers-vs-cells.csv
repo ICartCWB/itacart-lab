@@ -1,0 +1,7 @@
+Scope,Items,Cell: mean displacement (cm),Cell: max (cm),"Cell reach, max (cm)",Max displacement / reach,Integer: mean (cm),Integer: max (cm),Cell: median |area error| (ppm),Integer: median |area error| (ppm)
+Real data,377,0.414,1.039,1.117,0.995,0.408,0.773,16.14,18.39
+Land parcels,202,0.414,withheld,1.117,0.984,0.408,withheld,42.84,40.24
+Administrative zoning,82,0.421,withheld,0.984,0.984,0.408,withheld,12.04,12.76
+Plan surfaces,92,0.409,withheld,0.980,0.995,0.409,withheld,2.48,2.76
+Synthetic,36,0.415,1.095,1.118,0.996,0.393,0.759,0.15,0.16
+Circles,126,0.416,1.003,1.024,0.996,0.412,0.763,9.83,13.40

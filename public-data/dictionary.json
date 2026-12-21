@@ -1,0 +1,3511 @@
+{
+  "tables": [
+    {
+      "table": "cell-angle-relation",
+      "set": "grid-conformance-geodesics",
+      "file": "grid-conformance-geodesics/cell-angle-relation.csv",
+      "title": "Base angle of the cell against the relation cot θ = 1 − |λ·sin φ|, by resolution.",
+      "row": "one resolution of the grid",
+      "grain": "level",
+      "key": [
+        "Res"
+      ],
+      "columns": [
+        {
+          "name": "Res",
+          "kind": "number"
+        },
+        {
+          "name": "Nominal side",
+          "kind": "text"
+        },
+        {
+          "name": "Cells sampled",
+          "kind": "number"
+        },
+        {
+          "name": "Max |angle - relation| (deg)",
+          "kind": "number"
+        },
+        {
+          "name": "Median (deg)",
+          "kind": "number"
+        },
+        {
+          "name": "Signed form where lon sin(lat) >= 0: max (deg)",
+          "kind": "number"
+        },
+        {
+          "name": "Signed form where lon sin(lat) < 0: max (deg)",
+          "kind": "number"
+        }
+      ],
+      "note": "Angle: the base angle of the parallelogram on the ellipsoid, at the anchor of the cell, between the parallel and the side that the shear displaces. Relation: θ = arccot(1 − u), with u = |λ·sin φ| and λ and φ of the anchor in radians. Cells: the parallelograms that hold 405 points (400 random points with a fixed seed, within 85° of the equator, in the four quadrants, and five reference points), at every resolution. The relation is of first order in the side of the cell, so what is left falls with the side until it meets the rounding of the angle at resolution 13. Signed form: the same relation without the absolute value; it holds only where λ·sin φ ≥ 0."
+    },
+    {
+      "table": "cell-area-by-level",
+      "set": "grid-conformance-geodesics",
+      "file": "grid-conformance-geodesics/cell-area-by-level.csv",
+      "title": "Area of the equal-area cells on the ellipsoid against the nominal area, by resolution.",
+      "row": "one resolution of the grid",
+      "grain": "level",
+      "key": [
+        "Res"
+      ],
+      "columns": [
+        {
+          "name": "Res",
+          "kind": "number"
+        },
+        {
+          "name": "Nominal side",
+          "kind": "text"
+        },
+        {
+          "name": "Cells sampled",
+          "kind": "number"
+        },
+        {
+          "name": "of which triangles",
+          "kind": "number"
+        },
+        {
+          "name": "Effective / nominal - 1 (package)",
+          "kind": "number"
+        },
+        {
+          "name": "GeographicLib: max rel. deviation",
+          "kind": "number"
+        },
+        {
+          "name": "GeographicLib: max abs. deviation (m2)",
+          "kind": "number"
+        },
+        {
+          "name": "LAEA: max rel. deviation",
+          "kind": "number"
+        },
+        {
+          "name": "Max corner offset, PROJ x package (nm)",
+          "kind": "number"
+        }
+      ],
+      "note": "Cells that hold the sample points (11 latitudes, from 0.05° to 89°, by 5 longitudes by 4 quadrants, the column of the prime meridian and two points of the extension zones): parallelograms and prime-meridian triangles, the two equal-area families. Measured apart from the library: corners taken to the parallels plane with PROJ, sides cut into segments of at most 10 m on that plane, points taken back, area on the ellipsoid with GeographicLib and, as a second measure, the planar area in a Lambert azimuthal equal-area projection (LAEA) centered on the cell. The polygon area of GeographicLib has an absolute floor of a few times 10⁻⁵ m², so from resolution 7 down its relative deviation measures that floor, not the cell. Last column: the projection of PROJ against the plane of the library, at the corners."
+    },
+    {
+      "table": "cell-shape-extremes",
+      "set": "grid-conformance-geodesics",
+      "file": "grid-conformance-geodesics/cell-shape-extremes.csv",
+      "title": "Extremes of the reach and of the base angle at resolution 13, for parallelograms.",
+      "row": "one extreme of one measure",
+      "grain": "position",
+      "key": [
+        "Metric",
+        "Extreme"
+      ],
+      "columns": [
+        {
+          "name": "Metric",
+          "kind": "text"
+        },
+        {
+          "name": "Extreme",
+          "kind": "text"
+        },
+        {
+          "name": "Value",
+          "kind": "number"
+        },
+        {
+          "name": "Found in",
+          "kind": "text"
+        },
+        {
+          "name": "Lon (deg)",
+          "kind": "number"
+        },
+        {
+          "name": "Lat (deg)",
+          "kind": "number"
+        },
+        {
+          "name": "Quadrant",
+          "kind": "text"
+        },
+        {
+          "name": "Extension zone",
+          "kind": "text"
+        }
+      ],
+      "note": "Over the one-degree lattice of the globe and three searches: the square cells (u = 1), the polar rows beside the antimeridian and the far edge of the Chukotka extension zone. Reach: from the center of the cell to its farthest corner, on the ellipsoid. Longitudes past 180° belong to the extension zones."
+    },
+    {
+      "table": "cell-reference-points",
+      "set": "grid-conformance-geodesics",
+      "file": "grid-conformance-geodesics/cell-reference-points.csv",
+      "title": "Base angle and reach of the cell at reference points.",
+      "row": "one public place or grid position",
+      "grain": "position",
+      "key": [
+        "Point"
+      ],
+      "columns": [
+        {
+          "name": "Point",
+          "kind": "text"
+        },
+        {
+          "name": "Lon (deg)",
+          "kind": "number"
+        },
+        {
+          "name": "Lat (deg)",
+          "kind": "number"
+        },
+        {
+          "name": "Family at Res 13",
+          "kind": "text"
+        },
+        {
+          "name": "Angle at Res 13 (deg)",
+          "kind": "number"
+        },
+        {
+          "name": "Relation (deg)",
+          "kind": "number"
+        },
+        {
+          "name": "Reach at Res 13 (cm)",
+          "kind": "number"
+        },
+        {
+          "name": "First-order law (cm)",
+          "kind": "number"
+        },
+        {
+          "name": "Reach / side, Res 1",
+          "kind": "number"
+        },
+        {
+          "name": "Reach / side, Res 7",
+          "kind": "number"
+        },
+        {
+          "name": "Reach / side, Res 13",
+          "kind": "number"
+        },
+        {
+          "name": "|Independent - library| at Res 13 (m)",
+          "kind": "number"
+        }
+      ],
+      "note": "Reach: the geodesic distance on WGS84 from the center of the cell to its farthest corner. Independent reach: the center on the plane taken back with PROJ, distances with GeographicLib. First-order law: l·max(√(1 + u²)/2, √((1 − u/2)² + 1/4)), with u = |λ·sin φ| at the center and l the side. Greenwich: the Royal Observatory, 0.0015° west of the prime meridian; at resolution 1 it lies in the prime-meridian triangle."
+    },
+    {
+      "table": "conformance-declared-vs-measured",
+      "set": "grid-conformance-geodesics",
+      "file": "grid-conformance-geodesics/conformance-declared-vs-measured.csv",
+      "title": "What the library declares about its conformance, checked against measurements.",
+      "row": "one claim of the self-assessment",
+      "grain": "check",
+      "key": [
+        "Requirement",
+        "Claim"
+      ],
+      "columns": [
+        {
+          "name": "Requirement",
+          "kind": "text"
+        },
+        {
+          "name": "Claim",
+          "kind": "text"
+        },
+        {
+          "name": "Declared",
+          "kind": "text"
+        },
+        {
+          "name": "Measured",
+          "kind": "text"
+        },
+        {
+          "name": "Source",
+          "kind": "text"
+        },
+        {
+          "name": "Agrees",
+          "kind": "text"
+        }
+      ],
+      "note": "Declared: the justifications in the self-assessment of the library (itacart.conformance(), version 1.2.0) for the requirements of OGC Topic 21. Measured: the cells sampled for the table cell-area-by-level, the nominal areas of the installed package and one live call. A check of the self-assessment, not a conformance test."
+    },
+    {
+      "table": "geodesic-accuracy",
+      "set": "grid-conformance-geodesics",
+      "file": "grid-conformance-geodesics/geodesic-accuracy.csv",
+      "title": "Vincenty solutions of itacart against GeographicLib, on WGS84.",
+      "row": "one family of point pairs",
+      "grain": "check",
+      "key": [
+        "Pairs"
+      ],
+      "columns": [
+        {
+          "name": "Pairs",
+          "kind": "text"
+        },
+        {
+          "name": "Count",
+          "kind": "number"
+        },
+        {
+          "name": "Inverse converged",
+          "kind": "number"
+        },
+        {
+          "name": "Distance (m)",
+          "kind": "text"
+        },
+        {
+          "name": "Inverse: max |distance error| (m)",
+          "kind": "number"
+        },
+        {
+          "name": "Inverse: max relative error",
+          "kind": "number"
+        },
+        {
+          "name": "Inverse: max azimuth error x distance (m)",
+          "kind": "number"
+        },
+        {
+          "name": "Direct: max position error (m)",
+          "kind": "number"
+        }
+      ],
+      "note": "Pairs drawn with a fixed seed: short (1 cm to 1 km), long (100 km to 15,000 km), high latitude (80° to 89.99°, 1 m to 1,000 km), across the antimeridian (1 m to 500 km) and near-antipodal (0.0001° to 1° from the antipode). Inverse: distance, and the error of the first azimuth turned into an offset at the far end. Direct: the position reached with the azimuth and the distance of GeographicLib. Vincenty's iteration may not converge near the antipode; there itacart raises an error instead of returning a value, and the errors are over the pairs that converged."
+    },
+    {
+      "table": "cell-reach-map",
+      "set": "grid-conformance-geodesics",
+      "file": "grid-conformance-geodesics/cell-reach-map.csv",
+      "title": "Base angle and reach of the level-13 cell over the globe, on a one-degree lattice.",
+      "row": "one position of the lattice",
+      "grain": "position",
+      "key": [
+        "Lon (deg)",
+        "Lat (deg)"
+      ],
+      "columns": [
+        {
+          "name": "Lon (deg)",
+          "kind": "number"
+        },
+        {
+          "name": "Lat (deg)",
+          "kind": "number"
+        },
+        {
+          "name": "Quadrant",
+          "kind": "text"
+        },
+        {
+          "name": "Family",
+          "kind": "text"
+        },
+        {
+          "name": "Extension zone",
+          "kind": "text"
+        },
+        {
+          "name": "Base angle (deg)",
+          "kind": "number"
+        },
+        {
+          "name": "Reach (cm)",
+          "kind": "number"
+        }
+      ],
+      "note": "One cell of resolution 13 at the center of each one-degree bin. Reach: from the center of the cell to its farthest corner, on the ellipsoid."
+    },
+    {
+      "table": "grid-geodesy-rerun-1-2-2",
+      "set": "token-count-three-versions",
+      "file": "token-count-three-versions/grid-geodesy-rerun-1-2-2.csv",
+      "title": "Results on the grid, the conformance and the geodesics, run again with itacart 1.2.2.",
+      "row": "one result file",
+      "grain": "check",
+      "key": [
+        "Result"
+      ],
+      "columns": [
+        {
+          "name": "Result",
+          "kind": "text"
+        },
+        {
+          "name": "sha256, first run",
+          "kind": "sha256"
+        },
+        {
+          "name": "sha256, run again",
+          "kind": "sha256"
+        },
+        {
+          "name": "Equal",
+          "kind": "text"
+        },
+        {
+          "name": "itacart",
+          "kind": "text"
+        },
+        {
+          "name": "Platform",
+          "kind": "text"
+        }
+      ],
+      "note": "Each result produced with version 1.2.0 was produced again with 1.2.2 and compared byte by byte."
+    },
+    {
+      "table": "test-circle-count",
+      "set": "token-count-three-versions",
+      "file": "token-count-three-versions/test-circle-count.csv",
+      "title": "Test circle: the count of itacart by version and platform.",
+      "row": "one version on one platform",
+      "grain": "check",
+      "key": [
+        "System",
+        "itacart"
+      ],
+      "columns": [
+        {
+          "name": "System",
+          "kind": "text"
+        },
+        {
+          "name": "itacart",
+          "kind": "text"
+        },
+        {
+          "name": "Count",
+          "kind": "number"
+        },
+        {
+          "name": "Count - exact",
+          "kind": "number"
+        },
+        {
+          "name": "Cut along a row: parts - whole",
+          "kind": "number"
+        },
+        {
+          "name": "Oblique cut: parts - whole",
+          "kind": "number"
+        },
+        {
+          "name": "Change after +-1 ulp",
+          "kind": "number"
+        },
+        {
+          "name": "Source",
+          "kind": "text"
+        }
+      ],
+      "note": "The circle: 1,000 vertices on the centers of cells of resolution 13 near 47° W, 22° S, with a radius of 15,000 cells; exact half-open count 706,758,480. The circle was also cut in two along a row of cells and along an oblique line, and its vertices moved by one unit in the last place.",
+      "stated": {
+        "exact count": {
+          "value": "706,758,480",
+          "text": "exact half-open count 706,758,480"
+        },
+        "vertices": {
+          "value": "1,000",
+          "text": "1,000 vertices on the centers of cells of resolution 13 near 47° W, 22° S"
+        }
+      }
+    },
+    {
+      "table": "count-history",
+      "set": "token-count-three-versions",
+      "file": "token-count-three-versions/count-history.csv",
+      "title": "Token counts that each change of version moved, over the catalog.",
+      "row": "one change of version",
+      "grain": "group",
+      "key": [
+        "Change of version"
+      ],
+      "columns": [
+        {
+          "name": "Change of version",
+          "kind": "text"
+        },
+        {
+          "name": "Items",
+          "kind": "number"
+        },
+        {
+          "name": "Count changed",
+          "kind": "number"
+        },
+        {
+          "name": "Sum of changes (cells)",
+          "kind": "number"
+        },
+        {
+          "name": "Smallest to largest change (cells)",
+          "kind": "text"
+        }
+      ],
+      "note": "Cells of 1 cm² at resolution 13, counted from the same blobs. Version 1.2.0 as counted on Linux: its count depended on the platform. Versions 1.2.1 and 1.2.2 give the same number on Linux and on Windows.",
+      "groups": {
+        "column": "Change of version",
+        "count": "Items"
+      }
+    },
+    {
+      "table": "count-by-library-version",
+      "set": "token-count-three-versions",
+      "file": "token-count-three-versions/count-by-library-version.csv",
+      "title": "The token count at resolution 13 in three versions of the library.",
+      "row": "one property of the count",
+      "grain": "check",
+      "key": [
+        "Property"
+      ],
+      "columns": [
+        {
+          "name": "Property",
+          "kind": "text"
+        },
+        {
+          "name": "1.2.0",
+          "kind": "text"
+        },
+        {
+          "name": "1.2.1",
+          "kind": "text"
+        },
+        {
+          "name": "1.2.2",
+          "kind": "text"
+        }
+      ],
+      "note": "The last row compares each version with an exact count in whole numbers, over the 413 areal items of the base."
+    },
+    {
+      "table": "fuji-block-gas-limit",
+      "set": "base-500m",
+      "file": "base-500m/fuji-block-gas-limit.csv",
+      "title": "Gas limit of the blocks of the Fuji test network.",
+      "row": "one block",
+      "grain": "transaction",
+      "key": [
+        "Block"
+      ],
+      "columns": [
+        {
+          "name": "Block",
+          "kind": "number"
+        },
+        {
+          "name": "Timestamp",
+          "kind": "number"
+        },
+        {
+          "name": "Gas limit",
+          "kind": "number"
+        },
+        {
+          "name": "Gas used",
+          "kind": "number"
+        },
+        {
+          "name": "Base fee (wei)",
+          "kind": "number"
+        }
+      ],
+      "note": "Read on 2026-12-16, over 20 blocks in a row: the limit was 32,000,000 in all of them. Timestamps in seconds since 1970, UTC.",
+      "stated": {
+        "block gas limit": {
+          "value": "32,000,000",
+          "text": "the limit was 32,000,000 in all of them"
+        },
+        "blocks read": {
+          "value": "20",
+          "text": "over 20 blocks in a row"
+        },
+        "read on": {
+          "value": "2026-12-16",
+          "text": "Read on 2026-12-16"
+        }
+      }
+    },
+    {
+      "table": "fuji-audit",
+      "set": "base-500m",
+      "file": "base-500m/fuji-audit.csv",
+      "title": "Audit of every Fuji record, recomputed from the bytes read from the network.",
+      "row": "one check",
+      "grain": "check",
+      "key": [
+        "Check"
+      ],
+      "columns": [
+        {
+          "name": "Check",
+          "kind": "text"
+        },
+        {
+          "name": "Windows, as read from Fuji",
+          "kind": "text"
+        },
+        {
+          "name": "Linux, from the same bytes",
+          "kind": "text"
+        }
+      ],
+      "note": "The contract checks neither the declared count nor the densification step: the client refuses another step before it sends anything, and the audit would find a wrong count."
+    },
+    {
+      "table": "fuji-deployment",
+      "set": "base-500m",
+      "file": "base-500m/fuji-deployment.csv",
+      "title": "Contracts of the registry on Fuji (chain id 43113), with a densification step of 500 m.",
+      "row": "one contract",
+      "grain": "contract",
+      "key": [
+        "Contract"
+      ],
+      "columns": [
+        {
+          "name": "Contract",
+          "kind": "text"
+        },
+        {
+          "name": "Address",
+          "kind": "address"
+        },
+        {
+          "name": "Block",
+          "kind": "number"
+        },
+        {
+          "name": "Gas",
+          "kind": "number"
+        },
+        {
+          "name": "Runtime (bytes)",
+          "kind": "number"
+        },
+        {
+          "name": "Transaction (tx hash)",
+          "kind": "tx-hash"
+        }
+      ],
+      "note": "The code read from the network is the one of the compiled artifacts.",
+      "stated": {
+        "chain id": {
+          "value": "43113",
+          "text": "(chain id 43113)"
+        },
+        "code check": {
+          "value": "The code read from the network is the one of the compiled artifacts.",
+          "text": "The code read from the network is the one of the compiled artifacts."
+        }
+      }
+    },
+    {
+      "table": "fuji-fractionation",
+      "set": "base-500m",
+      "file": "base-500m/fuji-fractionation.csv",
+      "title": "Fractionation on Fuji: four public or synthetic property records.",
+      "row": "one property record",
+      "grain": "item",
+      "key": [
+        "Item"
+      ],
+      "columns": [
+        {
+          "name": "Item",
+          "kind": "text"
+        },
+        {
+          "name": "Visibility",
+          "kind": "text"
+        },
+        {
+          "name": "Tokens minted",
+          "kind": "number"
+        },
+        {
+          "name": "Count conserved",
+          "kind": "text"
+        },
+        {
+          "name": "One more token",
+          "kind": "text"
+        },
+        {
+          "name": "Transfer of the title",
+          "kind": "text"
+        },
+        {
+          "name": "Moved to a second account",
+          "kind": "number"
+        }
+      ],
+      "note": "One token is 1 cm². SBMT and SBGR are the land parcels of two aerodromes shared with civil aviation, of public visibility."
+    },
+    {
+      "table": "fuji-gas-parity",
+      "set": "base-500m",
+      "file": "base-500m/fuji-gas-parity.csv",
+      "title": "Every transaction of the Fuji run against its replay on a local chain (Anvil).",
+      "row": "one kind of transaction",
+      "grain": "check",
+      "key": [
+        "Transactions"
+      ],
+      "columns": [
+        {
+          "name": "Transactions",
+          "kind": "text"
+        },
+        {
+          "name": "Number",
+          "kind": "number"
+        },
+        {
+          "name": "Input equal",
+          "kind": "text"
+        },
+        {
+          "name": "Gas equal",
+          "kind": "text"
+        },
+        {
+          "name": "Gas on Fuji",
+          "kind": "number"
+        },
+        {
+          "name": "Gas on Anvil",
+          "kind": "number"
+        },
+        {
+          "name": "Refund on Anvil",
+          "kind": "number"
+        }
+      ],
+      "note": "Two rules of the C-Chain are applied to the replay before comparing. It gives nothing back for the storage a transaction clears, which shows in the closing of the two registrations in stages. And it charges the greater of the gas used and half of the gas limit, which shows in the transactions sent to be refused, with a fixed limit."
+    },
+    {
+      "table": "fuji-registered-sets",
+      "set": "base-500m",
+      "file": "base-500m/fuji-registered-sets.csv",
+      "title": "The public base on Fuji, by set.",
+      "row": "one set of records",
+      "grain": "group",
+      "key": [
+        "Set"
+      ],
+      "columns": [
+        {
+          "name": "Set",
+          "kind": "text"
+        },
+        {
+          "name": "Entries",
+          "kind": "number"
+        },
+        {
+          "name": "Registered",
+          "kind": "number"
+        },
+        {
+          "name": "Repetitions refused",
+          "kind": "number"
+        },
+        {
+          "name": "Bytes",
+          "kind": "number"
+        },
+        {
+          "name": "Median gas",
+          "kind": "number"
+        },
+        {
+          "name": "Gas",
+          "kind": "number"
+        }
+      ],
+      "note": "Public and synthetic items only. In the contours registered in stages, gas is the sum of their transactions.",
+      "groups": {
+        "column": "Set",
+        "count": "Entries",
+        "total": "Total",
+        "public": "all"
+      }
+    },
+    {
+      "table": "fuji-staged-registrations",
+      "set": "base-500m",
+      "file": "base-500m/fuji-staged-registrations.csv",
+      "title": "Contours registered in stages on Fuji.",
+      "row": "one transaction",
+      "grain": "item",
+      "key": [
+        "Contour",
+        "Stage"
+      ],
+      "columns": [
+        {
+          "name": "Contour",
+          "kind": "text"
+        },
+        {
+          "name": "Visibility",
+          "kind": "text"
+        },
+        {
+          "name": "Stage",
+          "kind": "text"
+        },
+        {
+          "name": "Input (bytes)",
+          "kind": "number"
+        },
+        {
+          "name": "Gas",
+          "kind": "number"
+        },
+        {
+          "name": "Of a block",
+          "kind": "number"
+        },
+        {
+          "name": "Block",
+          "kind": "number"
+        },
+        {
+          "name": "Transaction (tx hash)",
+          "kind": "tx-hash"
+        }
+      ],
+      "note": "Two synthetic contours too large for one transaction. Of a block: the gas of the stage over the block gas limit."
+    },
+    {
+      "table": "densification-threshold",
+      "set": "base-500m",
+      "file": "base-500m/densification-threshold.csv",
+      "title": "The densification step: offset of the straight edge, size and gas.",
+      "row": "one measure",
+      "grain": "check",
+      "key": [
+        "Measure"
+      ],
+      "columns": [
+        {
+          "name": "Measure",
+          "kind": "text"
+        },
+        {
+          "name": "1 km",
+          "kind": "number"
+        },
+        {
+          "name": "500 m",
+          "kind": "number"
+        },
+        {
+          "name": "300 m",
+          "kind": "number"
+        }
+      ],
+      "note": "Offset: the distance from the geodesic to the straight edge of the grid plane between two consecutive vertices. Brazil: pieces as long as the step, at every degree of the box from 33.8° S to 5.3° N and from 74.0° W to 34.7° W, in every direction. Gas: the same contracts and accounts with the three steps, on a local chain."
+    },
+    {
+      "table": "token-recount",
+      "set": "base-500m",
+      "file": "base-500m/token-recount.csv",
+      "title": "The base counted again with itacart 1.2.2.",
+      "row": "one check",
+      "grain": "check",
+      "key": [
+        "Check"
+      ],
+      "columns": [
+        {
+          "name": "Check",
+          "kind": "text"
+        },
+        {
+          "name": "Linux",
+          "kind": "text"
+        },
+        {
+          "name": "Windows",
+          "kind": "text"
+        }
+      ],
+      "note": "Each item goes from its source through the pipeline, without cache. Reference: the half-open count of the polygon of cells in whole numbers, written apart from the library."
+    },
+    {
+      "table": "registration-checks",
+      "set": "base-500m",
+      "file": "base-500m/registration-checks.csv",
+      "title": "Checks of the registrations on a local chain (Anvil).",
+      "row": "one check",
+      "grain": "check",
+      "key": [
+        "Check"
+      ],
+      "columns": [
+        {
+          "name": "Check",
+          "kind": "text"
+        },
+        {
+          "name": "Expected",
+          "kind": "text"
+        },
+        {
+          "name": "Observed",
+          "kind": "text"
+        },
+        {
+          "name": "Passed",
+          "kind": "text"
+        }
+      ],
+      "note": "Names such as RecordAlreadyExists are the errors of the contract."
+    },
+    {
+      "table": "gas-models",
+      "set": "base-500m",
+      "file": "base-500m/gas-models.csv",
+      "title": "Gas of a registration by the size of the blob, fitted by least squares.",
+      "row": "one model over one group of records",
+      "grain": "group",
+      "key": [
+        "Records",
+        "Model"
+      ],
+      "columns": [
+        {
+          "name": "Records",
+          "kind": "text"
+        },
+        {
+          "name": "Model",
+          "kind": "text"
+        },
+        {
+          "name": "n",
+          "kind": "number"
+        },
+        {
+          "name": "Fixed part",
+          "kind": "number"
+        },
+        {
+          "name": "Per byte",
+          "kind": "number"
+        },
+        {
+          "name": "Per vertex",
+          "kind": "number"
+        },
+        {
+          "name": "R2",
+          "kind": "number"
+        },
+        {
+          "name": "Mean relative error",
+          "kind": "number"
+        },
+        {
+          "name": "Leave-one-out",
+          "kind": "number"
+        }
+      ],
+      "note": "Base at 500 m, 430 registrations on a local chain (Anvil).",
+      "groups": {
+        "column": "Records",
+        "count": "n"
+      }
+    },
+    {
+      "table": "gas-by-part",
+      "set": "base-500m",
+      "file": "base-500m/gas-by-part.csv",
+      "title": "Where the gas of a registration goes, in mean shares.",
+      "row": "one group of records",
+      "grain": "group",
+      "key": [
+        "Group"
+      ],
+      "columns": [
+        {
+          "name": "Group",
+          "kind": "text"
+        },
+        {
+          "name": "n",
+          "kind": "number"
+        },
+        {
+          "name": "Median gas",
+          "kind": "number"
+        },
+        {
+          "name": "Intrinsic and calldata",
+          "kind": "number"
+        },
+        {
+          "name": "Validation",
+          "kind": "number"
+        },
+        {
+          "name": "Writing of the blob",
+          "kind": "number"
+        },
+        {
+          "name": "Log",
+          "kind": "number"
+        },
+        {
+          "name": "Other",
+          "kind": "number"
+        },
+        {
+          "name": "Validation, median",
+          "kind": "number"
+        },
+        {
+          "name": "Writing, median",
+          "kind": "number"
+        }
+      ],
+      "note": "Other: the storage of the record, the title, the checks, the hashing and the admissibility module.",
+      "groups": {
+        "column": "Group",
+        "count": "n"
+      }
+    },
+    {
+      "table": "vertex-ladder",
+      "set": "base-500m",
+      "file": "base-500m/vertex-ladder.csv",
+      "title": "Contours of the same shape with more vertices: the count on two platforms and the registration.",
+      "row": "one synthetic contour",
+      "grain": "item",
+      "key": [
+        "Vertices"
+      ],
+      "columns": [
+        {
+          "name": "Vertices",
+          "kind": "number"
+        },
+        {
+          "name": "Visibility",
+          "kind": "text"
+        },
+        {
+          "name": "Bytes",
+          "kind": "number"
+        },
+        {
+          "name": "Tokens, Linux",
+          "kind": "number"
+        },
+        {
+          "name": "Tokens, Windows",
+          "kind": "number"
+        },
+        {
+          "name": "Registration",
+          "kind": "text"
+        },
+        {
+          "name": "Transactions",
+          "kind": "number"
+        },
+        {
+          "name": "Gas",
+          "kind": "number"
+        },
+        {
+          "name": "Gas per vertex",
+          "kind": "number"
+        }
+      ],
+      "note": "Perimeter of 10 km, block gas limit of 32,000,000. The client registers in one transaction while the contour fits, and in stages from there on. Every record was read back and audited. Gas as the C-Chain charges it."
+    },
+    {
+      "table": "block-gas-limits",
+      "set": "base-500m",
+      "file": "base-500m/block-gas-limits.csv",
+      "title": "Block gas limits: land parcels that fit and the largest contour of one transaction.",
+      "row": "one block gas limit",
+      "grain": "check",
+      "key": [
+        "Block gas limit"
+      ],
+      "columns": [
+        {
+          "name": "Block gas limit",
+          "kind": "text"
+        },
+        {
+          "name": "Land parcels that fit",
+          "kind": "text"
+        },
+        {
+          "name": "with a margin of 25%",
+          "kind": "text"
+        },
+        {
+          "name": "Largest contour (vertices)",
+          "kind": "number"
+        },
+        {
+          "name": "What binds",
+          "kind": "text"
+        }
+      ],
+      "note": "Contours of the synthetic family with 10 km of perimeter, in one transaction; larger ones are registered in stages (table staged-registration). Size limit of one transaction: 24,575 bytes. The limit marked Fuji is the one read from the network; the others are scenarios.",
+      "stated": {
+        "size limit of one transaction": {
+          "value": "24,575",
+          "text": "Size limit of one transaction: 24,575 bytes"
+        }
+      }
+    },
+    {
+      "table": "catalog-registrations",
+      "set": "base-500m",
+      "file": "base-500m/catalog-registrations.csv",
+      "title": "Registrations of the base on a local chain (Anvil).",
+      "row": "one category of record",
+      "grain": "group",
+      "key": [
+        "Category"
+      ],
+      "columns": [
+        {
+          "name": "Category",
+          "kind": "text"
+        },
+        {
+          "name": "Records",
+          "kind": "number"
+        },
+        {
+          "name": "Polygons",
+          "kind": "number"
+        },
+        {
+          "name": "Lines",
+          "kind": "number"
+        },
+        {
+          "name": "Points",
+          "kind": "number"
+        },
+        {
+          "name": "Inline storage",
+          "kind": "number"
+        },
+        {
+          "name": "SSTORE2",
+          "kind": "number"
+        },
+        {
+          "name": "Median gas",
+          "kind": "number"
+        },
+        {
+          "name": "Largest gas",
+          "kind": "number"
+        }
+      ],
+      "note": "430 of the 436 items; the other 6 repeat the geometry, type and subtype of an earlier one and are refused. Storage: inline below 96 bytes.",
+      "groups": {
+        "column": "Category",
+        "count": "Records"
+      },
+      "stated": {
+        "items": {
+          "value": "436",
+          "text": "430 of the 436 items"
+        },
+        "registered": {
+          "value": "430",
+          "text": "430 of the 436 items"
+        },
+        "refused": {
+          "value": "6",
+          "text": "the other 6 repeat the geometry, type and subtype of an earlier one and are refused"
+        },
+        "storage switch": {
+          "value": "96",
+          "text": "Storage: inline below 96 bytes"
+        }
+      }
+    },
+    {
+      "table": "staged-registration",
+      "set": "base-500m",
+      "file": "base-500m/staged-registration.csv",
+      "title": "Registration in stages, with the block gas limit of Fuji (32,000,000).",
+      "row": "one synthetic contour",
+      "grain": "item",
+      "key": [
+        "Case"
+      ],
+      "columns": [
+        {
+          "name": "Case",
+          "kind": "text"
+        },
+        {
+          "name": "Visibility",
+          "kind": "text"
+        },
+        {
+          "name": "Vertices",
+          "kind": "number"
+        },
+        {
+          "name": "Bytes",
+          "kind": "number"
+        },
+        {
+          "name": "In one transaction",
+          "kind": "text"
+        },
+        {
+          "name": "Gas of one transaction",
+          "kind": "number"
+        },
+        {
+          "name": "Transactions",
+          "kind": "number"
+        },
+        {
+          "name": "Gas: opening",
+          "kind": "number"
+        },
+        {
+          "name": "Gas: parts",
+          "kind": "number"
+        },
+        {
+          "name": "Gas: closing",
+          "kind": "number"
+        },
+        {
+          "name": "Gas: total",
+          "kind": "number"
+        },
+        {
+          "name": "Increase",
+          "kind": "number"
+        },
+        {
+          "name": "Largest stage, of a block",
+          "kind": "number"
+        }
+      ],
+      "note": "Each part takes what half of a block holds. Gas as the C-Chain charges it: closing the session clears storage, and the 4,800 gas per slot that Anvil gives back, as Ethereum does, is not given back there. Gas of one transaction: measured on a chain whose block holds it; above 24,575 bytes the contract takes no single transaction. Every record was read back whole and passed the audit of its hash, identifier and count."
+    },
+    {
+      "table": "storage-path",
+      "set": "base-500m",
+      "file": "base-500m/storage-path.csv",
+      "title": "The same bytes written inline and through SSTORE2, in gas.",
+      "row": "one size of blob",
+      "grain": "check",
+      "key": [
+        "Bytes"
+      ],
+      "columns": [
+        {
+          "name": "Bytes",
+          "kind": "number"
+        },
+        {
+          "name": "Inline",
+          "kind": "number"
+        },
+        {
+          "name": "SSTORE2",
+          "kind": "number"
+        },
+        {
+          "name": "SSTORE2 - inline",
+          "kind": "number"
+        },
+        {
+          "name": "Cheaper",
+          "kind": "text"
+        }
+      ],
+      "note": "Each write in fresh storage. Inline storage takes one slot of 32 bytes at a time, so its cost grows in steps. The contract changes path at 96 bytes."
+    },
+    {
+      "table": "vertical-data-gas",
+      "set": "base-500m",
+      "file": "base-500m/vertical-data-gas.csv",
+      "title": "Additional gas of the vertical data, median by group.",
+      "row": "one group of records",
+      "grain": "group",
+      "key": [
+        "Category",
+        "Modality",
+        "Values"
+      ],
+      "columns": [
+        {
+          "name": "Category",
+          "kind": "text"
+        },
+        {
+          "name": "Modality",
+          "kind": "text"
+        },
+        {
+          "name": "Values",
+          "kind": "text"
+        },
+        {
+          "name": "Records",
+          "kind": "number"
+        },
+        {
+          "name": "Vertical bytes",
+          "kind": "number"
+        },
+        {
+          "name": "Gas without",
+          "kind": "number"
+        },
+        {
+          "name": "Additional",
+          "kind": "number"
+        }
+      ],
+      "note": "Public protection plans and synthetic items only. Declared: heights given by the source of the plan.",
+      "groups": {
+        "column": "Category",
+        "count": "Records",
+        "public": "all"
+      }
+    },
+    {
+      "table": "size-by-design",
+      "set": "base-500m",
+      "file": "base-500m/size-by-design.csv",
+      "title": "Size of the blob in controlled designs of synthetic contours.",
+      "row": "one synthetic contour of one design",
+      "grain": "item",
+      "key": [
+        "Design",
+        "Item"
+      ],
+      "columns": [
+        {
+          "name": "Design",
+          "kind": "text"
+        },
+        {
+          "name": "Item",
+          "kind": "text"
+        },
+        {
+          "name": "Visibility",
+          "kind": "text"
+        },
+        {
+          "name": "Vertices",
+          "kind": "number"
+        },
+        {
+          "name": "Perimeter (km)",
+          "kind": "number"
+        },
+        {
+          "name": "Median spacing (m)",
+          "kind": "number"
+        },
+        {
+          "name": "SD log2 spacing",
+          "kind": "number"
+        },
+        {
+          "name": "Bytes",
+          "kind": "number"
+        },
+        {
+          "name": "Bits/vertex",
+          "kind": "number"
+        },
+        {
+          "name": "Predicted bytes",
+          "kind": "number"
+        },
+        {
+          "name": "Prediction error",
+          "kind": "number"
+        },
+        {
+          "name": "Vertices at 500 m",
+          "kind": "number"
+        },
+        {
+          "name": "Bytes at 500 m",
+          "kind": "number"
+        }
+      ],
+      "note": "Vertices: the same contour of 10 km with 8 to 4,096 vertices. Scale: 256 vertices, perimeter from 100 m to 300 km. Spacing: 256 vertices, 10 km, even and lognormal spacing. Latitude: 256 vertices at latitudes from 0.04° to 80° S. Encoded at resolution 13 without densification, so that number of vertices, scale and spacing act alone; the last two columns use the profile of the application, with a densification step of 500 m. Predicted bytes: the formula calibrated on synthetic data."
+    },
+    {
+      "table": "size-law",
+      "set": "base-500m",
+      "file": "base-500m/size-law.csv",
+      "title": "Bits against the spacing d between vertices: a + b·log2(d / 1 cm).",
+      "row": "one fit",
+      "grain": "check",
+      "key": [
+        "Fit"
+      ],
+      "columns": [
+        {
+          "name": "Fit",
+          "kind": "text"
+        },
+        {
+          "name": "Data",
+          "kind": "text"
+        },
+        {
+          "name": "a (bits)",
+          "kind": "text"
+        },
+        {
+          "name": "b (bits per doubling of d)",
+          "kind": "text"
+        },
+        {
+          "name": "R2",
+          "kind": "number"
+        }
+      ],
+      "note": "The refinement fields cost 7 bits per decade of cell side (2 + 5), that is 2.107 bits per doubling; the slopes measured stay close to it. Spacing in the grid: the length of (dX + dY, dY) on the sinusoidal plane, mirrored to the quadrant, between the centers of consecutive cells. Circles: 126, with 8 to 512 vertices and spacing from 2 cm to 1 km. R2 per delta is lower because the bits of each delta depend on where the pair falls relative to the borders of the cells."
+    },
+    {
+      "table": "size-position-fit",
+      "set": "base-500m",
+      "file": "base-500m/size-position-fit.csv",
+      "title": "What explains the size across positions.",
+      "row": "one model",
+      "grain": "check",
+      "key": [
+        "Model"
+      ],
+      "columns": [
+        {
+          "name": "Model",
+          "kind": "text"
+        },
+        {
+          "name": "Data",
+          "kind": "text"
+        },
+        {
+          "name": "Slope",
+          "kind": "number"
+        },
+        {
+          "name": "R2",
+          "kind": "number"
+        }
+      ],
+      "note": "Means of five offsets at 28 positions. The spacing on the ground is the same everywhere, so it cannot explain the differences; the spacing in the grid carries the shape of the cell."
+    },
+    {
+      "table": "size-by-position",
+      "set": "base-500m",
+      "file": "base-500m/size-by-position.csv",
+      "title": "Size of the same contour at 4 longitudes and 7 latitudes.",
+      "row": "one position",
+      "grain": "position",
+      "key": [
+        "Longitude",
+        "Latitude"
+      ],
+      "columns": [
+        {
+          "name": "Longitude",
+          "kind": "text"
+        },
+        {
+          "name": "Latitude",
+          "kind": "text"
+        },
+        {
+          "name": "Cell base angle (deg)",
+          "kind": "number"
+        },
+        {
+          "name": "Cell reach (cm)",
+          "kind": "number"
+        },
+        {
+          "name": "Mean bytes (5 offsets)",
+          "kind": "number"
+        },
+        {
+          "name": "SD bytes",
+          "kind": "number"
+        },
+        {
+          "name": "Bits/delta",
+          "kind": "number"
+        },
+        {
+          "name": "log2 grid - log2 ground spacing",
+          "kind": "number"
+        },
+        {
+          "name": "Bytes vs equator",
+          "kind": "number"
+        },
+        {
+          "name": "Error, ground-spacing formula",
+          "kind": "number"
+        },
+        {
+          "name": "Error, grid-spacing formula",
+          "kind": "number"
+        }
+      ],
+      "note": "A synthetic contour of 256 vertices and 10 km, southwest quadrant, with five small offsets per position to average the alignment. Cell base angle and reach at the position."
+    },
+    {
+      "table": "size-prediction-error",
+      "set": "base-500m",
+      "file": "base-500m/size-prediction-error.csv",
+      "title": "Size of the blob predicted before encoding, against the measured size.",
+      "row": "one formula over one scope",
+      "grain": "group",
+      "key": [
+        "Coefficients",
+        "Scope"
+      ],
+      "columns": [
+        {
+          "name": "Coefficients",
+          "kind": "text"
+        },
+        {
+          "name": "Scope",
+          "kind": "text"
+        },
+        {
+          "name": "n",
+          "kind": "number"
+        },
+        {
+          "name": "MAPE",
+          "kind": "number"
+        },
+        {
+          "name": "Median APE",
+          "kind": "number"
+        },
+        {
+          "name": "p95 APE",
+          "kind": "number"
+        },
+        {
+          "name": "Max APE",
+          "kind": "number"
+        },
+        {
+          "name": "Within 5%",
+          "kind": "number"
+        },
+        {
+          "name": "Within 10%",
+          "kind": "number"
+        },
+        {
+          "name": "Error of the total",
+          "kind": "number"
+        }
+      ],
+      "note": "Formula: bytes = ⌈(72 + 16·C + 89·P + Σᵢ clamp(a + b·log2(dᵢ / 1 cm), 9, 69)) / 8⌉, with C components, P parts and dᵢ the spacings of the densified sequence, in the grid or on the ground. The coefficients are calibrated on synthetic data only; the real data are a validation set. APE: absolute percentage error; MAPE: its mean. The real data include one item that is not shown as a set of its own: the sums and the extremes of the other sets read “withheld”, whatever their values, so that nothing about it can be worked out.",
+      "groups": {
+        "column": "Scope",
+        "within": "Coefficients",
+        "count": "n",
+        "total": "Real data (all)",
+        "parts": [
+          "Real: land parcels",
+          "Real: administrative zoning",
+          "Real: plan surfaces"
+        ]
+      },
+      "statistics": {
+        "MAPE": "mean over items",
+        "Median APE": "median",
+        "p95 APE": "quantile",
+        "Max APE": "max",
+        "Within 5%": "share of items",
+        "Within 10%": "share of items",
+        "Error of the total": "ratio of sums"
+      }
+    },
+    {
+      "table": "size-by-threshold",
+      "set": "base-500m",
+      "file": "base-500m/size-by-threshold.csv",
+      "title": "Densification step from 100 m to 5 km, as ratios to 500 m.",
+      "row": "one densification step",
+      "grain": "group",
+      "key": [
+        "max_segment_m (m)"
+      ],
+      "columns": [
+        {
+          "name": "max_segment_m (m)",
+          "kind": "number"
+        },
+        {
+          "name": "Items",
+          "kind": "number"
+        },
+        {
+          "name": "Items with other N",
+          "kind": "number"
+        },
+        {
+          "name": "Median N ratio",
+          "kind": "number"
+        },
+        {
+          "name": "Min N ratio",
+          "kind": "number"
+        },
+        {
+          "name": "Max N ratio",
+          "kind": "number"
+        },
+        {
+          "name": "p90 bytes ratio",
+          "kind": "number"
+        },
+        {
+          "name": "Max bytes ratio",
+          "kind": "number"
+        },
+        {
+          "name": "Total bytes ratio",
+          "kind": "number"
+        }
+      ],
+      "note": "Every item of the catalog with edges (431 polygons and lines). N: number of vertices. Most land parcels have no edge longer than 100 m, so the step changes only the large items.",
+      "groups": {
+        "column": "max_segment_m (m)",
+        "count": "Items"
+      }
+    },
+    {
+      "table": "format-sizes",
+      "set": "base-500m",
+      "file": "base-500m/format-sizes.csv",
+      "title": "Size of the same geometries in usual formats, in multiples of the GeometryBlob.",
+      "row": "one set of items",
+      "grain": "group",
+      "key": [
+        "Dataset"
+      ],
+      "columns": [
+        {
+          "name": "Dataset",
+          "kind": "text"
+        },
+        {
+          "name": "Items",
+          "kind": "number"
+        },
+        {
+          "name": "GeometryBlob (bytes)",
+          "kind": "number"
+        },
+        {
+          "name": "TWKB p7",
+          "kind": "number"
+        },
+        {
+          "name": "WKB (legal vertices)",
+          "kind": "number"
+        },
+        {
+          "name": "WKB (same vertices)",
+          "kind": "number"
+        },
+        {
+          "name": "GeoJSON (full precision)",
+          "kind": "number"
+        },
+        {
+          "name": "GeoJSON 7 dp",
+          "kind": "number"
+        },
+        {
+          "name": "GeoJSON 7 dp gzip",
+          "kind": "number"
+        },
+        {
+          "name": "Index text",
+          "kind": "number"
+        },
+        {
+          "name": "Index text gzip",
+          "kind": "number"
+        },
+        {
+          "name": "TreeBlob",
+          "kind": "number"
+        }
+      ],
+      "note": "Totals over each set. The same densified sequence of vertices in every format, except “WKB (legal vertices)”. TWKB is only a size reference at the same precision (10⁻⁷ degree): a transport format, not an identity. TreeBlob: the set of vertices derived off chain, not an identity. dp: decimal places. The real data include one item that is not shown as a set of its own: the sums and the extremes of the other sets read “withheld”, whatever their values, so that nothing about it can be worked out.",
+      "groups": {
+        "column": "Dataset",
+        "count": "Items",
+        "total": "Real data",
+        "parts": [
+          "Land parcels",
+          "Administrative zoning",
+          "Plan surfaces"
+        ]
+      },
+      "statistics": {
+        "GeometryBlob (bytes)": "sum",
+        "TWKB p7": "ratio of sums",
+        "WKB (legal vertices)": "ratio of sums",
+        "WKB (same vertices)": "ratio of sums",
+        "GeoJSON (full precision)": "ratio of sums",
+        "GeoJSON 7 dp": "ratio of sums",
+        "GeoJSON 7 dp gzip": "ratio of sums",
+        "Index text": "ratio of sums",
+        "Index text gzip": "ratio of sums",
+        "TreeBlob": "ratio of sums"
+      },
+      "measures": {
+        "GeometryBlob (bytes)": "bytes of the GeometryBlob"
+      }
+    },
+    {
+      "table": "size-by-level",
+      "set": "base-500m",
+      "file": "base-500m/size-by-level.csv",
+      "title": "The real data encoded at three resolutions.",
+      "row": "one resolution of the grid",
+      "grain": "group",
+      "key": [
+        "Resolution"
+      ],
+      "columns": [
+        {
+          "name": "Resolution",
+          "kind": "number"
+        },
+        {
+          "name": "Items",
+          "kind": "number"
+        },
+        {
+          "name": "Vertices",
+          "kind": "number"
+        },
+        {
+          "name": "Bytes",
+          "kind": "number"
+        },
+        {
+          "name": "x Res 13",
+          "kind": "number"
+        },
+        {
+          "name": "Median bits/vertex",
+          "kind": "number"
+        },
+        {
+          "name": "Max displacement (cm)",
+          "kind": "number"
+        }
+      ],
+      "note": "Resolution 9: cells of 1 m²; 11: 100 cm²; 13: 1 cm². Properties are registered at resolution 13; the coarser ones show the trade between size and fidelity.",
+      "groups": {
+        "column": "Resolution",
+        "count": "Items"
+      }
+    },
+    {
+      "table": "canonicalization-checks",
+      "set": "base-500m",
+      "file": "base-500m/canonicalization-checks.csv",
+      "title": "One blob in every test: spellings, random geometries and a fresh interpreter.",
+      "row": "one family of objects",
+      "grain": "group",
+      "key": [
+        "Family"
+      ],
+      "columns": [
+        {
+          "name": "Family",
+          "kind": "text"
+        },
+        {
+          "name": "Objects",
+          "kind": "number"
+        },
+        {
+          "name": "Encodings",
+          "kind": "number"
+        },
+        {
+          "name": "Objects with more than one blob",
+          "kind": "number"
+        },
+        {
+          "name": "Round-trip failures",
+          "kind": "number"
+        },
+        {
+          "name": "Refused inputs",
+          "kind": "number"
+        },
+        {
+          "name": "Refusals by class/stage",
+          "kind": "text"
+        }
+      ],
+      "note": "Spellings of each object: starting vertex of every ring, direction, order of the parts and direction of the lines. Round trip: the blob decoded and encoded again gives the same bytes. Random geometries with a fixed seed, in the four quadrants. Refused: polygons the ingestion does not accept.",
+      "groups": {
+        "column": "Family",
+        "count": "Objects"
+      }
+    },
+    {
+      "table": "vertex-fidelity",
+      "set": "base-500m",
+      "file": "base-500m/vertex-fidelity.csv",
+      "title": "How far the vertices move when they become cells.",
+      "row": "one set of items",
+      "grain": "group",
+      "key": [
+        "Scope"
+      ],
+      "columns": [
+        {
+          "name": "Scope",
+          "kind": "text"
+        },
+        {
+          "name": "Items",
+          "kind": "number"
+        },
+        {
+          "name": "Mean displacement (cm)",
+          "kind": "number"
+        },
+        {
+          "name": "Max p95 displacement (cm)",
+          "kind": "number"
+        },
+        {
+          "name": "Max displacement (cm)",
+          "kind": "number"
+        },
+        {
+          "name": "Reach of the vertex cells (cm)",
+          "kind": "text"
+        },
+        {
+          "name": "Mean displacement / own reach",
+          "kind": "number"
+        },
+        {
+          "name": "Max displacement / own reach",
+          "kind": "number"
+        },
+        {
+          "name": "Max Hausdorff (cm)",
+          "kind": "number"
+        },
+        {
+          "name": "Median |area error| (ppm)",
+          "kind": "number"
+        },
+        {
+          "name": "Edge model: median |ppm|",
+          "kind": "number"
+        },
+        {
+          "name": "Edge model: max |ppm|",
+          "kind": "number"
+        }
+      ],
+      "note": "Displacement: from each vertex to the center of its cell of resolution 13, on the ellipsoid. Reach: from the center of the cell to its farthest corner. Hausdorff: the largest distance between the two outlines. Area error: the canonical geometry against the densified original, geodesic areas. Edge model: the edges read as straight lines in longitude and latitude against geodesics. Five items repaired at the source are left out. The real data include one item that is not shown as a set of its own: the sums and the extremes of the other sets read “withheld”, whatever their values, so that nothing about it can be worked out. Kept are the extremes that are of the cell itself: its reach, and the displacement as a share of it.",
+      "groups": {
+        "column": "Scope",
+        "count": "Items",
+        "total": "Real data",
+        "parts": [
+          "Land parcels",
+          "Administrative zoning",
+          "Plan surfaces"
+        ],
+        "extremes_kept": [
+          "Reach of the vertex cells (cm)",
+          "Max displacement / own reach"
+        ]
+      },
+      "statistics": {
+        "Mean displacement (cm)": "mean over vertices",
+        "Max p95 displacement (cm)": "max",
+        "Max displacement (cm)": "max",
+        "Reach of the vertex cells (cm)": "range",
+        "Mean displacement / own reach": "mean over vertices",
+        "Max displacement / own reach": "max",
+        "Max Hausdorff (cm)": "max",
+        "Median |area error| (ppm)": "median",
+        "Edge model: median |ppm|": "median",
+        "Edge model: max |ppm|": "max"
+      }
+    },
+    {
+      "table": "vertex-fidelity-by-position",
+      "set": "base-500m",
+      "file": "base-500m/vertex-fidelity-by-position.csv",
+      "title": "Displacement against the reach of the vertex's own cell, by position.",
+      "row": "one position",
+      "grain": "position",
+      "key": [
+        "Longitude",
+        "Latitude"
+      ],
+      "columns": [
+        {
+          "name": "Longitude",
+          "kind": "text"
+        },
+        {
+          "name": "Latitude",
+          "kind": "text"
+        },
+        {
+          "name": "Cell base angle (deg)",
+          "kind": "number"
+        },
+        {
+          "name": "Reach at the position (cm)",
+          "kind": "number"
+        },
+        {
+          "name": "Reach of the vertex cells (cm)",
+          "kind": "text"
+        },
+        {
+          "name": "Mean displacement (cm)",
+          "kind": "number"
+        },
+        {
+          "name": "Max displacement (cm)",
+          "kind": "number"
+        },
+        {
+          "name": "Mean displacement / own reach",
+          "kind": "number"
+        },
+        {
+          "name": "Max displacement / own reach",
+          "kind": "number"
+        }
+      ],
+      "note": "The same contour and positions as the table size-by-position. Reach: from about 0.71 cm where the cell is square to about 1.46 cm at 160° W, 80° S. No displacement passes the reach of its own cell."
+    },
+    {
+      "table": "tokens-vs-geodesic-area",
+      "set": "base-500m",
+      "file": "base-500m/tokens-vs-geodesic-area.csv",
+      "title": "Tokens against the geodesic area of the legal polygon, median absolute difference in ppm.",
+      "row": "one set of items",
+      "grain": "group",
+      "key": [
+        "Scope"
+      ],
+      "columns": [
+        {
+          "name": "Scope",
+          "kind": "text"
+        },
+        {
+          "name": "Polygons",
+          "kind": "number"
+        },
+        {
+          "name": "Densified at 1 km",
+          "kind": "number"
+        },
+        {
+          "name": "Densified at 500 m",
+          "kind": "number"
+        },
+        {
+          "name": "500 m, largest",
+          "kind": "number"
+        },
+        {
+          "name": "of which: vertices at cell centers",
+          "kind": "number"
+        },
+        {
+          "name": "of which: edges straight on the plane",
+          "kind": "number"
+        },
+        {
+          "name": "of which: centers on the outline",
+          "kind": "number"
+        }
+      ],
+      "note": "Area: GeographicLib, geodesic edges between the points of the densified polygon. The three parts are those with a step of 500 m; they add up item by item, and medians of absolute values do not add up. Items repaired at the source are left out. The real data include one item that is not shown as a set of its own: the sums and the extremes of the other sets read “withheld”, whatever their values, so that nothing about it can be worked out.",
+      "groups": {
+        "column": "Scope",
+        "count": "Polygons",
+        "total": "Real data",
+        "parts": [
+          "Land parcels",
+          "Administrative zoning",
+          "Plan surfaces"
+        ]
+      },
+      "statistics": {
+        "Densified at 1 km": "median",
+        "Densified at 500 m": "median",
+        "500 m, largest": "max",
+        "of which: vertices at cell centers": "median",
+        "of which: edges straight on the plane": "median",
+        "of which: centers on the outline": "median"
+      }
+    },
+    {
+      "table": "neighbor-code-savings",
+      "set": "base-500m",
+      "file": "base-500m/neighbor-code-savings.csv",
+      "title": "A shorter code for vertices that cross into a neighboring cell of resolution 1, simulated.",
+      "row": "one set of items",
+      "grain": "group",
+      "key": [
+        "Dataset"
+      ],
+      "columns": [
+        {
+          "name": "Dataset",
+          "kind": "text"
+        },
+        {
+          "name": "Items",
+          "kind": "number"
+        },
+        {
+          "name": "Vertices crossing Res 1",
+          "kind": "number"
+        },
+        {
+          "name": "Into a neighboring Res 1 cell",
+          "kind": "number"
+        },
+        {
+          "name": "Bytes (blob)",
+          "kind": "number"
+        },
+        {
+          "name": "Bytes with the code",
+          "kind": "number"
+        },
+        {
+          "name": "Gain",
+          "kind": "number"
+        },
+        {
+          "name": "Gap to integer deltas (bit-packed)",
+          "kind": "number"
+        }
+      ],
+      "note": "The code replaces the 23 bits of the cell of resolution 1 of a vertex that shares no level with the previous one by a direction of 3 bits: 20 bits less per crossing into a neighboring cell. The format of the blob does not change: this is an estimate. Gap: how much larger the blob is than integer differences packed in bits. The real data include one item that is not shown as a set of its own: the sums and the extremes of the other sets read “withheld”, whatever their values, so that nothing about it can be worked out.",
+      "groups": {
+        "column": "Dataset",
+        "count": "Items",
+        "total": "Real data",
+        "parts": [
+          "Land parcels",
+          "Administrative zoning",
+          "Plan surfaces"
+        ]
+      },
+      "statistics": {
+        "Vertices crossing Res 1": "sum",
+        "Into a neighboring Res 1 cell": "sum",
+        "Bytes (blob)": "sum",
+        "Bytes with the code": "sum",
+        "Gain": "ratio of sums",
+        "Gap to integer deltas (bit-packed)": "ratio of sums"
+      },
+      "measures": {
+        "Bytes (blob)": "bytes of the GeometryBlob",
+        "Bytes with the code": "bytes with the neighbor code",
+        "Vertices crossing Res 1": "vertices crossing resolution 1",
+        "Into a neighboring Res 1 cell": "vertices crossing into a neighboring cell"
+      }
+    },
+    {
+      "table": "quantization-by-compression",
+      "set": "base-500m",
+      "file": "base-500m/quantization-by-compression.csv",
+      "title": "Quantization by compression, over the same canonical sequence of vertices.",
+      "row": "one quantization with one encoding",
+      "grain": "check",
+      "key": [
+        "Quantization",
+        "Encoding"
+      ],
+      "columns": [
+        {
+          "name": "Quantization",
+          "kind": "text"
+        },
+        {
+          "name": "Encoding",
+          "kind": "text"
+        },
+        {
+          "name": "Real data: bytes",
+          "kind": "number"
+        },
+        {
+          "name": "Real data: x integer fixed",
+          "kind": "number"
+        },
+        {
+          "name": "Real data: median bits/vertex",
+          "kind": "number"
+        },
+        {
+          "name": "Circles: bytes",
+          "kind": "number"
+        },
+        {
+          "name": "Circles: x integer fixed",
+          "kind": "number"
+        },
+        {
+          "name": "Circles: median bits/vertex",
+          "kind": "number"
+        }
+      ],
+      "note": "Real data: 377 polygonal items of the base; circles: 126, with spacing from 2 cm to 1 km. Every representation carries the same header and structure bits, those of the GeometryBlob. Compactness comes from compression (the three compressed rows); the full index has the size of the fixed integer pair."
+    },
+    {
+      "table": "area-unit-by-latitude",
+      "set": "base-500m",
+      "file": "base-500m/area-unit-by-latitude.csv",
+      "title": "Cells and integer lattice points in squares of 10 m by 10 m, by latitude.",
+      "row": "one latitude",
+      "grain": "position",
+      "key": [
+        "Latitude (deg)"
+      ],
+      "columns": [
+        {
+          "name": "Latitude (deg)",
+          "kind": "number"
+        },
+        {
+          "name": "Area (cm2)",
+          "kind": "number"
+        },
+        {
+          "name": "Res 13 cells counted",
+          "kind": "number"
+        },
+        {
+          "name": "Cells per cm2",
+          "kind": "number"
+        },
+        {
+          "name": "1e-7 deg lattice points",
+          "kind": "number"
+        },
+        {
+          "name": "Points per cm2",
+          "kind": "number"
+        }
+      ],
+      "note": "Geodesic squares from the equator to 60° S. The grid gives one cell per cm² at every latitude; the density of the integer lattice of 10⁻⁷ degree depends on the latitude."
+    },
+    {
+      "table": "grid-contribution-by-dataset",
+      "set": "base-500m",
+      "file": "base-500m/grid-contribution-by-dataset.csv",
+      "title": "Total bytes by representation and set.",
+      "row": "one set of items",
+      "grain": "group",
+      "key": [
+        "Dataset"
+      ],
+      "columns": [
+        {
+          "name": "Dataset",
+          "kind": "text"
+        },
+        {
+          "name": "Items",
+          "kind": "number"
+        },
+        {
+          "name": "Integer fixed",
+          "kind": "number"
+        },
+        {
+          "name": "Full index",
+          "kind": "number"
+        },
+        {
+          "name": "Integer deltas (bit-packed)",
+          "kind": "number"
+        },
+        {
+          "name": "Integer deltas (TWKB style)",
+          "kind": "number"
+        },
+        {
+          "name": "GeometryBlob",
+          "kind": "number"
+        },
+        {
+          "name": "Blob vs bit-packed",
+          "kind": "number"
+        },
+        {
+          "name": "Blob vs TWKB style",
+          "kind": "number"
+        }
+      ],
+      "note": "The two ratios compare the GeometryBlob with integer differences, packed in bits and in the style of TWKB. The real data include one item that is not shown as a set of its own: the sums and the extremes of the other sets read “withheld”, whatever their values, so that nothing about it can be worked out.",
+      "groups": {
+        "column": "Dataset",
+        "count": "Items",
+        "parts": [
+          "Land parcels",
+          "Administrative zoning",
+          "Plan surfaces"
+        ]
+      },
+      "statistics": {
+        "Integer fixed": "sum",
+        "Full index": "sum",
+        "Integer deltas (bit-packed)": "sum",
+        "Integer deltas (TWKB style)": "sum",
+        "GeometryBlob": "sum",
+        "Blob vs bit-packed": "ratio of sums",
+        "Blob vs TWKB style": "ratio of sums"
+      },
+      "measures": {
+        "Integer fixed": "bytes, integer fixed",
+        "Full index": "bytes, full index",
+        "Integer deltas (bit-packed)": "bytes, integer deltas (bit-packed)",
+        "Integer deltas (TWKB style)": "bytes, integer deltas (TWKB style)",
+        "GeometryBlob": "bytes of the GeometryBlob"
+      }
+    },
+    {
+      "table": "canonicalization-integers-vs-cells",
+      "set": "base-500m",
+      "file": "base-500m/canonicalization-integers-vs-cells.csv",
+      "title": "Distinct encodings of 20 spellings of the same object, for integer coordinates and for cells.",
+      "row": "one object, or the restricted objects together",
+      "grain": "item",
+      "key": [
+        "Item"
+      ],
+      "columns": [
+        {
+          "name": "Item",
+          "kind": "text"
+        },
+        {
+          "name": "Objects",
+          "kind": "number"
+        },
+        {
+          "name": "Visibility",
+          "kind": "text"
+        },
+        {
+          "name": "Type",
+          "kind": "text"
+        },
+        {
+          "name": "Spellings",
+          "kind": "number"
+        },
+        {
+          "name": "Cells, raw",
+          "kind": "text"
+        },
+        {
+          "name": "Cells, canonicalized",
+          "kind": "number"
+        },
+        {
+          "name": "Integers, raw",
+          "kind": "text"
+        },
+        {
+          "name": "Integers, canonicalized",
+          "kind": "number"
+        }
+      ],
+      "note": "23 objects, each written in 20 spellings: random starting vertex of every ring, random direction and order of the polygons. Raw: as written. Canonicalized: direction fixed, least rotation, polygons sorted. One canonical spelling comes from canonicalization and holds alike for integers and cells; raw counts below 20 are spellings that coincide by chance. SBMT and SBCG: aerodromes; HI, CON and HE: the inner horizontal, conical and outer horizontal surfaces of their protection plans. The restricted objects appear only together, as a range.",
+      "groups": {
+        "column": "Item",
+        "count": "Objects"
+      },
+      "stated": {
+        "objects": {
+          "value": "23",
+          "text": "23 objects, each written in 20 spellings"
+        },
+        "spellings": {
+          "value": "20",
+          "text": "23 objects, each written in 20 spellings"
+        }
+      }
+    },
+    {
+      "table": "fidelity-integers-vs-cells",
+      "set": "base-500m",
+      "file": "base-500m/fidelity-integers-vs-cells.csv",
+      "title": "Fidelity of the two quantizations, over every densified vertex.",
+      "row": "one set of items",
+      "grain": "group",
+      "key": [
+        "Scope"
+      ],
+      "columns": [
+        {
+          "name": "Scope",
+          "kind": "text"
+        },
+        {
+          "name": "Items",
+          "kind": "number"
+        },
+        {
+          "name": "Cell: mean displacement (cm)",
+          "kind": "number"
+        },
+        {
+          "name": "Cell: max (cm)",
+          "kind": "number"
+        },
+        {
+          "name": "Cell reach, max (cm)",
+          "kind": "number"
+        },
+        {
+          "name": "Max displacement / reach",
+          "kind": "number"
+        },
+        {
+          "name": "Integer: mean (cm)",
+          "kind": "number"
+        },
+        {
+          "name": "Integer: max (cm)",
+          "kind": "number"
+        },
+        {
+          "name": "Cell: median |area error| (ppm)",
+          "kind": "number"
+        },
+        {
+          "name": "Integer: median |area error| (ppm)",
+          "kind": "number"
+        }
+      ],
+      "note": "Displacement: the geodesic distance from each vertex to the center of its cell, or to its point in the integer lattice of 10⁻⁷ degree. Reach: from the center of the cell to its farthest corner. Both give centimetric positional precision. The real data include one item that is not shown as a set of its own: the sums and the extremes of the other sets read “withheld”, whatever their values, so that nothing about it can be worked out. Kept are the extremes that are of the cell itself: its reach, and the displacement as a share of it.",
+      "groups": {
+        "column": "Scope",
+        "count": "Items",
+        "total": "Real data",
+        "parts": [
+          "Land parcels",
+          "Administrative zoning",
+          "Plan surfaces"
+        ],
+        "extremes_kept": [
+          "Cell reach, max (cm)",
+          "Max displacement / reach"
+        ]
+      },
+      "statistics": {
+        "Cell: mean displacement (cm)": "mean over vertices",
+        "Cell: max (cm)": "max",
+        "Cell reach, max (cm)": "max",
+        "Max displacement / reach": "max",
+        "Integer: mean (cm)": "mean over vertices",
+        "Integer: max (cm)": "max",
+        "Cell: median |area error| (ppm)": "median",
+        "Integer: median |area error| (ppm)": "median"
+      }
+    },
+    {
+      "table": "hierarchy-areas",
+      "set": "base-500m",
+      "file": "base-500m/hierarchy-areas.csv",
+      "title": "Area of a level of the hierarchy by latitude, in m².",
+      "row": "one level of one hierarchy",
+      "grain": "level",
+      "key": [
+        "Kind",
+        "Level (resolution or decimals)"
+      ],
+      "columns": [
+        {
+          "name": "Kind",
+          "kind": "text"
+        },
+        {
+          "name": "Level (resolution or decimals)",
+          "kind": "number"
+        },
+        {
+          "name": "0 deg",
+          "kind": "number"
+        },
+        {
+          "name": "-23.5 deg",
+          "kind": "number"
+        },
+        {
+          "name": "-45 deg",
+          "kind": "number"
+        },
+        {
+          "name": "-60 deg",
+          "kind": "number"
+        },
+        {
+          "name": "Max / min",
+          "kind": "number"
+        }
+      ],
+      "note": "itacart cell: the effective area of the cell at longitude 46.6° W, at each resolution. Integer prefix box: a box of 10⁻ᵏ degree, the one that dropping decimals of the coordinates defines."
+    },
+    {
+      "table": "hierarchy-prefixes",
+      "set": "base-500m",
+      "file": "base-500m/hierarchy-prefixes.csv",
+      "title": "The prefix of the index at every level is the cell that contains the vertex.",
+      "row": "the real data",
+      "grain": "group",
+      "key": [
+        "Dataset"
+      ],
+      "columns": [
+        {
+          "name": "Dataset",
+          "kind": "text"
+        },
+        {
+          "name": "Items",
+          "kind": "number"
+        },
+        {
+          "name": "Vertices tested",
+          "kind": "number"
+        },
+        {
+          "name": "Level checks (1 to 12)",
+          "kind": "number"
+        },
+        {
+          "name": "Mismatches",
+          "kind": "number"
+        }
+      ],
+      "note": "Up to 100 densified vertices per item: the ancestor of the cell of resolution 13 against the cell of the same vertex at each of the levels 1 to 12.",
+      "groups": {
+        "column": "Dataset",
+        "count": "Items"
+      }
+    },
+    {
+      "table": "test-circle-count-1-3-0",
+      "set": "reproduction-1-3-0",
+      "file": "reproduction-1-3-0/test-circle-count-1-3-0.csv",
+      "title": "The test circle of the count and its cuts, with itacart 1.3.0.",
+      "row": "one platform",
+      "grain": "check",
+      "key": [
+        "Platform"
+      ],
+      "columns": [
+        {
+          "name": "Platform",
+          "kind": "text"
+        },
+        {
+          "name": "Cells (library)",
+          "kind": "number"
+        },
+        {
+          "name": "Exact half-open count",
+          "kind": "number"
+        },
+        {
+          "name": "Row cut, parts minus whole",
+          "kind": "number"
+        },
+        {
+          "name": "Oblique cut, parts minus whole",
+          "kind": "number"
+        },
+        {
+          "name": "Change with +-1 ulp",
+          "kind": "number"
+        },
+        {
+          "name": "Equal to 1.2.2",
+          "kind": "text"
+        }
+      ],
+      "note": "The same circle as in the table test-circle-count."
+    },
+    {
+      "table": "requirement-17-self-assessment",
+      "set": "reproduction-1-3-0",
+      "file": "reproduction-1-3-0/requirement-17-self-assessment.csv",
+      "title": "Requirement 17 in the self-assessment of the library.",
+      "row": "one version of the library",
+      "grain": "version",
+      "key": [
+        "Version"
+      ],
+      "columns": [
+        {
+          "name": "Version",
+          "kind": "text"
+        },
+        {
+          "name": "Conformant",
+          "kind": "text"
+        },
+        {
+          "name": "Coverage",
+          "kind": "text"
+        },
+        {
+          "name": "Justification",
+          "kind": "verbatim"
+        }
+      ],
+      "note": "OGC Topic 21, requirement 17: queries on the relations between zones over the whole domain. Of the 24 requirements, 24 keep conformant and coverage and 23 keep the justification word for word. The justifications are quoted from the library.",
+      "stated": {
+        "requirements with the same status": {
+          "value": "24",
+          "text": "Of the 24 requirements, 24 keep conformant and coverage"
+        },
+        "requirements with the same justification": {
+          "value": "23",
+          "text": "24 keep conformant and coverage and 23 keep the justification word for word"
+        }
+      }
+    },
+    {
+      "table": "fuji-audit-1-3-0",
+      "set": "reproduction-1-3-0",
+      "file": "reproduction-1-3-0/fuji-audit-1-3-0.csv",
+      "title": "Audit of the Fuji records with itacart 1.3.0, from the bytes read from the network.",
+      "row": "one check",
+      "grain": "check",
+      "key": [
+        "Check"
+      ],
+      "columns": [
+        {
+          "name": "Check",
+          "kind": "text"
+        },
+        {
+          "name": "Linux",
+          "kind": "text"
+        },
+        {
+          "name": "Windows",
+          "kind": "text"
+        }
+      ],
+      "note": "No new transaction: the bytes are those read in the first audit."
+    },
+    {
+      "table": "identity-1-2-2-vs-1-3-0",
+      "set": "reproduction-1-3-0",
+      "file": "reproduction-1-3-0/identity-1-2-2-vs-1-3-0.csv",
+      "title": "The 436 items of the base: itacart 1.2.2 against 1.3.0.",
+      "row": "one field of the record",
+      "grain": "check",
+      "key": [
+        "Field"
+      ],
+      "columns": [
+        {
+          "name": "Field",
+          "kind": "text"
+        },
+        {
+          "name": "Equal in the two versions",
+          "kind": "text"
+        },
+        {
+          "name": "Equal to the base frozen at 500 m",
+          "kind": "text"
+        }
+      ],
+      "note": "Each item encoded from its source with the pipeline of the application, with a densification step of 500 m."
+    },
+    {
+      "table": "pipeline-times",
+      "set": "reproduction-1-3-0",
+      "file": "reproduction-1-3-0/pipeline-times.csv",
+      "title": "Time of the pipeline without the token count, by set.",
+      "row": "one set of items",
+      "grain": "group",
+      "key": [
+        "Dataset"
+      ],
+      "columns": [
+        {
+          "name": "Dataset",
+          "kind": "text"
+        },
+        {
+          "name": "Items",
+          "kind": "number"
+        },
+        {
+          "name": "Median vertices",
+          "kind": "number"
+        },
+        {
+          "name": "Pipeline (ms)",
+          "kind": "number"
+        },
+        {
+          "name": "Ingest (ms)",
+          "kind": "number"
+        },
+        {
+          "name": "Densify + cells + encode (ms)",
+          "kind": "number"
+        },
+        {
+          "name": "Decode (ms)",
+          "kind": "number"
+        },
+        {
+          "name": "Rebuild geometry (ms)",
+          "kind": "number"
+        },
+        {
+          "name": "TreeBlob (ms)",
+          "kind": "number"
+        },
+        {
+          "name": "Validate (ms)",
+          "kind": "number"
+        },
+        {
+          "name": "Pipeline total (s)",
+          "kind": "number"
+        },
+        {
+          "name": "Encode per vertex (us)",
+          "kind": "number"
+        }
+      ],
+      "note": "One process, itacart 1.3.0, Linux; medians per item of 5 runs. Pipeline: ingestion, admissibility, densification, cells and encoding. The real data include one item that is not shown as a set of its own: the sums and the extremes of the other sets read “withheld”, whatever their values, so that nothing about it can be worked out.",
+      "groups": {
+        "column": "Dataset",
+        "count": "Items",
+        "total": "All",
+        "parts": [
+          "Land parcels",
+          "Administrative zoning",
+          "Plan surfaces",
+          "Synthetic"
+        ]
+      },
+      "statistics": {
+        "Median vertices": "median",
+        "Pipeline (ms)": "median",
+        "Ingest (ms)": "median",
+        "Densify + cells + encode (ms)": "median",
+        "Decode (ms)": "median",
+        "Rebuild geometry (ms)": "median",
+        "TreeBlob (ms)": "median",
+        "Validate (ms)": "median",
+        "Pipeline total (s)": "sum",
+        "Encode per vertex (us)": "ratio of sums"
+      },
+      "measures": {
+        "Pipeline total (s)": "seconds of the pipeline"
+      }
+    },
+    {
+      "table": "token-recount-1-3-0",
+      "set": "reproduction-1-3-0",
+      "file": "reproduction-1-3-0/token-recount-1-3-0.csv",
+      "title": "The base counted again with itacart 1.3.0.",
+      "row": "one check",
+      "grain": "check",
+      "key": [
+        "Check"
+      ],
+      "columns": [
+        {
+          "name": "Check",
+          "kind": "text"
+        },
+        {
+          "name": "Linux",
+          "kind": "text"
+        },
+        {
+          "name": "Windows",
+          "kind": "text"
+        }
+      ],
+      "note": "Each item goes from its source through the pipeline, without cache. Reference: the half-open count of the polygon of cells in whole numbers, written apart from the library."
+    },
+    {
+      "table": "rerun-1-3-0",
+      "set": "reproduction-1-3-0",
+      "file": "reproduction-1-3-0/rerun-1-3-0.csv",
+      "title": "Results run again with itacart 1.3.0 against the frozen files.",
+      "row": "one group of results",
+      "grain": "check",
+      "key": [
+        "Results"
+      ],
+      "columns": [
+        {
+          "name": "Results",
+          "kind": "text"
+        },
+        {
+          "name": "Files",
+          "kind": "number"
+        },
+        {
+          "name": "Equal (sha256)",
+          "kind": "number"
+        },
+        {
+          "name": "Different",
+          "kind": "text"
+        },
+        {
+          "name": "Times, not compared",
+          "kind": "text"
+        }
+      ],
+      "note": "The two files that differ hold the self-assessment of the library: only the justification of requirement 17 changed (table requirement-17-self-assessment), and every status is the same."
+    },
+    {
+      "table": "count-times",
+      "set": "reproduction-1-3-0",
+      "file": "reproduction-1-3-0/count-times.csv",
+      "title": "Time to process and to count one land parcel (Windows, milliseconds).",
+      "row": "one public land parcel",
+      "grain": "item",
+      "key": [
+        "Item"
+      ],
+      "columns": [
+        {
+          "name": "Item",
+          "kind": "text"
+        },
+        {
+          "name": "Visibility",
+          "kind": "text"
+        },
+        {
+          "name": "Perimeter (km)",
+          "kind": "number"
+        },
+        {
+          "name": "Pipeline without the count",
+          "kind": "number"
+        },
+        {
+          "name": "Count from the blob",
+          "kind": "number"
+        },
+        {
+          "name": "Count from the geometry, 1 process",
+          "kind": "number"
+        },
+        {
+          "name": "Count from the geometry, 8 processes",
+          "kind": "number"
+        },
+        {
+          "name": "Count from the geometry, 16 processes",
+          "kind": "number"
+        }
+      ],
+      "note": "itacart 1.3.0; median of 3 runs after 1 warm-up, without cache, each run of several calls. The application counts from the blob. Times are compared only at the same number of processes; on a polygon of cells, the library counts in one process whatever the number asked. SBMT and SBGR: aerodromes shared with civil aviation, of public visibility.",
+      "stated": {
+        "platform": {
+          "value": "Windows",
+          "text": "(Windows, milliseconds)"
+        },
+        "version": {
+          "value": "1.3.0",
+          "text": "itacart 1.3.0; median of 3 runs after 1 warm-up"
+        }
+      }
+    },
+    {
+      "table": "cell-geometry-four-grids",
+      "set": "cell-geometry-other-grids",
+      "file": "cell-geometry-other-grids/cell-geometry-four-grids.csv",
+      "title": "Geometry of cells of about 1 km², one million points spread evenly on the globe.",
+      "row": "one grid",
+      "grain": "check",
+      "key": [
+        "Grid"
+      ],
+      "columns": [
+        {
+          "name": "Grid",
+          "kind": "text"
+        },
+        {
+          "name": "Res.",
+          "kind": "number"
+        },
+        {
+          "name": "Mean area (km²)",
+          "kind": "number"
+        },
+        {
+          "name": "Normalized area, std",
+          "kind": "number"
+        },
+        {
+          "name": "Normalized area, min",
+          "kind": "number"
+        },
+        {
+          "name": "Normalized area, max",
+          "kind": "number"
+        },
+        {
+          "name": "Compactness (ZSC), mean",
+          "kind": "number"
+        },
+        {
+          "name": "Compactness (ZSC), std",
+          "kind": "number"
+        },
+        {
+          "name": "Compactness (ZSC), min",
+          "kind": "number"
+        },
+        {
+          "name": "Compactness (ZSC), max",
+          "kind": "number"
+        },
+        {
+          "name": "Angular deviation (°), mean",
+          "kind": "number"
+        },
+        {
+          "name": "Angular deviation (°), std",
+          "kind": "number"
+        },
+        {
+          "name": "Angular deviation (°), max",
+          "kind": "number"
+        }
+      ],
+      "note": "ITACaRT: 89 of the 1,000,000 cells absorb the strip left at the antimeridian or close a pole, and hold the whole spread of its areas; the other 999,911 have 1 km² within 1 ppm. Compactness (zone standardized compactness, ZSC): perimeter of the equal-area spherical cap over the perimeter of the cell (1 is a circle). Angular deviation: standard deviation of the corner angles of a cell. ISEA4H: values of the article on the benchmark (Juhász, 2026, preprint), not measured here.",
+      "stated": {
+        "cells of 1 km²": {
+          "value": "999,911",
+          "text": "the other 999,911 have 1 km² within 1 ppm"
+        },
+        "points": {
+          "value": "1,000,000",
+          "text": "89 of the 1,000,000 cells absorb the strip left at the antimeridian or close a pole"
+        }
+      }
+    },
+    {
+      "table": "area-error-finest-level",
+      "set": "area-comparison-other-grids",
+      "file": "area-comparison-other-grids/area-error-finest-level.csv",
+      "title": "The count of ITACaRT at resolution 13 against the geodesic area, in m².",
+      "row": "one polygon",
+      "grain": "polygon",
+      "key": [
+        "Polygon"
+      ],
+      "columns": [
+        {
+          "name": "Polygon",
+          "kind": "text"
+        },
+        {
+          "name": "Class",
+          "kind": "text"
+        },
+        {
+          "name": "Geodesic area (m²)",
+          "kind": "number"
+        },
+        {
+          "name": "ITACaRT count, res. 13 (m²)",
+          "kind": "text"
+        },
+        {
+          "name": "Against the registered polygon (m²)",
+          "kind": "number"
+        },
+        {
+          "name": "Count time (ms)",
+          "kind": "number"
+        }
+      ],
+      "note": "ITACaRT count: number of cells of 1 cm² less the geodesic area of the polygon. Against the registered polygon: the same count against the area of the polygon whose vertices are the centers of their cells. Refused: the library refuses Australia, because its test of the domain takes one box around all the vertices. Times on one machine (AMD Ryzen 7 7800X3D, Windows, Python 3.12.16), one process, one session, the grids taken in turn; median of three runs below 60 s. They compare implementations, not grids."
+    },
+    {
+      "table": "area-error-by-class",
+      "set": "area-comparison-other-grids",
+      "file": "area-comparison-other-grids/area-error-by-class.csv",
+      "title": "Area error and time by class of polygon and grid.",
+      "row": "one grid over one class of polygons",
+      "grain": "polygon",
+      "key": [
+        "Class",
+        "Grid"
+      ],
+      "columns": [
+        {
+          "name": "Class",
+          "kind": "text"
+        },
+        {
+          "name": "Grid",
+          "kind": "text"
+        },
+        {
+          "name": "Coverings",
+          "kind": "number"
+        },
+        {
+          "name": "Resolutions",
+          "kind": "text"
+        },
+        {
+          "name": "Number of cells",
+          "kind": "text"
+        },
+        {
+          "name": "Median |error| (ppm)",
+          "kind": "number"
+        },
+        {
+          "name": "|Error| (ppm)",
+          "kind": "text"
+        },
+        {
+          "name": "Median time (s)",
+          "kind": "number"
+        },
+        {
+          "name": "Time (s)",
+          "kind": "text"
+        }
+      ],
+      "note": "Area error: area of the cells less the geodesic area, over the geodesic area. The count of ITACaRT appears twice: at the resolutions where it has from 10³ to 3 × 10⁵ cells, the range of the grids that list their cells, and at resolution 13 (1 cm²), which only the count reaches and which is not compared with the other grids. Times on one machine (AMD Ryzen 7 7800X3D, Windows, Python 3.12.16), one process, one session, the grids taken in turn; median of three runs below 60 s. They compare implementations, not grids."
+    },
+    {
+      "table": "exact-count-pick",
+      "set": "area-comparison-other-grids",
+      "file": "area-comparison-other-grids/exact-count-pick.csv",
+      "title": "The count at resolution 13 is Pick's theorem on the registered polygon, to the cell.",
+      "row": "one polygon",
+      "grain": "polygon",
+      "key": [
+        "Polygon"
+      ],
+      "columns": [
+        {
+          "name": "Polygon",
+          "kind": "text"
+        },
+        {
+          "name": "Class",
+          "kind": "text"
+        },
+        {
+          "name": "Vertices",
+          "kind": "number"
+        },
+        {
+          "name": "Lattice points on the outline (B)",
+          "kind": "number"
+        },
+        {
+          "name": "On east-west edges (%)",
+          "kind": "number"
+        },
+        {
+          "name": "Count − Pick and the rule (cells)",
+          "kind": "text"
+        },
+        {
+          "name": "Count − registered area (cm²)",
+          "kind": "number"
+        },
+        {
+          "name": "Pick bound, B/2 + χ (cm²)",
+          "kind": "number"
+        },
+        {
+          "name": "Radius × perimeter, res. 13 (m²)",
+          "kind": "number"
+        },
+        {
+          "name": "Largest |count − registered| ÷ (radius × perimeter), res. 1–13",
+          "kind": "number"
+        }
+      ],
+      "note": "The registered polygon has its vertices on the centers of cells of 1 cm², so its area, the lattice points on its outline (B) and the points of the outline that the half-open rule takes are integers. Pick's theorem gives the count from them without counting; the column of the difference shows it equal to the count of itacart. The count differs from the area of the registered polygon only by the half cell of each center that lies on the outline, at most B/2 + χ cells (χ: parts less holes). At every resolution, |count × cell − area| ≤ r × L, with r the reach of the cell on the plane and L the perimeter."
+    },
+    {
+      "table": "coverings",
+      "set": "area-comparison-other-grids",
+      "file": "area-comparison-other-grids/coverings.csv",
+      "title": "Every covering and count: cells, area error and time.",
+      "row": "one grid at one resolution over one polygon",
+      "grain": "polygon",
+      "key": [
+        "Polygon",
+        "Grid",
+        "Resolution"
+      ],
+      "columns": [
+        {
+          "name": "Class",
+          "kind": "text"
+        },
+        {
+          "name": "Polygon",
+          "kind": "text"
+        },
+        {
+          "name": "Grid",
+          "kind": "text"
+        },
+        {
+          "name": "Resolution",
+          "kind": "number"
+        },
+        {
+          "name": "Cell area (m²)",
+          "kind": "number"
+        },
+        {
+          "name": "Number of cells",
+          "kind": "text"
+        },
+        {
+          "name": "Area error (ppm)",
+          "kind": "text"
+        },
+        {
+          "name": "Floor (ppm)",
+          "kind": "number"
+        },
+        {
+          "name": "Time (s)",
+          "kind": "number"
+        },
+        {
+          "name": "Area sum (s)",
+          "kind": "number"
+        },
+        {
+          "name": "F1 (%)",
+          "kind": "number"
+        }
+      ],
+      "note": "32 polygons: countries and islands of Natural Earth 5.1.1 and six synthetic lots, densified along the geodesic at 500 m. Area error: (area of the cells − geodesic area) / geodesic area, signed, in ppm. The area of the cells is the one each library gives: number of cells × area of a cell in ITACaRT and rHEALPix, on the ellipsoid; the sum of the areas of the cells in H3 and S2, on their sphere, timed apart (Area sum). Floor: the smallest error the reference can tell apart. The count of ITACaRT reads the polygon with every vertex at the center of its cell of 1 cm². Times on one machine (AMD Ryzen 7 7800X3D, Windows, Python 3.12.16), one process, one session, the grids taken in turn; median of three runs below 60 s. They compare implementations, not grids."
+    },
+    {
+      "table": "grid-limitations",
+      "set": "area-comparison-other-grids",
+      "file": "area-comparison-other-grids/grid-limitations.csv",
+      "title": "What each grid could not do, or did at a cost, in this comparison.",
+      "row": "one fact about one grid",
+      "grain": "check",
+      "key": [
+        "Grid",
+        "Where"
+      ],
+      "columns": [
+        {
+          "name": "Grid",
+          "kind": "text"
+        },
+        {
+          "name": "Where",
+          "kind": "text"
+        },
+        {
+          "name": "Measured",
+          "kind": "text"
+        }
+      ],
+      "note": "The same kind of fact for every grid. The times are those of the table coverings."
+    },
+    {
+      "table": "grid-properties",
+      "set": "area-comparison-other-grids",
+      "file": "area-comparison-other-grids/grid-properties.csv",
+      "title": "ITACaRT and rHEALPix, property by property.",
+      "row": "one property",
+      "grain": "check",
+      "key": [
+        "Property"
+      ],
+      "columns": [
+        {
+          "name": "Property",
+          "kind": "text"
+        },
+        {
+          "name": "ITACaRT",
+          "kind": "text"
+        },
+        {
+          "name": "rHEALPix",
+          "kind": "text"
+        },
+        {
+          "name": "Source",
+          "kind": "text"
+        }
+      ],
+      "note": "Each row comes from the code of the libraries or from a measurement."
+    },
+    {
+      "table": "same-size-pairs-summary",
+      "set": "same-size-pairs-times",
+      "file": "same-size-pairs-times/same-size-pairs-summary.csv",
+      "title": "Pairs of a covering and a count with cells of about the same size.",
+      "row": "one grid",
+      "grain": "check",
+      "key": [
+        "Grid"
+      ],
+      "columns": [
+        {
+          "name": "Grid",
+          "kind": "text"
+        },
+        {
+          "name": "Coverings",
+          "kind": "number"
+        },
+        {
+          "name": "Pairs",
+          "kind": "number"
+        },
+        {
+          "name": "Polygons",
+          "kind": "number"
+        },
+        {
+          "name": "Left out",
+          "kind": "number"
+        },
+        {
+          "name": "Size difference, median (max) (%)",
+          "kind": "text"
+        }
+      ],
+      "note": "Each pair: a covering of the grid and the count of ITACaRT on the same polygon, with cells at most 41% apart in size. The errors and times of the pairs were replaced by the experiment at exactly the same cell size (tables blocked-error-summary and times-same-cell-size-summary).",
+      "stated": {
+        "largest difference of size": {
+          "value": "41%",
+          "text": "with cells at most 41% apart in size"
+        }
+      }
+    },
+    {
+      "table": "blocked-error-by-block",
+      "set": "blocked-experiment",
+      "file": "blocked-experiment/blocked-error-by-block.csv",
+      "title": "Each block: the grid and ITACaRT at exactly the same cell size.",
+      "row": "one block: a polygon and a cell size",
+      "grain": "polygon",
+      "key": [
+        "Polygon",
+        "Grid",
+        "Resolution"
+      ],
+      "columns": [
+        {
+          "name": "Polygon",
+          "kind": "text"
+        },
+        {
+          "name": "Class",
+          "kind": "text"
+        },
+        {
+          "name": "Grid",
+          "kind": "text"
+        },
+        {
+          "name": "Resolution",
+          "kind": "number"
+        },
+        {
+          "name": "Mean cell (m²)",
+          "kind": "number"
+        },
+        {
+          "name": "ITACaRT resolutions read",
+          "kind": "text"
+        },
+        {
+          "name": "Placements",
+          "kind": "number"
+        },
+        {
+          "name": "Grid RMS (ppm)",
+          "kind": "number"
+        },
+        {
+          "name": "ITACaRT RMS at the cell (ppm)",
+          "kind": "number"
+        },
+        {
+          "name": "Grid mean error (ppm)",
+          "kind": "number"
+        },
+        {
+          "name": "Grid RMS (m²)",
+          "kind": "number"
+        },
+        {
+          "name": "ITACaRT RMS (m²)",
+          "kind": "number"
+        },
+        {
+          "name": "Ratio (grid ÷ ITACaRT)",
+          "kind": "number"
+        }
+      ],
+      "note": "Blocks: a polygon and the cell size of a covering of the grid. Each polygon was placed at random 8 times, moved as a whole on its local equal-area plane, the same placements for every grid. RMS: root mean square of the signed error over the placements, in ppm of the geodesic area. ITACaRT is read at exactly the mean cell of the covering, interpolated in log-log between its two resolutions around it. † marks an RMS under the floor of the reference. Mean error: the average of the signed errors; a systematic error shows as a mean close to the RMS. Errors in m²: the RMS in ppm times the geodesic area of the polygon."
+    },
+    {
+      "table": "blocked-error-by-class",
+      "set": "blocked-experiment",
+      "file": "blocked-experiment/blocked-error-by-class.csv",
+      "title": "ITACaRT against each grid at exactly the same cell size, by class of polygon.",
+      "row": "one grid over one class of polygons",
+      "grain": "polygon",
+      "key": [
+        "Grid",
+        "Class"
+      ],
+      "columns": [
+        {
+          "name": "Grid",
+          "kind": "text"
+        },
+        {
+          "name": "Class",
+          "kind": "text"
+        },
+        {
+          "name": "Blocks",
+          "kind": "number"
+        },
+        {
+          "name": "ITACaRT RMS, median (ppm)",
+          "kind": "number"
+        },
+        {
+          "name": "Grid RMS, median (ppm)",
+          "kind": "number"
+        },
+        {
+          "name": "ITACaRT errs less",
+          "kind": "text"
+        }
+      ],
+      "note": "The same blocks as in the table blocked-error-by-block."
+    },
+    {
+      "table": "blocked-error-summary",
+      "set": "blocked-experiment",
+      "file": "blocked-experiment/blocked-error-summary.csv",
+      "title": "ITACaRT against each grid at exactly the same cell size, placements repeated.",
+      "row": "one grid",
+      "grain": "check",
+      "key": [
+        "Grid"
+      ],
+      "columns": [
+        {
+          "name": "Grid",
+          "kind": "text"
+        },
+        {
+          "name": "Blocks",
+          "kind": "number"
+        },
+        {
+          "name": "Polygons",
+          "kind": "number"
+        },
+        {
+          "name": "Left out",
+          "kind": "number"
+        },
+        {
+          "name": "Placements per block, median",
+          "kind": "number"
+        },
+        {
+          "name": "ITACaRT RMS, median (ppm)",
+          "kind": "number"
+        },
+        {
+          "name": "Grid RMS, median (ppm)",
+          "kind": "number"
+        },
+        {
+          "name": "ITACaRT errs less (blocks)",
+          "kind": "text"
+        },
+        {
+          "name": "Median ratio",
+          "kind": "number"
+        },
+        {
+          "name": "Wilcoxon p (blocks)",
+          "kind": "number"
+        },
+        {
+          "name": "Sign p (blocks)",
+          "kind": "number"
+        },
+        {
+          "name": "ITACaRT errs less (polygons)",
+          "kind": "text"
+        },
+        {
+          "name": "Wilcoxon p (polygons)",
+          "kind": "number"
+        },
+        {
+          "name": "Verdict",
+          "kind": "text"
+        },
+        {
+          "name": "Extrapolated blocks",
+          "kind": "number"
+        },
+        {
+          "name": "Blocks under the floor",
+          "kind": "number"
+        },
+        {
+          "name": "Blocks with a zero RMS",
+          "kind": "number"
+        }
+      ],
+      "note": "Blocks: a polygon and the cell size of a covering of the grid. Each polygon was placed at random 8 times, moved as a whole on its local equal-area plane, the same placements for every grid. RMS: root mean square of the signed error over the placements, in ppm of the geodesic area. ITACaRT is read at exactly the mean cell of the covering, interpolated in log-log between its two resolutions around it. Tests: two-sided Wilcoxon signed-rank and sign tests on log10(RMS of the grid / RMS of ITACaRT), over the blocks and over the polygons (the median of each polygon); significant only when the Wilcoxon test gives p < 0.05 in both, in the same direction.",
+      "stated": {
+        "placements": {
+          "value": "8",
+          "text": "Each polygon was placed at random 8 times"
+        }
+      }
+    },
+    {
+      "table": "error-vs-cell-size",
+      "set": "blocked-experiment",
+      "file": "blocked-experiment/error-vs-cell-size.csv",
+      "title": "How the error grows with the cell size: slope of log10(RMS) on log10(cell area).",
+      "row": "one grid over one polygon, or over all",
+      "grain": "polygon",
+      "key": [
+        "Grid",
+        "Polygon"
+      ],
+      "columns": [
+        {
+          "name": "Grid",
+          "kind": "text"
+        },
+        {
+          "name": "Polygon",
+          "kind": "text"
+        },
+        {
+          "name": "Polygons (or resolutions)",
+          "kind": "number"
+        },
+        {
+          "name": "Slope, median",
+          "kind": "number"
+        },
+        {
+          "name": "Range",
+          "kind": "text"
+        }
+      ],
+      "note": "ITACaRT: the count at the resolutions where every placement has at least 100 cells and the RMS is at least 10 times the floor of the reference, polygon by polygon. Other grids: polygons with blocks of the same grid at two resolutions or more. A slope of 0.75 is that of cells cut at random along the outline; 0.5, that of a systematic error along it; near 0, an error that does not depend on the cell."
+    },
+    {
+      "table": "times-same-cell-size",
+      "set": "times-same-cell-size",
+      "file": "times-same-cell-size/times-same-cell-size.csv",
+      "title": "The time of the count of ITACaRT at exactly the cell of each covering, against the time of the listing.",
+      "row": "one block: a polygon and a cell size",
+      "grain": "polygon",
+      "key": [
+        "Polygon",
+        "Grid",
+        "Resolution"
+      ],
+      "columns": [
+        {
+          "name": "Polygon",
+          "kind": "text"
+        },
+        {
+          "name": "Class",
+          "kind": "text"
+        },
+        {
+          "name": "Grid",
+          "kind": "text"
+        },
+        {
+          "name": "Resolution",
+          "kind": "number"
+        },
+        {
+          "name": "Mean cell (m²)",
+          "kind": "number"
+        },
+        {
+          "name": "ITACaRT resolutions read",
+          "kind": "text"
+        },
+        {
+          "name": "Extrapolated",
+          "kind": "text"
+        },
+        {
+          "name": "ITACaRT time, coarser resolution (s)",
+          "kind": "number"
+        },
+        {
+          "name": "ITACaRT time, finer resolution (s)",
+          "kind": "number"
+        },
+        {
+          "name": "ITACaRT time at the cell (s)",
+          "kind": "number"
+        },
+        {
+          "name": "Grid time (s)",
+          "kind": "number"
+        },
+        {
+          "name": "Ratio (grid ÷ ITACaRT)",
+          "kind": "number"
+        }
+      ],
+      "note": "The count of ITACaRT is read at the mean cell of the covering by interpolation of log10(time) in log10(cell area) between its two resolutions around it; beyond resolution 1 or 13, extrapolated. The listing of H3 and S2 does not include the sum of the areas of their cells. Ratio: time of the grid over time of ITACaRT at the cell. Times on one machine (AMD Ryzen 7 7800X3D, Windows, Python 3.12.16), one process, one session, the grids taken in turn; median of three runs below 60 s. They compare implementations, not grids."
+    },
+    {
+      "table": "times-same-cell-size-summary",
+      "set": "times-same-cell-size",
+      "file": "times-same-cell-size/times-same-cell-size-summary.csv",
+      "title": "Time of the listing of each grid over the time of the count of ITACaRT, at the same cell size.",
+      "row": "one grid",
+      "grain": "check",
+      "key": [
+        "Grid"
+      ],
+      "columns": [
+        {
+          "name": "Grid",
+          "kind": "text"
+        },
+        {
+          "name": "Blocks",
+          "kind": "number"
+        },
+        {
+          "name": "Count faster (blocks)",
+          "kind": "text"
+        },
+        {
+          "name": "Ratio, median",
+          "kind": "number"
+        },
+        {
+          "name": "Ratio, smallest",
+          "kind": "number"
+        },
+        {
+          "name": "Ratio, largest",
+          "kind": "number"
+        }
+      ],
+      "note": "The 83 blocks of the experiment at the same cell size. Times on one machine (AMD Ryzen 7 7800X3D, Windows, Python 3.12.16), one process, one session, the grids taken in turn; median of three runs below 60 s. They compare implementations, not grids."
+    }
+  ]
+}

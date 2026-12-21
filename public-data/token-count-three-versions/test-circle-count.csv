@@ -1,0 +1,7 @@
+System,itacart,Count,Count - exact,Cut along a row: parts - whole,Oblique cut: parts - whole,Change after +-1 ulp,Source
+Linux,1.2.0,"706,758,188",-292,"-29,999",-1,+325,run
+Windows,1.2.0,"706,758,178",-302,"-29,999",-1,+374,transcribed
+Linux,1.2.1,"706,758,480",0,0,0,0,run
+Windows,1.2.1,"706,758,480",0,0,0,0,run
+Linux,1.2.2,"706,758,480",0,0,0,0,run
+Windows,1.2.2,"706,758,480",0,0,0,0,run

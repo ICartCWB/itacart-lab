@@ -1,0 +1,23 @@
+# built or installed on each machine
+node_modules/
+dist/
+.astro/
+.vercel/
+.venv/
+src/generated/
+__pycache__/
+
+# the manifest of a transport package: of the zip, not of the repository
+/MANIFEST.sha256
+
+# never in the repository
+.env
+.env.*
+*.pem
+*.key
+
+# editors and systems
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

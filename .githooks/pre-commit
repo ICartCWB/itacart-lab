@@ -1,0 +1,16 @@
+#!/bin/sh
+# Every commit passes the guards. What is checked is the index, that is, exactly what would enter the history, which is permanent.
+root=$(git rev-parse --show-toplevel) || exit 1
+copy=$(mktemp -d) || exit 1
+trap 'rm -rf "$copy"' EXIT
+if command -v cygpath >/dev/null 2>&1; then copy=$(cygpath -m "$copy"); fi
+git checkout-index --all --prefix="$copy/" || exit 1
+for python in "$root/.venv/bin/python" "$root/.venv/Scripts/python.exe" python3 python; do
+  if "$python" -I -c "import sys; sys.exit(sys.version_info < (3, 11))" >/dev/null 2>&1; then
+    "$python" -I "$copy/tools/guards.py" --root "$copy" package repo && exit 0
+    echo "commit: refused by the guards; nothing was recorded" >&2
+    exit 1
+  fi
+done
+echo "commit: refused: Python 3.11 or newer is needed to run the guards" >&2
+exit 1

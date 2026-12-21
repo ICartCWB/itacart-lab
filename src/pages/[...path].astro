@@ -1,0 +1,41 @@
+---
+import Pager from "../components/Pager.astro";
+import PartNav from "../components/PartNav.astro";
+import UnderConstruction from "../components/UnderConstruction.astro";
+import Layout from "../layouts/Page.astro";
+import { allPages, data, home, partOf, type Lang, type Page } from "../site/pages";
+
+export function getStaticPaths() {
+  const languages: Lang[] = ["en", "pt"];
+  return allPages.flatMap((page) => languages.map((lang) => ({ params: { path: page.path[lang] || undefined }, props: { page, lang } })));
+}
+
+interface Props {
+  page: Page;
+  lang: Lang;
+}
+const { page, lang } = Astro.props;
+const part = partOf(page);
+// In the parts whose groups have a subject, the line over the title names the group too.
+const group = part?.groups.find((item) => item.about && item.pages.includes(page));
+---
+<Layout lang={lang} page={page}>
+  <main class="il-wrap" id="content">
+    <header class="il-pagehead">
+      {part && <p class="il-eyebrow">{page !== part.overview && <><b>{page.number}</b>{" · "}</>}{[part.name, group?.name, group?.about].filter((name) => name !== undefined).map((name) => name[lang]).join(" · ")}</p>}
+      {!part && page !== home && <p class="il-eyebrow">{page === data ? page.title[lang] : page.name[lang]}</p>}
+      <h1 class="il-h1">{page.title[lang]}</h1>
+    </header>
+    {part ? (
+      <div class="pp-layout st-short">
+        <PartNav lang={lang} part={part} page={page} />
+        <div class="pp-main">
+          <UnderConstruction lang={lang} />
+          <Pager lang={lang} part={part} page={page} />
+        </div>
+      </div>
+    ) : (
+      <div class="st-alone"><UnderConstruction lang={lang} /></div>
+    )}
+  </main>
+</Layout>

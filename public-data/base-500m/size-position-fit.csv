@@ -1,0 +1,4 @@
+Model,Data,Slope,R2
+bits/delta ~ grid spacing,28 positions,3.1077,0.847
+bits/delta ~ ground spacing,28 positions,"-2,720.3467",0.082
+bits/delta ~ cell base angle,28 positions,0.0054,0.419

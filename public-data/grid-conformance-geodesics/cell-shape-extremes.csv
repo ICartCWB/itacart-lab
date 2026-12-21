@@ -1,0 +1,7 @@
+Metric,Extreme,Value,Found in,Lon (deg),Lat (deg),Quadrant,Extension zone
+Reach (cm),min,0.70711,square cells (u = 1),142.523,-23.704,SE,-
+Reach (cm),max,1.65802,Chukotka extension edge,190.490,71.984,NE,Chukotka
+Reach (cm),max outside extension zones,1.64845,polar rows at the antimeridian,179.999,89.960,NE,-
+Base angle (deg),min,45.002,global lattice,-0.500,0.500,NW,-
+Base angle (deg),max,155.174,Chukotka extension edge,190.490,71.984,NE,Chukotka
+Base angle (deg),max outside extension zones,154.970,polar rows at the antimeridian,179.999,89.910,NE,-

@@ -1,0 +1,6 @@
+Dataset,Items,GeometryBlob (bytes),TWKB p7,WKB (legal vertices),WKB (same vertices),GeoJSON (full precision),GeoJSON 7 dp,GeoJSON 7 dp gzip,Index text,Index text gzip,TreeBlob
+Real data,377,"107,300",0.96,3.15,3.55,8.69,5.76,1.88,12.03,2.14,1.73
+Land parcels,202,withheld,0.95,3.76,3.81,9.74,6.22,2.08,12.70,2.27,1.66
+Administrative zoning,82,withheld,0.97,3.82,3.87,9.86,6.28,1.92,13.18,2.18,1.71
+Plan surfaces,92,withheld,0.97,2.69,3.21,7.17,5.19,1.72,10.95,2.05,1.79
+Synthetic,59,"85,574",1.01,3.88,4.00,7.98,6.42,1.87,13.90,1.98,1.75

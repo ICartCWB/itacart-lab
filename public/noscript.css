@@ -1,0 +1,3 @@
+/* Without scripts, the menu is always open and the button of the theme, which follows the system, is not there. */
+@media (max-width: 1080px) { .il-mobile-menu[hidden] { display: block; } }
+[data-theme-button], [data-menu-button] { display: none !important; }

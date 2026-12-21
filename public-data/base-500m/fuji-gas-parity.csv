@@ -1,0 +1,9 @@
+Transactions,Number,Input equal,Gas equal,Gas on Fuji,Gas on Anvil,Refund on Anvil
+Deployment,3,3 of 3,3 of 3,"6,611,667","6,611,667",0
+Binding of the modules,2,2 of 2,2 of 2,"94,769","94,769",0
+Runtime subtypes,2,2 of 2,2 of 2,"99,854","99,854",0
+Registrations,212,212 of 212,212 of 212,"330,296,565","330,200,565","96,000"
+Stages of two contours,10,10 of 10,10 of 10,"109,721,296","109,721,296",0
+Fractionation,12,12 of 12,12 of 12,"802,460","802,460",0
+Refused by the contract,8,8 of 8,8 of 8,"400,000","253,220",0
+Transfer of a fraction,4,4 of 4,4 of 4,"153,804","153,804",0

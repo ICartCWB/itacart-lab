@@ -1,0 +1,6 @@
+Fit,Data,a (bits),b (bits per doubling of d),R2
+"Circles, bits/vertex of the stream",126 circles,11.24 +/- 0.34,2.112 +/- 0.034,0.9688
+Pilot formula (5.6 + 2.5 log2 d) on the same circles,126 circles,5.60,2.500,0.8885
+"Circles, bits per delta (first vertex excluded)",126 circles,9.25 +/- 0.18,2.192 +/- 0.018,0.9919
+Per-delta law (calibration of the predictor),33262 deltas,9.07 +/- 0.06,2.178 +/- 0.006,0.7825
+"Per-delta law, spacing measured in the grid",33262 deltas,8.89 +/- 0.06,2.184 +/- 0.006,0.7901

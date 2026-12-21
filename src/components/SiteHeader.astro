@@ -1,0 +1,86 @@
+---
+import { about, data, home, href, parts, partOf, type Lang, type Page } from "../site/pages";
+import { LANGUAGE_TAG, text } from "../site/text";
+import Icon from "./Icon.astro";
+
+interface Props {
+  lang: Lang;
+  page?: Page | undefined;
+}
+const { lang, page } = Astro.props;
+const t = text[lang];
+const part = page && partOf(page);
+const other = page ?? home;
+const languages: Lang[] = ["en", "pt"];
+---
+<header class="il-header il-rh st-rh">
+  <div class="il-wrap il-header-inner">
+    <a class="il-brand" href={href(home, lang)} aria-label={t.home}>
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#172540"/><path d="M14 46 L26 18 H50 L38 46 Z" fill="#087F75"/><path d="M26 18 L38 46 M20 32 H44" stroke="#172540" stroke-width="3"/><circle cx="35" cy="27" r="4.5" fill="#E8692D"/></svg>
+      <span class="il-brand-name">{t.site}</span>
+    </a>
+    <nav class="st-nav" aria-label={t.main}>
+      <ul class="il-nav">
+        {parts.map((item) => <li><a href={href(item.overview, lang)} aria-current={item === part ? "page" : undefined}>{item.name[lang]}</a></li>)}
+        <li class="il-sep" aria-hidden="true"></li>
+        {[about, data].map((item) => <li><a href={href(item, lang)} aria-current={item === page ? "page" : undefined}>{item.name[lang]}</a></li>)}
+      </ul>
+    </nav>
+    <div class="il-tools">
+      <div class="il-lang" role="group" aria-label={t.language}>
+        {languages.map((code) => <a href={href(other, code)} lang={LANGUAGE_TAG[code]} hreflang={LANGUAGE_TAG[code]} aria-current={code === lang ? "true" : undefined} data-language>{code.toUpperCase()}</a>)}
+      </div>
+      <button class="il-iconbtn" type="button" data-theme-button data-to-dark={t.toDark} data-to-light={t.toLight} aria-label={t.toDark}>
+        <Icon name="moon" class="st-moon" /><Icon name="sun" class="st-sun" />
+      </button>
+      <button class="il-iconbtn il-menu-btn" type="button" aria-expanded="false" aria-controls="menu" data-menu-button><Icon name="menu" />{t.menu}</button>
+    </div>
+  </div>
+</header>
+<nav class="il-mobile-menu" id="menu" aria-label={t.main} hidden>
+  {parts.map((item, i) => <a href={href(item.overview, lang)} aria-current={item === part ? "page" : undefined}><span class="n">{`0${i + 1}`}</span>{item.name[lang]}</a>)}
+  {[about, data].map((item) => <a href={href(item, lang)} aria-current={item === page ? "page" : undefined}>{item.name[lang]}</a>)}
+  <div class="il-lang" role="group" aria-label={t.language}>
+    {languages.map((code) => <a href={href(other, code)} lang={LANGUAGE_TAG[code]} hreflang={LANGUAGE_TAG[code]} aria-current={code === lang ? "true" : undefined} data-language>{code.toUpperCase()}</a>)}
+  </div>
+</nav>
+<script>
+  const root = document.documentElement;
+  const themeButton = document.querySelector<HTMLButtonElement>("[data-theme-button]")!;
+  const menuButton = document.querySelector<HTMLButtonElement>("[data-menu-button]")!;
+  const menu = document.getElementById("menu")!;
+
+  const isDark = () => (root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches);
+  const label = () => themeButton.setAttribute("aria-label", (isDark() ? themeButton.dataset.toLight : themeButton.dataset.toDark)!);
+  themeButton.addEventListener("click", () => {
+    root.dataset.theme = isDark() ? "light" : "dark";
+    try {
+      localStorage.setItem("theme", root.dataset.theme);
+    } catch {
+      // Without storage, the choice holds for this page only.
+    }
+    label();
+  });
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", label);
+  label();
+
+  const open = (value: boolean) => {
+    menu.hidden = !value;
+    menuButton.setAttribute("aria-expanded", String(value));
+  };
+  menuButton.addEventListener("click", () => open(menu.hidden !== false));
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !menu.hidden) {
+      open(false);
+      menuButton.focus();
+    }
+  });
+
+  // The other language is the same page, with the same view: the address keeps its parameters and its anchor.
+  for (const link of document.querySelectorAll<HTMLAnchorElement>("[data-language]")) {
+    link.addEventListener("click", () => {
+      link.search = location.search;
+      link.hash = location.hash;
+    });
+  }
+</script>

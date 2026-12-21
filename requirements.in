@@ -1,0 +1,4 @@
+# The single version of the library, the one of the results, with the numpy and the shapely that most of the frozen runs used.
+itacart==1.3.0
+numpy==2.4.6
+shapely==2.2.0

@@ -1,0 +1,11 @@
+Set,Entries,Registered,Repetitions refused,Bytes,Median gas,Gas
+Land parcels,7,7,0,"8,217","2,056,803","14,256,095"
+Administrative zoning,24,24,0,"9,874","594,757","21,307,531"
+"Aerodrome plans, zoning",79,76,3,"37,724","450,102","76,056,967"
+"Aerodrome plans, surfaces",13,13,0,716,"333,756","4,364,368"
+"Synthetic, property",36,33,3,"55,623","1,892,348","93,715,555"
+"Synthetic, infrastructure",23,23,0,"26,594","631,703","44,556,874"
+"Aerodrome plans, with vertical data",28,26,2,"28,959","562,650","53,199,862"
+"Synthetic, with vertical data",8,8,0,"11,456","1,043,151","21,312,982"
+"Synthetic, in stages",2,2,0,"66,895","55,623,814","111,247,627"
+Total,220,212,8,"246,058","595,732","440,017,861"

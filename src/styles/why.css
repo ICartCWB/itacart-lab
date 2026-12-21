@@ -1,0 +1,4 @@
+/* Why: on the phone, the facts of the page on quantization keep three columns. */
+@media (max-width: 1080px) {
+  .pg .il-facts.ex-facts4 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}

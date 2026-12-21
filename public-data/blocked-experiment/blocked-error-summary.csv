@@ -1,0 +1,4 @@
+Grid,Blocks,Polygons,Left out,"Placements per block, median","ITACaRT RMS, median (ppm)","Grid RMS, median (ppm)",ITACaRT errs less (blocks),Median ratio,Wilcoxon p (blocks),Sign p (blocks),ITACaRT errs less (polygons),Wilcoxon p (polygons),Verdict,Extrapolated blocks,Blocks under the floor,Blocks with a zero RMS
+H3,22,21,0,8.0,225,"4,182",20 of 22,11.8,4.8e-06,0.00012,19 of 21,9.5e-06,"ITACaRT errs less, significant",0,0,0
+S2,39,22,0,8.0,352,"3,357",37 of 39,5.98,2e-10,2.8e-09,21 of 22,9.5e-07,"ITACaRT errs less, significant",1,0,0
+rHEALPix,22,18,0,8.0,510,497,9 of 22,0.941,0.7,0.52,8 of 18,0.77,not significant,0,0,0

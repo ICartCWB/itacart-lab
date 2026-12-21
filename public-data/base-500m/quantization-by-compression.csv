@@ -1,0 +1,6 @@
+Quantization,Encoding,Real data: bytes,Real data: x integer fixed,Real data: median bits/vertex,Circles: bytes,Circles: x integer fixed,Circles: median bits/vertex
+integer 1e-7 deg,none: fixed 64 bits,"189,846",1.000,64.00,"148,068",1.000,64.00
+ITACaRT Res 13 cell,"none: full index, 65 bits","192,893",1.016,65.00,"150,354",1.015,65.00
+integer 1e-7 deg,"deltas, bit-packed","96,785",0.510,35.58,"59,806",0.404,26.56
+integer 1e-7 deg,"deltas, TWKB-style varints","105,117",0.554,38.86,"67,950",0.459,31.49
+ITACaRT Res 13 cell,GeometryBlob (shared prefixes),"107,300",0.565,38.50,"67,587",0.456,29.51

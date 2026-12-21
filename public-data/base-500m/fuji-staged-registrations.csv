@@ -1,0 +1,13 @@
+Contour,Visibility,Stage,Input (bytes),Gas,Of a block,Block,Transaction (tx hash)
+"Synthetic contour, 7,000 vertices",synthetic,opening,196,"118,382",0.4%,"62,786,538",0xe07000ef9d58c9ed20b6d4787c0da2f4c251690bcfac65cfab9255c68fc580cc
+"Synthetic contour, 7,000 vertices",synthetic,part 0,"9,636","15,271,758",47.7%,"62,786,543",0xdb22077ee3402afcad75396e1f52e879c50cf0098d5beaa7899217e29d21adc0
+"Synthetic contour, 7,000 vertices",synthetic,part 1,"9,636","15,264,429",47.7%,"62,786,546",0x8cc941d91c8cf49b2636fddd4ffb906b9cecaa15b7458cbc60b5c848b219e336
+"Synthetic contour, 7,000 vertices",synthetic,part 2,"2,820","4,395,901",13.7%,"62,786,549",0x9f34a3a6e6cc8c34fcd8e054d46354c839156612dd1521335953c2934e24dfde
+"Synthetic contour, 7,000 vertices",synthetic,closing,100,"599,705",1.9%,"62,786,554",0x1e6eb90fad9cc3ed8c3b66047b4c6e9e23e7edbca2540fb36cb70b99b996153c
+"Synthetic contour, 16,384 vertices",synthetic,opening,196,"118,394",0.4%,"62,786,559",0xaf3a9cf05aff9afb33df9dae119a70a1e9a31a5cdbe00bc4e2ab845e52717aab
+"Synthetic contour, 16,384 vertices",synthetic,part 0,"9,636","15,703,022",49.1%,"62,786,562",0xae508fa7f28fc189ddc97de774e7da77bd4550ee5d79f5d496e120a93c6fb026
+"Synthetic contour, 16,384 vertices",synthetic,part 1,"9,636","15,482,031",48.4%,"62,786,567",0xeade38f40e0126fa6d82413eb73d2bb0c31c65fa832d071880d45db09f90919f
+"Synthetic contour, 16,384 vertices",synthetic,part 2,"9,636","15,743,423",49.2%,"62,786,571",0x8d8e2b7933b86163bc99f5051082d16b7f2cc268d64e7b0f9add88f64f138199
+"Synthetic contour, 16,384 vertices",synthetic,part 3,"9,636","15,587,207",48.7%,"62,786,578",0x82caad5bd25540023160ed28bc6240d2394a91c75e97da2feacd8b6d8bef129c
+"Synthetic contour, 16,384 vertices",synthetic,part 4,"7,364","12,036,749",37.6%,"62,786,584",0x98ca8bdf5861d1851fab7efea32b732826ea95d28ff02e586bf89e021d013931
+"Synthetic contour, 16,384 vertices",synthetic,closing,100,"926,626",2.9%,"62,786,590",0xbfd664ee0a9be60dd93413447b932e714f041b6b4173c922119878d5abdd27dc

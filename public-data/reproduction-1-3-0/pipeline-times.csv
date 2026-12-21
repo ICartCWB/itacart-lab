@@ -1,0 +1,6 @@
+Dataset,Items,Median vertices,Pipeline (ms),Ingest (ms),Densify + cells + encode (ms),Decode (ms),Rebuild geometry (ms),TreeBlob (ms),Validate (ms),Pipeline total (s),Encode per vertex (us)
+All,436,16,2.51,0.15,2.35,0.19,4.73,1.03,0.19,4.76,104.4
+Land parcels,202,9,1.82,0.13,1.69,0.10,2.51,0.55,0.10,withheld,114.9
+Administrative zoning,82,27,3.63,0.20,3.41,0.28,8.16,1.56,0.28,withheld,105.3
+Plan surfaces,92,15,2.55,0.14,2.40,0.21,4.79,1.09,0.21,withheld,109.4
+Synthetic,59,256,26.95,0.56,26.38,2.60,82.70,16.43,2.60,2.13,98.4

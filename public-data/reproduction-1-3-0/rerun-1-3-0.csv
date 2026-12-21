@@ -1,0 +1,6 @@
+Results,Files,Equal (sha256),Different,"Times, not compared"
+"Grid, self-assessment and geodesy",12,10,the two files of the self-assessment,-
+"Neighbor-cell code, step of 1 km",1,1,-,-
+"Binary representation, step of 500 m",24,24,-,the file of the pipeline times
+"Base, densification step and visibility check, step of 500 m",9,9,-,-
+Squares of 10 m by latitude,9,9,-,-

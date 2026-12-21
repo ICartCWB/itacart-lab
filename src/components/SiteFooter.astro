@@ -1,0 +1,39 @@
+---
+import type { Lang } from "../site/pages";
+import { AUTHOR, LIBRARY, LINKS, PAPER, text } from "../site/text";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = text[lang];
+const versioned = t.citeLibrary[1]!.replace("{version}", LIBRARY.version).replace("{date}", LIBRARY.date);
+const links = [
+  [LINKS.documentation, t.documentation],
+  [LINKS.package, t.package],
+  [LINKS.source, t.source],
+  [LINKS.beyondCoordinates, "Beyond Coordinates"],
+];
+---
+<footer class="il-footer">
+  <div class="il-wrap">
+    <div class="il-footer-grid">
+      <div>
+        <h4 aria-level="2">{t.site}</h4>
+        <p style="margin:0 0 8px">{t.description}</p>
+        <p style="margin:0">{t.by} <a href={AUTHOR.url}>{AUTHOR.name}</a>.</p>
+      </div>
+      <div>
+        <h4 aria-level="2">{t.cite}</h4>
+        <p class="il-cite">{PAPER.before} <i>{PAPER.journal}</i>{PAPER.after}</p>
+        <p class="il-cite">{t.citeLibrary[0]} <i>itacart</i>{versioned}</p>
+        <p class="il-cite">{t.citeData}<span class="il-ph">{t.reserved}</span></p>
+      </div>
+      <div>
+        <h4 aria-level="2">{t.resources}</h4>
+        <ul>{links.map(([url, name]) => <li><a href={url}>{name}</a></li>)}</ul>
+      </div>
+    </div>
+    <div class="il-fine">{t.fine[0]} <span class="il-ph">{t.license}</span>{t.fine[1]}</div>
+  </div>
+</footer>

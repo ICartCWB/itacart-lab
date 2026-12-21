@@ -1,0 +1,6 @@
+Dataset,Items,Integer fixed,Full index,Integer deltas (bit-packed),Integer deltas (TWKB style),GeometryBlob,Blob vs bit-packed,Blob vs TWKB style
+Land parcels,202,withheld,withheld,withheld,withheld,withheld,10.3%,1.3%
+Administrative zoning,82,withheld,withheld,withheld,withheld,withheld,11.0%,1.7%
+Plan surfaces,92,withheld,withheld,withheld,withheld,withheld,11.4%,2.5%
+Synthetic,36,"121,744","123,642","53,052","61,227","58,980",11.2%,-3.7%
+Circles,126,"148,068","150,354","59,806","67,950","67,587",13.0%,-0.5%

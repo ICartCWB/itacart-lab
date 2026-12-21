@@ -1,0 +1,695 @@
+Class,Polygon,Grid,Resolution,Cell area (m²),Number of cells,Area error (ppm),Floor (ppm),Time (s),Area sum (s),F1 (%)
+Large countries,Brazil,"ITACaRT, count",1,"100,000,000","84,681",+114.6,0.00075,1.90,-,-
+Large countries,Brazil,"ITACaRT, count",2,"25,000,000","338,661",-71.38,0.00075,1.92,-,-
+Large countries,Brazil,"ITACaRT, count",3,"1,000,000","8,467,089",-4.765,0.00075,2.05,-,-
+Large countries,Brazil,"ITACaRT, count",4,"250,000","33,868,680",+4.801,0.00075,2.29,-,-
+Large countries,Brazil,"ITACaRT, count",5,"10,000","846,712,983",+0.05705,0.00075,2.86,-,-
+Large countries,Brazil,"ITACaRT, count",6,"2,500","3,386,851,684",-0.01617,0.00075,3.30,-,-
+Large countries,Brazil,"ITACaRT, count",7,100,"84,671,292,856",-0.007246,0.00075,4.18,-,-
+Large countries,Brazil,"ITACaRT, count",8,25.0,"338,685,173,681",-0.0005823,0.00075,4.23,-,-
+Large countries,Brazil,"ITACaRT, count",9,1.00,"8,467,129,343,342",-0.0004268,0.00075,4.40,-,-
+Large countries,Brazil,"ITACaRT, count",10,0.250,"33,868,517,363,653",-0.0007136,0.00075,4.41,-,-
+Large countries,Brazil,"ITACaRT, count",11,0.0100,"846,712,934,057,824",-0.0007532,0.00075,4.56,-,-
+Large countries,Brazil,"ITACaRT, count",12,0.00250,"3,386,851,736,224,141",-0.0007553,0.00075,4.60,-,-
+Large countries,Brazil,"ITACaRT, count",13,0.000100,"84,671,293,406,074,784",-0.0007497,0.00075,4.72,-,-
+Large countries,Brazil,H3,4,"1,770,311,263","4,469","+3,245",0.00075,0.547,0.0148,98.7474
+Large countries,Brazil,H3,5,"252,903,114","31,310","+4,036",0.00075,2.66,0.0836,99.4546
+Large countries,Brazil,H3,6,"36,129,047","219,146","+3,928",0.00075,15.5,0.717,99.7996
+Large countries,Brazil,S2,7,"5,188,655,820","1,759","-2,182",0.00075,0.613,0.0405,97.9045
+Large countries,Brazil,S2,8,"1,297,163,955","7,067","+3,319",0.00075,2.49,0.121,98.9728
+Large countries,Brazil,S2,9,"324,290,989","28,295","+4,125",0.00075,10.00,0.724,99.4295
+Large countries,Brazil,S2,10,"81,072,747","113,142","+3,783",0.00075,40.7,2.12,99.7244
+Large countries,Brazil,rHEALPix,5,"1,439,667,682","5,883",+287.7,0.00075,4.62,-,98.8606
+Large countries,Brazil,rHEALPix,6,"159,963,076","52,937",+98.73,0.00075,40.5,-,99.5741
+Large countries,Australia,"ITACaRT, count",1,"100,000,000",refused,refused,0.00075,-,-,-
+Large countries,Australia,"ITACaRT, count",2,"25,000,000",refused,refused,0.00075,-,-,-
+Large countries,Australia,"ITACaRT, count",3,"1,000,000",refused,refused,0.00075,-,-,-
+Large countries,Australia,"ITACaRT, count",4,"250,000",refused,refused,0.00075,-,-,-
+Large countries,Australia,"ITACaRT, count",5,"10,000",refused,refused,0.00075,-,-,-
+Large countries,Australia,"ITACaRT, count",6,"2,500",refused,refused,0.00075,-,-,-
+Large countries,Australia,"ITACaRT, count",7,100,refused,refused,0.00075,-,-,-
+Large countries,Australia,"ITACaRT, count",8,25.0,refused,refused,0.00075,-,-,-
+Large countries,Australia,"ITACaRT, count",9,1.00,refused,refused,0.00075,-,-,-
+Large countries,Australia,"ITACaRT, count",10,0.250,refused,refused,0.00075,-,-,-
+Large countries,Australia,"ITACaRT, count",11,0.0100,refused,refused,0.00075,-,-,-
+Large countries,Australia,"ITACaRT, count",12,0.00250,refused,refused,0.00075,-,-,-
+Large countries,Australia,"ITACaRT, count",13,0.000100,refused,refused,0.00075,-,-,-
+Large countries,Australia,H3,4,"1,770,311,263","4,513","+3,650",0.00075,0.488,0.0174,98.7116
+Large countries,Australia,H3,5,"252,903,114","31,535","+1,778",0.00075,2.35,0.0887,99.4628
+Large countries,Australia,H3,6,"36,129,047","220,763","+1,953",0.00075,13.9,0.761,99.7847
+Large countries,Australia,S2,7,"5,188,655,820","1,602","+4,871",0.00075,0.441,0.0441,98.0010
+Large countries,Australia,S2,8,"1,297,163,955","6,382","+1,372",0.00075,1.64,0.110,98.8382
+Large countries,Australia,S2,9,"324,290,989","25,567","+2,684",0.00075,6.64,0.641,99.4191
+Large countries,Australia,S2,10,"81,072,747","102,182","+1,843",0.00075,27.0,2.36,99.7301
+Large countries,Australia,rHEALPix,5,"1,439,667,682","5,341",-262.5,0.00075,5.24,-,98.7493
+Large countries,Australia,rHEALPix,6,"159,963,076","48,090",+174.3,0.00075,43.5,-,99.5927
+Large countries,India,"ITACaRT, count",1,"100,000,000","31,493",+333.6,0.00075,1.42,-,-
+Large countries,India,"ITACaRT, count",2,"25,000,000","125,916",-111.1,0.00075,1.44,-,-
+Large countries,India,"ITACaRT, count",3,"1,000,000","3,148,281",+9.917,0.00075,1.50,-,-
+Large countries,India,"ITACaRT, count",4,"250,000","12,593,057",+4.596,0.00075,1.65,-,-
+Large countries,India,"ITACaRT, count",5,"10,000","314,824,857",-0.3841,0.00075,2.26,-,-
+Large countries,India,"ITACaRT, count",6,"2,500","1,259,299,998",+0.06848,0.00075,2.62,-,-
+Large countries,India,"ITACaRT, count",7,100,"31,482,498,373",+0.01839,0.00075,3.15,-,-
+Large countries,India,"ITACaRT, count",8,25.0,"125,929,991,897",+0.005727,0.00075,3.34,-,-
+Large countries,India,"ITACaRT, count",9,1.00,"3,148,249,778,569",-0.0002626,0.00075,3.40,-,-
+Large countries,India,"ITACaRT, count",10,0.250,"12,592,999,111,974",-0.0004454,0.00075,3.44,-,-
+Large countries,India,"ITACaRT, count",11,0.0100,"314,824,977,747,760",-0.0006092,0.00075,3.53,-,-
+Large countries,India,"ITACaRT, count",12,0.00250,"1,259,299,910,988,775",-0.0006110,0.00075,3.67,-,-
+Large countries,India,"ITACaRT, count",13,0.000100,"31,482,497,774,738,096",-0.0006104,0.00075,3.87,-,-
+Large countries,India,H3,4,"1,770,311,263","1,759","+6,574",0.00075,0.256,0.00395,97.3577
+Large countries,India,H3,5,"252,903,114","12,263","+2,790",0.00075,1.00,0.0461,99.0321
+Large countries,India,H3,6,"36,129,047","85,800","+2,383",0.00075,5.26,0.259,99.5846
+Large countries,India,S2,8,"1,297,163,955","2,098","-2,260",0.00075,0.910,0.0384,97.7618
+Large countries,India,S2,9,"324,290,989","8,438","+2,937",0.00075,3.62,0.147,98.7834
+Large countries,India,S2,10,"81,072,747","33,730","+2,336",0.00075,14.9,0.859,99.4473
+Large countries,India,S2,11,"20,268,187","134,920","+2,302",0.00075,61.4,2.77,99.6912
+Large countries,India,rHEALPix,5,"1,439,667,682","2,190","+1,468",0.00075,2.16,-,97.6248
+Large countries,India,rHEALPix,6,"159,963,076","19,682",+45.57,0.00075,19.3,-,99.1848
+Large countries,India,rHEALPix,7,"17,773,675","177,099",-174.6,0.00075,171,-,99.7254
+Large countries,Argentina,"ITACaRT, count",1,"100,000,000","27,825",+10.19,0.0013,1.06,-,-
+Large countries,Argentina,"ITACaRT, count",2,"25,000,000","111,304",+46.13,0.0013,1.07,-,-
+Large countries,Argentina,"ITACaRT, count",3,"1,000,000","2,782,469",-0.9468,0.0013,1.14,-,-
+Large countries,Argentina,"ITACaRT, count",4,"250,000","11,129,782",-9.393,0.0013,1.24,-,-
+Large countries,Argentina,"ITACaRT, count",5,"10,000","278,247,175",+0.04149,0.0013,1.69,-,-
+Large countries,Argentina,"ITACaRT, count",6,"2,500","1,112,988,808",+0.1385,0.0013,1.92,-,-
+Large countries,Argentina,"ITACaRT, count",7,100,"27,824,716,093",-0.009078,0.0013,2.33,-,-
+Large countries,Argentina,"ITACaRT, count",8,25.0,"111,298,864,775",-0.005457,0.0013,2.39,-,-
+Large countries,Argentina,"ITACaRT, count",9,1.00,"2,782,471,630,307",-0.001528,0.0013,2.49,-,-
+Large countries,Argentina,"ITACaRT, count",10,0.250,"11,129,886,520,260",-0.001615,0.0013,2.54,-,-
+Large countries,Argentina,"ITACaRT, count",11,0.0100,"278,247,163,079,681",-0.001352,0.0013,2.60,-,-
+Large countries,Argentina,"ITACaRT, count",12,0.00250,"1,112,988,652,330,028",-0.001342,0.0013,2.64,-,-
+Large countries,Argentina,"ITACaRT, count",13,0.000100,"27,824,716,308,339,440",-0.001339,0.0013,2.67,-,-
+Large countries,Argentina,H3,4,"1,770,311,263","1,938","+7,834",0.00074,0.181,0.00509,97.8810
+Large countries,Argentina,H3,5,"252,903,114","13,458",-559.0,0.00074,0.732,0.0413,99.1827
+Large countries,Argentina,H3,6,"36,129,047","94,268",+36.50,0.00074,3.93,0.359,99.6929
+Large countries,Argentina,S2,8,"1,297,163,955","2,193","+1,203",0.00074,0.593,0.0391,98.1258
+Large countries,Argentina,S2,9,"324,290,989","8,760",-337.5,0.00074,2.28,0.148,99.0049
+Large countries,Argentina,S2,10,"81,072,747","35,050",-70.09,0.00074,9.17,0.668,99.4768
+Large countries,Argentina,S2,11,"20,268,187","140,239",+176.3,0.00074,37.7,2.72,99.7432
+Large countries,Argentina,rHEALPix,5,"1,439,667,682","1,939","+3,250",0.00074,54.9,-,98.0342
+Large countries,Argentina,rHEALPix,6,"159,963,076","17,398",+203.4,0.00074,472,-,99.3040
+Large countries,Kazakhstan,"ITACaRT, count",1,"100,000,000","27,206",-40.17,0.00073,0.989,-,-
+Large countries,Kazakhstan,"ITACaRT, count",2,"25,000,000","108,848",+180.4,0.00073,1.01,-,-
+Large countries,Kazakhstan,"ITACaRT, count",3,"1,000,000","2,720,721",+4.308,0.00073,1.09,-,-
+Large countries,Kazakhstan,"ITACaRT, count",4,"250,000","10,882,804",-3.043,0.00073,1.20,-,-
+Large countries,Kazakhstan,"ITACaRT, count",5,"10,000","272,070,837",-0.3344,0.00073,1.57,-,-
+Large countries,Kazakhstan,"ITACaRT, count",6,"2,500","1,088,283,448",-0.2425,0.00073,1.75,-,-
+Large countries,Kazakhstan,"ITACaRT, count",7,100,"27,207,092,223",-0.02110,0.00073,2.03,-,-
+Large countries,Kazakhstan,"ITACaRT, count",8,25.0,"108,828,371,325",+0.001260,0.00073,2.07,-,-
+Large countries,Kazakhstan,"ITACaRT, count",9,1.00,"2,720,709,278,979",-0.0002637,0.00073,2.12,-,-
+Large countries,Kazakhstan,"ITACaRT, count",10,0.250,"10,882,837,111,910",-0.0006318,0.00073,2.19,-,-
+Large countries,Kazakhstan,"ITACaRT, count",11,0.0100,"272,070,927,778,447",-0.0007027,0.00073,2.37,-,-
+Large countries,Kazakhstan,"ITACaRT, count",12,0.00250,"1,088,283,711,088,881",-0.0007256,0.00073,2.25,-,-
+Large countries,Kazakhstan,"ITACaRT, count",13,0.000100,"27,207,092,777,306,368",-0.0007225,0.00073,2.25,-,-
+Large countries,Kazakhstan,H3,4,"1,770,311,263","1,307","-3,468",0.00078,0.151,0.00346,97.7952
+Large countries,Kazakhstan,H3,5,"252,903,114","9,149","-3,612",0.00078,0.576,0.0350,99.2391
+Large countries,Kazakhstan,H3,6,"36,129,047","64,087","-2,924",0.00078,2.91,0.199,99.6345
+Large countries,Kazakhstan,S2,8,"1,297,163,955","2,314","-2,418",0.00078,0.538,0.0564,98.3452
+Large countries,Kazakhstan,S2,9,"324,290,989","9,244","-3,948",0.00078,2.04,0.149,99.1391
+Large countries,Kazakhstan,S2,10,"81,072,747","37,011","-2,898",0.00078,8.38,0.887,99.5749
+Large countries,Kazakhstan,S2,11,"20,268,187","148,042","-2,887",0.00078,34.4,2.94,99.7439
+Large countries,Kazakhstan,rHEALPix,5,"1,439,667,682","1,893","+1,684",0.00078,128,-,98.1138
+Large countries,South Africa,"ITACaRT, count",1,"100,000,000","12,195",-459.8,0.00075,0.560,-,-
+Large countries,South Africa,"ITACaRT, count",2,"25,000,000","48,820",+359.8,0.00075,0.570,-,-
+Large countries,South Africa,"ITACaRT, count",3,"1,000,000","1,220,054",-5.709,0.00075,0.645,-,-
+Large countries,South Africa,"ITACaRT, count",4,"250,000","4,880,262",+3.717,0.00075,0.660,-,-
+Large countries,South Africa,"ITACaRT, count",5,"10,000","122,006,132",+0.2905,0.00075,0.868,-,-
+Large countries,South Africa,"ITACaRT, count",6,"2,500","488,024,601",+0.4401,0.00075,0.890,-,-
+Large countries,South Africa,"ITACaRT, count",7,100,"12,200,609,816",+0.01313,0.00075,0.994,-,-
+Large countries,South Africa,"ITACaRT, count",8,25.0,"48,802,438,424",-0.004078,0.00075,1.00,-,-
+Large countries,South Africa,"ITACaRT, count",9,1.00,"1,220,060,964,982",-0.0004862,0.00075,1.05,-,-
+Large countries,South Africa,"ITACaRT, count",10,0.250,"4,880,243,860,069",-0.0004573,0.00075,1.06,-,-
+Large countries,South Africa,"ITACaRT, count",11,0.0100,"122,006,096,507,245",-0.0004121,0.00075,1.09,-,-
+Large countries,South Africa,"ITACaRT, count",12,0.00250,"488,024,386,030,439",-0.0004091,0.00075,1.07,-,-
+Large countries,South Africa,"ITACaRT, count",13,0.000100,"12,200,609,650,758,754",-0.0004093,0.00075,1.08,-,-
+Large countries,South Africa,H3,5,"252,903,114","4,566","+1,112",0.00094,0.170,0.0121,98.9168
+Large countries,South Africa,H3,6,"36,129,047","31,986","+1,802",0.00094,0.784,0.122,99.6073
+Large countries,South Africa,H3,7,"5,161,293","223,789","+1,281",0.00094,4.81,0.798,99.8624
+Large countries,South Africa,S2,9,"324,290,989","3,475","+2,959",0.00094,0.562,0.0904,98.7775
+Large countries,South Africa,S2,10,"81,072,747","13,899","+2,984",0.00094,2.27,0.233,99.3954
+Large countries,South Africa,S2,11,"20,268,187","55,502","+1,105",0.00094,9.24,1.14,99.7197
+Large countries,South Africa,S2,12,"5,067,047","222,092","+1,568",0.00094,38.8,4.70,99.8449
+Large countries,South Africa,rHEALPix,6,"159,963,076","7,617","-1,330",0.00094,4.20,-,99.1757
+Large countries,South Africa,rHEALPix,7,"17,773,675","68,586",-848.9,0.00094,36.9,-,99.6845
+Medium countries,France,"ITACaRT, count",1,"100,000,000","6,356",-729.5,0.0014,0.606,-,-
+Medium countries,France,"ITACaRT, count",2,"25,000,000","25,438",-179.3,0.0014,0.618,-,-
+Medium countries,France,"ITACaRT, count",3,"1,000,000","636,076",+18.84,0.0014,0.650,-,-
+Medium countries,France,"ITACaRT, count",4,"250,000","2,544,258",+0.7584,0.0014,0.706,-,-
+Medium countries,France,"ITACaRT, count",5,"10,000","63,606,465",+0.9942,0.0014,0.902,-,-
+Medium countries,France,"ITACaRT, count",6,"2,500","254,425,726",+0.4676,0.0014,0.988,-,-
+Medium countries,France,"ITACaRT, count",7,100,"6,360,640,420",+0.03836,0.0014,1.16,-,-
+Medium countries,France,"ITACaRT, count",8,25.0,"25,442,560,387",-0.01246,0.0014,1.20,-,-
+Medium countries,France,"ITACaRT, count",9,1.00,"636,064,016,772",-0.001306,0.0014,1.23,-,-
+Medium countries,France,"ITACaRT, count",10,0.250,"2,544,256,067,692",-0.001068,0.0014,1.26,-,-
+Medium countries,France,"ITACaRT, count",11,0.0100,"63,606,401,674,799",-0.001343,0.0014,1.28,-,-
+Medium countries,France,"ITACaRT, count",12,0.00250,"254,425,606,676,992",-0.001431,0.0014,1.30,-,-
+Medium countries,France,"ITACaRT, count",13,0.000100,"6,360,640,167,069,781",-0.001408,0.0014,1.30,-,-
+Medium countries,France,H3,5,"252,903,114","2,633",-129.8,0.00075,0.105,0.00757,98.0975
+Medium countries,France,H3,6,"36,129,047","18,419","-1,105",0.00075,0.393,0.0720,99.1871
+Medium countries,France,H3,7,"5,161,293","128,856","-1,682",0.00075,2.12,0.396,99.6128
+Medium countries,France,S2,9,"324,290,989","2,735","-4,156",0.00075,0.394,0.0461,97.9828
+Medium countries,France,S2,10,"81,072,747","10,954","-2,979",0.00075,1.54,0.261,98.8867
+Medium countries,France,S2,11,"20,268,187","43,876","-1,357",0.00075,6.05,0.736,99.3920
+Medium countries,France,S2,12,"5,067,047","175,458","-1,600",0.00075,25.7,4.14,99.7311
+Medium countries,France,rHEALPix,6,"159,963,076","3,975",-331.4,0.00075,267,-,98.1214
+Medium countries,Ukraine,"ITACaRT, count",1,"100,000,000","5,721",+222.2,0.00085,0.437,-,-
+Medium countries,Ukraine,"ITACaRT, count",2,"25,000,000","22,878",-40.06,0.00085,0.440,-,-
+Medium countries,Ukraine,"ITACaRT, count",3,"1,000,000","571,973",+0.1545,0.00085,0.477,-,-
+Medium countries,Ukraine,"ITACaRT, count",4,"250,000","2,287,919",+11.96,0.00085,0.519,-,-
+Medium countries,Ukraine,"ITACaRT, count",5,"10,000","57,197,368",+1.343,0.00085,0.667,-,-
+Medium countries,Ukraine,"ITACaRT, count",6,"2,500","228,789,067",-0.4269,0.00085,0.761,-,-
+Medium countries,Ukraine,"ITACaRT, count",7,100,"5,719,729,142",+0.004448,0.00085,0.839,-,-
+Medium countries,Ukraine,"ITACaRT, count",8,25.0,"22,878,917,092",+0.02735,0.00085,0.863,-,-
+Medium countries,Ukraine,"ITACaRT, count",9,1.00,"571,972,911,525",-0.0002288,0.00085,0.878,-,-
+Medium countries,Ukraine,"ITACaRT, count",10,0.250,"2,287,891,647,275",+0.0002848,0.00085,0.896,-,-
+Medium countries,Ukraine,"ITACaRT, count",11,0.0100,"57,197,291,114,145",-0.0008993,0.00085,0.972,-,-
+Medium countries,Ukraine,"ITACaRT, count",12,0.00250,"228,789,164,465,579",-0.0008600,0.00085,0.991,-,-
+Medium countries,Ukraine,"ITACaRT, count",13,0.000100,"5,719,729,111,701,756",-0.0008491,0.00085,0.987,-,-
+Medium countries,Ukraine,H3,5,"252,903,114","2,365","+4,247",0.00072,0.101,0.00627,98.2081
+Medium countries,Ukraine,H3,6,"36,129,047","16,440","-2,706",0.00072,0.408,0.0726,99.3080
+Medium countries,Ukraine,H3,7,"5,161,293","115,030","-3,126",0.00072,2.36,0.473,99.7316
+Medium countries,Ukraine,S2,9,"324,290,989","1,750","-4,331",0.00072,0.275,0.0273,98.1160
+Medium countries,Ukraine,S2,10,"81,072,747","7,009","-3,375",0.00072,1.14,0.168,99.0666
+Medium countries,Ukraine,S2,11,"20,268,187","28,043","-3,123",0.00072,4.48,0.679,99.4704
+Medium countries,Ukraine,S2,12,"5,067,047","112,181","-3,039",0.00072,18.6,3.22,99.7292
+Medium countries,Ukraine,rHEALPix,6,"159,963,076","3,570","-1,582",0.00072,274,-,98.5660
+Medium countries,Madagascar,"ITACaRT, count",1,"100,000,000","5,930",+288.9,0.00087,0.352,-,-
+Medium countries,Madagascar,"ITACaRT, count",2,"25,000,000","23,711",-90.60,0.00087,0.358,-,-
+Medium countries,Madagascar,"ITACaRT, count",3,"1,000,000","592,853",+40.97,0.00087,0.381,-,-
+Medium countries,Madagascar,"ITACaRT, count",4,"250,000","2,371,309",-2.468,0.00087,0.399,-,-
+Medium countries,Madagascar,"ITACaRT, count",5,"10,000","59,282,856",-0.2585,0.00087,0.480,-,-
+Medium countries,Madagascar,"ITACaRT, count",6,"2,500","237,131,498",+0.05360,0.00087,0.516,-,-
+Medium countries,Madagascar,"ITACaRT, count",7,100,"5,928,287,162",+0.005015,0.00087,0.599,-,-
+Medium countries,Madagascar,"ITACaRT, count",8,25.0,"23,713,148,487",-0.001775,0.00087,0.598,-,-
+Medium countries,Madagascar,"ITACaRT, count",9,1.00,"592,828,712,589",-0.001076,0.00087,0.619,-,-
+Medium countries,Madagascar,"ITACaRT, count",10,0.250,"2,371,314,851,420",-0.0006275,0.00087,0.634,-,-
+Medium countries,Madagascar,"ITACaRT, count",11,0.0100,"59,282,871,271,700",-0.0008603,0.00087,0.656,-,-
+Medium countries,Madagascar,"ITACaRT, count",12,0.00250,"237,131,485,084,705",-0.0008692,0.00087,0.635,-,-
+Medium countries,Madagascar,"ITACaRT, count",13,0.000100,"5,928,287,127,116,079",-0.0008694,0.00087,0.680,-,-
+Medium countries,Madagascar,H3,5,"252,903,114","2,277","+1,127",0.00085,0.0764,0.00727,98.6265
+Medium countries,Madagascar,H3,6,"36,129,047","15,954","+2,038",0.00085,0.277,0.0544,99.4451
+Medium countries,Madagascar,H3,7,"5,161,293","111,771","+2,868",0.00085,1.62,0.472,99.7521
+Medium countries,Madagascar,S2,9,"324,290,989","2,182","+2,687",0.00085,0.334,0.0342,98.4795
+Medium countries,Madagascar,S2,10,"81,072,747","8,736","+3,479",0.00085,1.31,0.152,99.2187
+Medium countries,Madagascar,S2,11,"20,268,187","34,915","+2,642",0.00085,5.29,0.919,99.5809
+Medium countries,Madagascar,S2,12,"5,067,047","139,708","+2,984",0.00085,22.1,3.27,99.7879
+Medium countries,Madagascar,rHEALPix,6,"159,963,076","3,708",+530.3,0.00085,1.95,-,98.7512
+Medium countries,Madagascar,rHEALPix,7,"17,773,675","33,363",+260.5,0.00085,17.3,-,99.6322
+Medium countries,Sweden,"ITACaRT, count",1,"100,000,000","4,449","-1,684",0.00073,0.428,-,-
+Medium countries,Sweden,"ITACaRT, count",2,"25,000,000","17,831",+279.2,0.00073,0.448,-,-
+Medium countries,Sweden,"ITACaRT, count",3,"1,000,000","445,645",-12.50,0.00073,0.452,-,-
+Medium countries,Sweden,"ITACaRT, count",4,"250,000","1,782,658",+31.25,0.00073,0.530,-,-
+Medium countries,Sweden,"ITACaRT, count",5,"10,000","44,565,104",+1.049,0.00073,0.669,-,-
+Medium countries,Sweden,"ITACaRT, count",6,"2,500","178,260,073",-0.8751,0.00073,0.797,-,-
+Medium countries,Sweden,"ITACaRT, count",7,100,"4,456,505,821",+0.02155,0.00073,1.09,-,-
+Medium countries,Sweden,"ITACaRT, count",8,25.0,"17,826,022,890",-0.0005479,0.00073,1.14,-,-
+Medium countries,Sweden,"ITACaRT, count",9,1.00,"445,650,572,322",-0.0003863,0.00073,1.23,-,-
+Medium countries,Sweden,"ITACaRT, count",10,0.250,"1,782,602,289,036",-0.0005277,0.00073,1.25,-,-
+Medium countries,Sweden,"ITACaRT, count",11,0.0100,"44,565,057,238,608",-0.0002425,0.00073,1.31,-,-
+Medium countries,Sweden,"ITACaRT, count",12,0.00250,"178,260,228,952,721",-0.0002521,0.00073,1.32,-,-
+Medium countries,Sweden,"ITACaRT, count",13,0.000100,"4,456,505,723,840,506",-0.0002471,0.00073,1.34,-,-
+Medium countries,Sweden,H3,5,"252,903,114","2,455","-7,392",0.00082,0.0940,0.00864,98.0566
+Medium countries,Sweden,H3,6,"36,129,047","17,211","-5,839",0.00082,0.366,0.0494,99.2104
+Medium countries,Sweden,H3,7,"5,161,293","120,466","-5,933",0.00082,2.07,0.385,99.7220
+Medium countries,Sweden,S2,9,"324,290,989","1,230","-6,582",0.00082,0.264,0.0205,97.4265
+Medium countries,Sweden,S2,10,"81,072,747","4,915","-7,123",0.00082,0.953,0.0812,98.8293
+Medium countries,Sweden,S2,11,"20,268,187","19,691","-5,634",0.00082,3.77,0.320,99.3148
+Medium countries,Sweden,S2,12,"5,067,047","78,744","-5,843",0.00082,15.9,1.49,99.6778
+Medium countries,Sweden,rHEALPix,6,"159,963,076","2,780","-2,139",0.00082,273,-,98.0911
+Medium countries,Kenya,"ITACaRT, count",1,"100,000,000","5,925",+523.6,0.0014,0.314,-,-
+Medium countries,Kenya,"ITACaRT, count",2,"25,000,000","23,689",+59.26,0.0014,0.313,-,-
+Medium countries,Kenya,"ITACaRT, count",3,"1,000,000","592,213",+39.00,0.0014,0.340,-,-
+Medium countries,Kenya,"ITACaRT, count",4,"250,000","2,368,756",-1.532,0.0014,0.352,-,-
+Medium countries,Kenya,"ITACaRT, count",5,"10,000","59,219,071",+1.356,0.0014,0.437,-,-
+Medium countries,Kenya,"ITACaRT, count",6,"2,500","236,876,094",+0.5534,0.0014,0.474,-,-
+Medium countries,Kenya,"ITACaRT, count",7,100,"5,921,899,115",+0.007153,0.0014,0.536,-,-
+Medium countries,Kenya,"ITACaRT, count",8,25.0,"23,687,595,018",-0.05372,0.0014,0.542,-,-
+Medium countries,Kenya,"ITACaRT, count",9,1.00,"592,189,903,315",-0.006668,0.0014,0.585,-,-
+Medium countries,Kenya,"ITACaRT, count",10,0.250,"2,368,759,618,284",-0.004547,0.0014,0.594,-,-
+Medium countries,Kenya,"ITACaRT, count",11,0.0100,"59,218,990,667,429",-0.0009956,0.0014,0.597,-,-
+Medium countries,Kenya,"ITACaRT, count",12,0.00250,"236,875,962,592,031",-0.001324,0.0014,0.602,-,-
+Medium countries,Kenya,"ITACaRT, count",13,0.000100,"5,921,899,064,393,461",-0.001392,0.0014,0.618,-,-
+Medium countries,Kenya,H3,5,"252,903,114","2,215","+3,928",0.00075,0.0625,0.00561,98.7590
+Medium countries,Kenya,H3,6,"36,129,047","15,514","+4,481",0.00075,0.241,0.0437,99.5651
+Medium countries,Kenya,H3,7,"5,161,293","108,589","+4,386",0.00075,1.41,0.327,99.8110
+Medium countries,Kenya,S2,9,"324,290,989","2,272","+1,337",0.00075,0.294,0.0590,98.8580
+Medium countries,Kenya,S2,10,"81,072,747","9,117","+4,935",0.00075,1.18,0.228,99.3764
+Medium countries,Kenya,S2,11,"20,268,187","36,424","+3,597",0.00075,4.65,0.596,99.6789
+Medium countries,Kenya,S2,12,"5,067,047","145,855","+4,530",0.00075,19.7,3.67,99.8474
+Medium countries,Kenya,rHEALPix,6,"159,963,076","3,707","+1,339",0.00075,1.74,-,99.1380
+Medium countries,Kenya,rHEALPix,7,"17,773,675","33,341",+679.2,0.00075,15.2,-,99.6563
+Medium countries,Kenya,rHEALPix,8,"1,974,853","299,843",-74.51,0.00075,135,-,99.8816
+Medium countries,Uruguay,"ITACaRT, count",1,"100,000,000","1,773",-943.9,0.0030,0.155,-,-
+Medium countries,Uruguay,"ITACaRT, count",2,"25,000,000","7,102",+464.8,0.0030,0.148,-,-
+Medium countries,Uruguay,"ITACaRT, count",3,"1,000,000","177,468",+2.708,0.0030,0.165,-,-
+Medium countries,Uruguay,"ITACaRT, count",4,"250,000","709,881",+15.39,0.0030,0.179,-,-
+Medium countries,Uruguay,"ITACaRT, count",5,"10,000","17,746,741",-0.6169,0.0030,0.231,-,-
+Medium countries,Uruguay,"ITACaRT, count",6,"2,500","70,986,957",-0.7155,0.0030,0.219,-,-
+Medium countries,Uruguay,"ITACaRT, count",7,100,"1,774,675,177",-0.01006,0.0030,0.235,-,-
+Medium countries,Uruguay,"ITACaRT, count",8,25.0,"7,098,700,758",-0.003019,0.0030,0.238,-,-
+Medium countries,Uruguay,"ITACaRT, count",9,1.00,"177,467,518,953",-0.003002,0.0030,0.258,-,-
+Medium countries,Uruguay,"ITACaRT, count",10,0.250,"709,870,075,804",-0.003013,0.0030,0.253,-,-
+Medium countries,Uruguay,"ITACaRT, count",11,0.0100,"17,746,751,896,611",-0.002928,0.0030,0.255,-,-
+Medium countries,Uruguay,"ITACaRT, count",12,0.00250,"70,987,007,584,629",-0.002954,0.0030,0.248,-,-
+Medium countries,Uruguay,"ITACaRT, count",13,0.000100,"1,774,675,189,615,710",-0.002954,0.0030,0.257,-,-
+Medium countries,Uruguay,H3,6,"36,129,047","6,510",+745.7,0.00074,0.0586,0.0195,99.4082
+Medium countries,Uruguay,H3,7,"5,161,293","45,556",+477.7,0.00074,0.323,0.187,99.7600
+Medium countries,Uruguay,H3,8,"737,328","318,912",+540.3,0.00074,2.08,1.18,99.9125
+Medium countries,Uruguay,S2,10,"81,072,747","2,406",+292.6,0.00074,0.239,0.0497,98.7838
+Medium countries,Uruguay,S2,11,"20,268,187","9,626",+553.9,0.00074,0.957,0.250,99.3876
+Medium countries,Uruguay,S2,12,"5,067,047","38,504",+529.8,0.00074,3.88,0.700,99.7092
+Medium countries,Uruguay,S2,13,"1,266,762","154,024",+591.0,0.00074,16.4,3.03,99.8556
+Medium countries,Uruguay,rHEALPix,6,"159,963,076","1,101","-7,597",0.00074,0.445,-,98.4218
+Medium countries,Uruguay,rHEALPix,7,"17,773,675","9,987",+215.1,0.00074,3.90,-,99.4528
+Medium countries,Uruguay,rHEALPix,8,"1,974,853","89,880",+181.7,0.00074,35.2,-,99.8129
+Small countries,Sri Lanka,"ITACaRT, count",1,"100,000,000",662,"-1,376",0.0024,0.177,-,-
+Small countries,Sri Lanka,"ITACaRT, count",2,"25,000,000","2,656","+1,641",0.0024,0.182,-,-
+Small countries,Sri Lanka,"ITACaRT, count",3,"1,000,000","66,277",-214.5,0.0024,0.196,-,-
+Small countries,Sri Lanka,"ITACaRT, count",4,"250,000","265,158",-25.89,0.0024,0.204,-,-
+Small countries,Sri Lanka,"ITACaRT, count",5,"10,000","6,629,080",-6.280,0.0024,0.290,-,-
+Small countries,Sri Lanka,"ITACaRT, count",6,"2,500","26,516,555",+2.582,0.0024,0.328,-,-
+Small countries,Sri Lanka,"ITACaRT, count",7,100,"662,912,453",+0.4371,0.0024,0.418,-,-
+Small countries,Sri Lanka,"ITACaRT, count",8,25.0,"2,651,648,222",-0.1625,0.0024,0.450,-,-
+Small countries,Sri Lanka,"ITACaRT, count",9,1.00,"66,291,218,555",+0.03365,0.0024,0.473,-,-
+Small countries,Sri Lanka,"ITACaRT, count",10,0.250,"265,164,870,553",+0.01982,0.0024,0.486,-,-
+Small countries,Sri Lanka,"ITACaRT, count",11,0.0100,"6,629,121,632,611",+0.00002351,0.0024,0.490,-,-
+Small countries,Sri Lanka,"ITACaRT, count",12,0.00250,"26,516,486,575,081",+0.001707,0.0024,0.505,-,-
+Small countries,Sri Lanka,"ITACaRT, count",13,0.000100,"662,912,164,571,248",+0.002000,0.0024,0.516,-,-
+Small countries,Sri Lanka,H3,6,"36,129,047","1,708","+5,454",0.00069,0.0301,0.00430,97.9339
+Small countries,Sri Lanka,H3,7,"5,161,293","11,946","+4,594",0.00069,0.126,0.0324,99.2285
+Small countries,Sri Lanka,H3,8,"737,328","83,601","+4,335",0.00069,0.689,0.244,99.6582
+Small countries,Sri Lanka,S2,11,"20,268,187","2,855","+3,326",0.00069,0.312,0.0716,98.4898
+Small countries,Sri Lanka,S2,12,"5,067,047","11,439","+4,935",0.00069,1.24,0.193,99.1516
+Small countries,Sri Lanka,S2,13,"1,266,762","45,714","+4,012",0.00069,4.92,0.768,99.5982
+Small countries,Sri Lanka,S2,14,"316,690","182,918","+4,354",0.00069,21.3,3.48,99.8066
+Small countries,Sri Lanka,rHEALPix,7,"17,773,675","3,727",-735.1,0.00069,1.56,-,98.5991
+Small countries,Sri Lanka,rHEALPix,8,"1,974,853","33,576",+248.0,0.00069,13.8,-,99.4887
+Small countries,Sri Lanka,rHEALPix,9,"219,428","302,109",-0.2450,0.00069,125,-,99.8345
+Small countries,Jamaica,"ITACaRT, count",1,"100,000,000",112,"+15,146",0.0011,0.0552,-,-
+Small countries,Jamaica,"ITACaRT, count",2,"25,000,000",437,"-9,780",0.0011,0.0645,-,-
+Small countries,Jamaica,"ITACaRT, count",3,"1,000,000","11,026",-625.1,0.0011,0.0612,-,-
+Small countries,Jamaica,"ITACaRT, count",4,"250,000","44,113",-421.1,0.0011,0.0702,-,-
+Small countries,Jamaica,"ITACaRT, count",5,"10,000","1,103,291",+1.226,0.0011,0.0838,-,-
+Small countries,Jamaica,"ITACaRT, count",6,"2,500","4,413,117",-9.424,0.0011,0.0861,-,-
+Small countries,Jamaica,"ITACaRT, count",7,100,"110,328,979",+0.1293,0.0011,0.0888,-,-
+Small countries,Jamaica,"ITACaRT, count",8,25.0,"441,316,031",+0.3898,0.0011,0.0930,-,-
+Small countries,Jamaica,"ITACaRT, count",9,1.00,"11,032,897,528",+0.09554,0.0011,0.0947,-,-
+Small countries,Jamaica,"ITACaRT, count",10,0.250,"44,131,588,603",+0.06135,0.0011,0.0922,-,-
+Small countries,Jamaica,"ITACaRT, count",11,0.0100,"1,103,289,642,779",-0.004177,0.0011,0.0973,-,-
+Small countries,Jamaica,"ITACaRT, count",12,0.00250,"4,413,158,577,036",-0.002835,0.0011,0.0967,-,-
+Small countries,Jamaica,"ITACaRT, count",13,0.000100,"110,328,964,541,490",-0.001788,0.0011,0.0951,-,-
+Small countries,Jamaica,H3,7,"5,161,293","2,638","+2,836",0.00067,0.0172,0.0104,98.6447
+Small countries,Jamaica,H3,8,"737,328","18,470","+3,062",0.00067,0.0695,0.0532,99.4545
+Small countries,Jamaica,H3,9,"105,333","129,308","+3,207",0.00067,0.422,0.574,99.7879
+Small countries,Jamaica,S2,12,"5,067,047","1,761","+2,955",0.00067,0.201,0.0395,98.3219
+Small countries,Jamaica,S2,13,"1,266,762","7,045","+3,110",0.00067,0.820,0.124,99.1130
+Small countries,Jamaica,S2,14,"316,690","28,171","+2,786",0.00067,3.33,0.494,99.5472
+Small countries,Jamaica,S2,15,"79,173","112,729","+3,186",0.00067,13.9,2.65,99.7388
+Small countries,Jamaica,rHEALPix,8,"1,974,853","5,596","+1,666",0.00067,2.75,-,98.9742
+Small countries,Jamaica,rHEALPix,9,"219,428","50,290",+194.2,0.00067,24.5,-,99.6638
+Small countries,Austria,"ITACaRT, count",1,"100,000,000",839,"-1,110",0.00063,0.210,-,-
+Small countries,Austria,"ITACaRT, count",2,"25,000,000","3,354","-1,705",0.00063,0.198,-,-
+Small countries,Austria,"ITACaRT, count",3,"1,000,000","83,977",-192.9,0.00063,0.219,-,-
+Small countries,Austria,"ITACaRT, count",4,"250,000","335,957",-47.01,0.00063,0.217,-,-
+Small countries,Austria,"ITACaRT, count",5,"10,000","8,399,315",-0.5751,0.00063,0.285,-,-
+Small countries,Austria,"ITACaRT, count",6,"2,500","33,597,263",-0.4858,0.00063,0.307,-,-
+Small countries,Austria,"ITACaRT, count",7,100,"839,932,215",+0.2762,0.00063,0.335,-,-
+Small countries,Austria,"ITACaRT, count",8,25.0,"3,359,727,729",-0.06048,0.00063,0.342,-,-
+Small countries,Austria,"ITACaRT, count",9,1.00,"83,993,198,083",-0.002637,0.00063,0.381,-,-
+Small countries,Austria,"ITACaRT, count",10,0.250,"335,972,792,042",-0.003500,0.00063,0.364,-,-
+Small countries,Austria,"ITACaRT, count",11,0.0100,"8,399,319,826,538",-0.0004658,0.00063,0.390,-,-
+Small countries,Austria,"ITACaRT, count",12,0.00250,"33,597,279,315,505",-0.0001874,0.00063,0.380,-,-
+Small countries,Austria,"ITACaRT, count",13,0.000100,"839,931,982,851,342",-0.0002306,0.00063,0.396,-,-
+Small countries,Austria,H3,6,"36,129,047","2,346","-2,751",0.0013,0.0467,0.00798,98.1500
+Small countries,Austria,H3,7,"5,161,293","16,411","-3,369",0.0013,0.208,0.0463,99.2928
+Small countries,Austria,H3,8,"737,328","114,927","-2,931",0.0013,1.16,0.416,99.7267
+Small countries,Austria,S2,10,"81,072,747","1,224","-4,837",0.0013,0.188,0.0207,97.5009
+Small countries,Austria,S2,11,"20,268,187","4,902","-3,910",0.0013,0.701,0.0822,98.7271
+Small countries,Austria,S2,12,"5,067,047","19,618","-3,210",0.0013,2.75,0.407,99.3695
+Small countries,Austria,S2,13,"1,266,762","78,500","-2,853",0.0013,11.6,1.63,99.7189
+Small countries,Austria,S2,14,"316,690","313,977","-2,923",0.0013,49.1,5.87,99.8397
+Small countries,Austria,rHEALPix,7,"17,773,675","4,737","+2,389",0.0013,390,-,98.6827
+Small countries,Estonia,"ITACaRT, count",1,"100,000,000",464,"+12,679",0.0070,0.195,-,-
+Small countries,Estonia,"ITACaRT, count",2,"25,000,000","1,831",-961.2,0.0070,0.186,-,-
+Small countries,Estonia,"ITACaRT, count",3,"1,000,000","45,833",+304.7,0.0070,0.199,-,-
+Small countries,Estonia,"ITACaRT, count",4,"250,000","183,265",-60.87,0.0070,0.213,-,-
+Small countries,Estonia,"ITACaRT, count",5,"10,000","4,581,860",-9.585,0.0070,0.291,-,-
+Small countries,Estonia,"ITACaRT, count",6,"2,500","18,327,562",-2.929,0.0070,0.323,-,-
+Small countries,Estonia,"ITACaRT, count",7,100,"458,190,360",-0.06975,0.0070,0.419,-,-
+Small countries,Estonia,"ITACaRT, count",8,25.0,"1,832,761,374",-0.1058,0.0070,0.413,-,-
+Small countries,Estonia,"ITACaRT, count",9,1.00,"45,819,038,893",-0.006615,0.0070,0.426,-,-
+Small countries,Estonia,"ITACaRT, count",10,0.250,"183,276,153,749",-0.01656,0.0070,0.443,-,-
+Small countries,Estonia,"ITACaRT, count",11,0.0100,"4,581,903,889,087",-0.006661,0.0070,0.454,-,-
+Small countries,Estonia,"ITACaRT, count",12,0.00250,"18,327,615,552,853",-0.006852,0.0070,0.466,-,-
+Small countries,Estonia,"ITACaRT, count",13,0.000100,"458,190,388,759,881",-0.006986,0.0070,0.478,-,-
+Small countries,Estonia,H3,6,"36,129,047","1,599","-8,904",0.0022,0.0290,0.00428,97.3729
+Small countries,Estonia,H3,7,"5,161,293","11,219","-6,524",0.0022,0.0959,0.0281,99.0346
+Small countries,Estonia,H3,8,"737,328","78,628","-5,317",0.0022,0.483,0.217,99.5961
+Small countries,Estonia,S2,11,"20,268,187","1,958","-3,824",0.0022,0.228,0.0342,97.5235
+Small countries,Estonia,S2,12,"5,067,047","7,816","-5,832",0.0022,0.837,0.208,98.7025
+Small countries,Estonia,S2,13,"1,266,762","31,280","-5,323",0.0022,3.33,0.571,99.3335
+Small countries,Estonia,S2,14,"316,690","125,138","-5,184",0.0022,14.1,3.54,99.6450
+Small countries,Estonia,rHEALPix,7,"17,773,675","2,580",+808.5,0.0022,186,-,97.5841
+Small countries,Faroe Islands,"ITACaRT, count",1,"100,000,000",15,"+129,075",0.11,0.0681,-,-
+Small countries,Faroe Islands,"ITACaRT, count",2,"25,000,000",48,"-96,740",0.11,0.0687,-,-
+Small countries,Faroe Islands,"ITACaRT, count",3,"1,000,000","1,322","-4,909",0.11,0.0783,-,-
+Small countries,Faroe Islands,"ITACaRT, count",4,"250,000","5,295","-3,592",0.11,0.0804,-,-
+Small countries,Faroe Islands,"ITACaRT, count",5,"10,000","132,849",-23.78,0.11,0.112,-,-
+Small countries,Faroe Islands,"ITACaRT, count",6,"2,500","531,427",+34.56,0.11,0.140,-,-
+Small countries,Faroe Islands,"ITACaRT, count",7,100,"13,285,118",-7.368,0.11,0.191,-,-
+Small countries,Faroe Islands,"ITACaRT, count",8,25.0,"53,140,896",+0.6107,0.11,0.202,-,-
+Small countries,Faroe Islands,"ITACaRT, count",9,1.00,"1,328,521,504",-0.06378,0.11,0.217,-,-
+Small countries,Faroe Islands,"ITACaRT, count",10,0.250,"5,314,085,536",-0.1541,0.11,0.220,-,-
+Small countries,Faroe Islands,"ITACaRT, count",11,0.0100,"132,852,141,933",-0.1275,0.11,0.233,-,-
+Small countries,Faroe Islands,"ITACaRT, count",12,0.00250,"531,408,588,328",-0.08876,0.11,0.232,-,-
+Small countries,Faroe Islands,"ITACaRT, count",13,0.000100,"13,285,214,502,397",-0.1042,0.11,0.234,-,-
+Small countries,Faroe Islands,H3,8,"737,328","2,298","-5,535",0.098,0.00974,0.00922,95.0499
+Small countries,Faroe Islands,H3,9,"105,333","16,096","-4,923",0.098,0.0337,0.0411,98.1063
+Small countries,Faroe Islands,H3,10,"15,048","112,527","-6,201",0.098,0.166,0.423,99.3187
+Small countries,Faroe Islands,S2,13,"1,266,762","1,029","+6,340",0.098,0.198,0.0163,92.9238
+Small countries,Faroe Islands,S2,14,"316,690","4,079","-2,718",0.098,0.694,0.0942,96.3039
+Small countries,Faroe Islands,S2,15,"79,173","16,255","-6,436",0.098,2.56,0.257,98.1581
+Small countries,Faroe Islands,S2,16,"19,793","65,087","-5,416",0.098,10.2,1.48,99.0766
+Small countries,Faroe Islands,S2,17,"4,948","260,206","-5,956",0.098,43.1,6.35,99.5781
+Small countries,Lesotho,"ITACaRT, count",1,"100,000,000",297,"-13,503",0.0026,0.0695,-,-
+Small countries,Lesotho,"ITACaRT, count",2,"25,000,000","1,207","+2,275",0.0026,0.0739,-,-
+Small countries,Lesotho,"ITACaRT, count",3,"1,000,000","30,109",+82.44,0.0026,0.0863,-,-
+Small countries,Lesotho,"ITACaRT, count",4,"250,000","120,417",-75.33,0.0026,0.0832,-,-
+Small countries,Lesotho,"ITACaRT, count",5,"10,000","3,010,691",+13.02,0.0026,0.109,-,-
+Small countries,Lesotho,"ITACaRT, count",6,"2,500","12,042,658",+4.216,0.0026,0.105,-,-
+Small countries,Lesotho,"ITACaRT, count",7,100,"301,065,310",+0.4294,0.0026,0.107,-,-
+Small countries,Lesotho,"ITACaRT, count",8,25.0,"1,204,260,751",+0.02334,0.0026,0.112,-,-
+Small countries,Lesotho,"ITACaRT, count",9,1.00,"30,106,516,210",-0.06186,0.0026,0.111,-,-
+Small countries,Lesotho,"ITACaRT, count",10,0.250,"120,426,071,312",-0.008114,0.0026,0.112,-,-
+Small countries,Lesotho,"ITACaRT, count",11,0.0100,"3,010,651,800,360",-0.002282,0.0026,0.114,-,-
+Small countries,Lesotho,"ITACaRT, count",12,0.00250,"12,042,607,192,868",-0.002994,0.0026,0.115,-,-
+Small countries,Lesotho,"ITACaRT, count",13,0.000100,"301,065,179,937,705",-0.002608,0.0026,0.118,-,-
+Small countries,Lesotho,H3,7,"5,161,293","5,470",-755.6,0.0012,0.0289,0.0145,99.3185
+Small countries,Lesotho,H3,8,"737,328","38,359","+1,047",0.0012,0.151,0.155,99.7185
+Small countries,Lesotho,H3,9,"105,333","268,535","+1,130",0.0012,0.984,0.857,99.9110
+Small countries,Lesotho,S2,11,"20,268,187","1,408","+1,206",0.0012,0.165,0.0233,98.5758
+Small countries,Lesotho,S2,12,"5,067,047","5,633","+1,382",0.0012,0.601,0.103,99.3238
+Small countries,Lesotho,S2,13,"1,266,762","22,531","+1,345",0.0012,2.48,0.461,99.6704
+Small countries,Lesotho,S2,14,"316,690","90,106","+1,148",0.0012,10.3,1.47,99.8340
+Small countries,Lesotho,rHEALPix,7,"17,773,675","1,693",-521.0,0.0012,0.798,-,98.7161
+Small countries,Lesotho,rHEALPix,8,"1,974,853","15,246",+69.34,0.0012,6.99,-,99.5741
+Small countries,Lesotho,rHEALPix,9,"219,428","137,208",+25.61,0.0012,63.1,-,99.8605
+Small countries,Falkland Islands,"ITACaRT, count",1,"100,000,000",116,+239.4,0.020,0.217,-,-
+Small countries,Falkland Islands,"ITACaRT, count",2,"25,000,000",455,"-19,162",0.020,0.228,-,-
+Small countries,Falkland Islands,"ITACaRT, count",3,"1,000,000","11,593",-364.2,0.020,0.239,-,-
+Small countries,Falkland Islands,"ITACaRT, count",4,"250,000","46,399",+217.8,0.020,0.260,-,-
+Small countries,Falkland Islands,"ITACaRT, count",5,"10,000","1,159,753",+26.39,0.020,0.406,-,-
+Small countries,Falkland Islands,"ITACaRT, count",6,"2,500","4,639,010",+25.96,0.020,0.518,-,-
+Small countries,Falkland Islands,"ITACaRT, count",7,100,"115,972,881",+5.535,0.020,0.730,-,-
+Small countries,Falkland Islands,"ITACaRT, count",8,25.0,"463,888,184",-1.665,0.020,0.769,-,-
+Small countries,Falkland Islands,"ITACaRT, count",9,1.00,"11,597,220,907",-0.2588,0.020,0.824,-,-
+Small countries,Falkland Islands,"ITACaRT, count",10,0.250,"46,388,893,298",-0.05032,0.020,0.827,-,-
+Small countries,Falkland Islands,"ITACaRT, count",11,0.0100,"1,159,722,414,637",+0.02055,0.020,0.858,-,-
+Small countries,Falkland Islands,"ITACaRT, count",12,0.00250,"4,638,889,659,107",+0.02067,0.020,0.866,-,-
+Small countries,Falkland Islands,"ITACaRT, count",13,0.000100,"115,972,241,467,939",+0.02059,0.020,0.897,-,-
+Small countries,Falkland Islands,H3,7,"5,161,293","2,531","+5,222",0.014,0.0457,0.00720,94.8030
+Small countries,Falkland Islands,H3,8,"737,328","17,569","-3,157",0.014,0.139,0.0578,98.0302
+Small countries,Falkland Islands,H3,9,"105,333","122,913","-3,717",0.014,0.669,0.376,99.1927
+Small countries,Falkland Islands,S2,12,"5,067,047","2,139","-6,661",0.014,0.385,0.0437,94.2041
+Small countries,Falkland Islands,S2,13,"1,266,762","8,583","-3,508",0.014,1.47,0.169,97.1737
+Small countries,Falkland Islands,S2,14,"316,690","34,301","-4,389",0.014,5.77,0.793,98.5394
+Small countries,Falkland Islands,S2,15,"79,173","137,258","-3,996",0.014,24.7,2.39,99.2484
+Microstates and islands,Singapore,"ITACaRT, count",1,"100,000,000",6,"+175,311",0.064,0.00953,-,-
+Microstates and islands,Singapore,"ITACaRT, count",2,"25,000,000",21,"+28,397",0.064,0.00847,-,-
+Microstates and islands,Singapore,"ITACaRT, count",3,"1,000,000",513,"+4,891",0.064,0.00917,-,-
+Microstates and islands,Singapore,"ITACaRT, count",4,"250,000","2,038","-1,965",0.064,0.01000,-,-
+Microstates and islands,Singapore,"ITACaRT, count",5,"10,000","51,058",+150.5,0.064,0.0123,-,-
+Microstates and islands,Singapore,"ITACaRT, count",6,"2,500","204,203",+8.475,0.064,0.0148,-,-
+Microstates and islands,Singapore,"ITACaRT, count",7,100,"5,105,037",+1.031,0.064,0.0132,-,-
+Microstates and islands,Singapore,"ITACaRT, count",8,25.0,"20,420,127",+0.002544,0.064,0.0129,-,-
+Microstates and islands,Singapore,"ITACaRT, count",9,1.00,"510,503,234",+0.1181,0.064,0.0130,-,-
+Microstates and islands,Singapore,"ITACaRT, count",10,0.250,"2,042,012,782",+0.04270,0.064,0.0131,-,-
+Microstates and islands,Singapore,"ITACaRT, count",11,0.0100,"51,050,320,539",+0.06207,0.064,0.0154,-,-
+Microstates and islands,Singapore,"ITACaRT, count",12,0.00250,"204,201,282,741",+0.06494,0.064,0.0135,-,-
+Microstates and islands,Singapore,"ITACaRT, count",13,0.000100,"5,105,032,063,446",+0.06394,0.064,0.0140,-,-
+Microstates and islands,Singapore,H3,9,"105,333","4,286","+4,628",0.00077,0.00594,0.0109,99.2543
+Microstates and islands,Singapore,H3,10,"15,048","30,024","+5,366",0.00077,0.0355,0.128,99.7179
+Microstates and islands,Singapore,H3,11,"2,150","209,987","+4,499",0.00077,0.238,0.652,99.8600
+Microstates and islands,Singapore,S2,14,"316,690","1,529","+5,985",0.00077,0.143,0.0246,98.7674
+Microstates and islands,Singapore,S2,15,"79,173","6,114","+5,654",0.00077,0.560,0.101,99.3358
+Microstates and islands,Singapore,S2,16,"19,793","24,433","+4,709",0.00077,2.25,0.451,99.6546
+Microstates and islands,Singapore,S2,17,"4,948","97,704","+4,421",0.00077,9.54,2.33,99.8491
+Microstates and islands,Singapore,rHEALPix,9,"219,428","2,326",-222.2,0.00077,0.997,-,98.9633
+Microstates and islands,Singapore,rHEALPix,10,"24,381","20,933",-270.0,0.00077,8.64,-,99.6238
+Microstates and islands,Singapore,rHEALPix,11,"2,709","188,445",-15.26,0.00077,76.0,-,99.8513
+Microstates and islands,Malta,"ITACaRT, count",1,"100,000,000",3,"-78,873",0.011,0.0112,-,-
+Microstates and islands,Malta,"ITACaRT, count",2,"25,000,000",12,"-78,873",0.011,0.0101,-,-
+Microstates and islands,Malta,"ITACaRT, count",3,"1,000,000",325,"-2,113",0.011,0.0102,-,-
+Microstates and islands,Malta,"ITACaRT, count",4,"250,000","1,304",+957.8,0.011,0.0111,-,-
+Microstates and islands,Malta,"ITACaRT, count",5,"10,000","32,569",+5.984,0.011,0.0138,-,-
+Microstates and islands,Malta,"ITACaRT, count",6,"2,500","130,277",+13.66,0.011,0.0145,-,-
+Microstates and islands,Malta,"ITACaRT, count",7,100,"3,256,893",+3.835,0.011,0.0189,-,-
+Microstates and islands,Malta,"ITACaRT, count",8,25.0,"13,027,507",-1.155,0.011,0.0159,-,-
+Microstates and islands,Malta,"ITACaRT, count",9,1.00,"325,688,074",+0.07026,0.011,0.0159,-,-
+Microstates and islands,Malta,"ITACaRT, count",10,0.250,"1,302,752,257",+0.04032,0.011,0.0151,-,-
+Microstates and islands,Malta,"ITACaRT, count",11,0.0100,"32,568,805,451",+0.01041,0.011,0.0159,-,-
+Microstates and islands,Malta,"ITACaRT, count",12,0.00250,"130,275,221,905",+0.01119,0.011,0.0156,-,-
+Microstates and islands,Malta,"ITACaRT, count",13,0.000100,"3,256,880,547,558",+0.01117,0.011,0.0175,-,-
+Microstates and islands,Malta,H3,9,"105,333","2,702",+875.5,0.0100,0.00431,0.0101,98.6441
+Microstates and islands,Malta,H3,10,"15,048","18,896",-78.27,0.0100,0.0264,0.0661,99.5014
+Microstates and islands,Malta,H3,11,"2,150","132,233",-373.6,0.0100,0.149,0.551,99.8285
+Microstates and islands,Malta,S2,14,"316,690","1,048",+342.0,0.0100,0.125,0.0151,97.7959
+Microstates and islands,Malta,S2,15,"79,173","4,196","+1,298",0.0100,0.399,0.103,98.8554
+Microstates and islands,Malta,S2,16,"19,793","16,767",+284.0,0.0100,1.62,0.363,99.3860
+Microstates and islands,Malta,S2,17,"4,948","67,029",-297.4,0.0100,6.86,1.57,99.7289
+Microstates and islands,Malta,S2,18,"1,237","268,198",+8.276,0.0100,29.0,4.48,99.8365
+Microstates and islands,Malta,rHEALPix,9,"219,428","1,483",-848.0,0.0100,0.683,-,98.0584
+Microstates and islands,Malta,rHEALPix,10,"24,381","13,363",+349.7,0.0100,5.87,-,99.3264
+Microstates and islands,Malta,rHEALPix,11,"2,709","120,223",-16.27,0.0100,52.6,-,99.7528
+Microstates and islands,Monaco,"ITACaRT, count",1,"100,000,000",0,"-1,000,000",0.11,0.00194,-,-
+Microstates and islands,Monaco,"ITACaRT, count",2,"25,000,000",0,"-1,000,000",0.11,0.00167,-,-
+Microstates and islands,Monaco,"ITACaRT, count",3,"1,000,000",18,"-44,570",0.11,0.00198,-,-
+Microstates and islands,Monaco,"ITACaRT, count",4,"250,000",76,"+8,510",0.11,0.00187,-,-
+Microstates and islands,Monaco,"ITACaRT, count",5,"10,000","1,880","-2,106",0.11,0.00254,-,-
+Microstates and islands,Monaco,"ITACaRT, count",6,"2,500","7,537",+149.7,0.11,0.00223,-,-
+Microstates and islands,Monaco,"ITACaRT, count",7,100,"188,396",-4.263,0.11,0.00267,-,-
+Microstates and islands,Monaco,"ITACaRT, count",8,25.0,"753,582",-6.917,0.11,0.00260,-,-
+Microstates and islands,Monaco,"ITACaRT, count",9,1.00,"18,839,666",-0.7597,0.11,0.00270,-,-
+Microstates and islands,Monaco,"ITACaRT, count",10,0.250,"75,358,724",+0.03650,0.11,0.00271,-,-
+Microstates and islands,Monaco,"ITACaRT, count",11,0.0100,"1,883,968,252",+0.1172,0.11,0.00398,-,-
+Microstates and islands,Monaco,"ITACaRT, count",12,0.00250,"7,535,872,990",+0.1148,0.11,0.00357,-,-
+Microstates and islands,Monaco,"ITACaRT, count",13,0.000100,"188,396,824,233",+0.1120,0.11,0.00271,-,-
+Microstates and islands,Monaco,H3,10,"15,048","1,243","-5,826",0.14,0.00175,0.00345,98.6701
+Microstates and islands,Monaco,H3,11,"2,150","8,732","-2,285",0.14,0.00762,0.0262,99.4978
+Microstates and islands,Monaco,H3,12,307,"61,154","-1,796",0.14,0.0505,0.265,99.8173
+Microstates and islands,Monaco,S2,17,"4,948","5,240",-413.4,0.14,0.463,0.0821,99.3560
+Microstates and islands,Monaco,S2,18,"1,237","20,942","-1,274",0.14,1.82,0.361,99.6873
+Microstates and islands,Monaco,S2,19,309,"83,714","-1,917",0.14,7.74,1.59,99.8404
+Microstates and islands,Monaco,S2,20,77.3,"334,848","-1,941",0.14,33.4,8.06,99.8992
+Microstates and islands,Monaco,rHEALPix,11,"2,709","6,960",+789.9,0.14,443,-,99.3030
+Microstates and islands,Isle of Man,"ITACaRT, count",1,"100,000,000",6,"+43,810",0.044,0.0112,-,-
+Microstates and islands,Isle of Man,"ITACaRT, count",2,"25,000,000",22,"-43,174",0.044,0.0111,-,-
+Microstates and islands,Isle of Man,"ITACaRT, count",3,"1,000,000",575,+317.7,0.044,0.0119,-,-
+Microstates and islands,Isle of Man,"ITACaRT, count",4,"250,000","2,303","+1,622",0.044,0.0128,-,-
+Microstates and islands,Isle of Man,"ITACaRT, count",5,"10,000","57,464",-308.6,0.044,0.0161,-,-
+Microstates and islands,Isle of Man,"ITACaRT, count",6,"2,500","229,916",-47.66,0.044,0.0206,-,-
+Microstates and islands,Isle of Man,"ITACaRT, count",7,100,"5,748,184",+1.752,0.044,0.0182,-,-
+Microstates and islands,Isle of Man,"ITACaRT, count",8,25.0,"22,992,722",+1.143,0.044,0.0184,-,-
+Microstates and islands,Isle of Man,"ITACaRT, count",9,1.00,"574,817,421",+0.04842,0.044,0.0185,-,-
+Microstates and islands,Isle of Man,"ITACaRT, count",10,0.250,"2,299,269,624",+0.02232,0.044,0.0186,-,-
+Microstates and islands,Isle of Man,"ITACaRT, count",11,0.0100,"57,481,741,937",+0.04558,0.044,0.0187,-,-
+Microstates and islands,Isle of Man,"ITACaRT, count",12,0.00250,"229,926,967,532",+0.04464,0.044,0.0190,-,-
+Microstates and islands,Isle of Man,"ITACaRT, count",13,0.000100,"5,748,174,186,090",+0.04426,0.044,0.0219,-,-
+Microstates and islands,Isle of Man,H3,9,"105,333","6,017","-4,950",0.038,0.0105,0.0169,99.2470
+Microstates and islands,Isle of Man,H3,10,"15,048","42,139","-4,480",0.038,0.0575,0.182,99.7481
+Microstates and islands,Isle of Man,H3,11,"2,150","295,008","-4,361",0.038,0.376,1.35,99.8953
+Microstates and islands,Isle of Man,S2,14,"316,690","2,078","-2,459",0.038,0.250,0.0526,98.6665
+Microstates and islands,Isle of Man,S2,15,"79,173","8,302","-3,663",0.038,1.01,0.219,99.3547
+Microstates and islands,Isle of Man,S2,16,"19,793","33,179","-4,533",0.038,4.26,0.703,99.6943
+Microstates and islands,Isle of Man,S2,17,"4,948","132,742","-4,338",0.038,18.2,2.92,99.8698
+Microstates and islands,Isle of Man,rHEALPix,9,"219,428","2,617",-998.7,0.038,236,-,98.9206
+Microstates and islands,Nauru,"ITACaRT, count",1,"100,000,000",0,"-1,000,000",0.50,0.00233,-,-
+Microstates and islands,Nauru,"ITACaRT, count",2,"25,000,000",1,"-130,946",0.50,0.00188,-,-
+Microstates and islands,Nauru,"ITACaRT, count",3,"1,000,000",29,"+8,102",0.50,0.00205,-,-
+Microstates and islands,Nauru,"ITACaRT, count",4,"250,000",113,"-17,969",0.50,0.00239,-,-
+Microstates and islands,Nauru,"ITACaRT, count",5,"10,000","2,877",+107.0,0.50,0.00286,-,-
+Microstates and islands,Nauru,"ITACaRT, count",6,"2,500","11,506",-66.81,0.50,0.00260,-,-
+Microstates and islands,Nauru,"ITACaRT, count",7,100,"287,674",+16.61,0.50,0.00283,-,-
+Microstates and islands,Nauru,"ITACaRT, count",8,25.0,"1,150,682",+4.447,0.50,0.00271,-,-
+Microstates and islands,Nauru,"ITACaRT, count",9,1.00,"28,766,935",+0.4498,0.50,0.00334,-,-
+Microstates and islands,Nauru,"ITACaRT, count",10,0.250,"115,067,755",+0.5802,0.50,0.00390,-,-
+Microstates and islands,Nauru,"ITACaRT, count",11,0.0100,"2,876,693,672",+0.5096,0.50,0.00390,-,-
+Microstates and islands,Nauru,"ITACaRT, count",12,0.00250,"11,506,774,627",+0.5043,0.50,0.00296,-,-
+Microstates and islands,Nauru,"ITACaRT, count",13,0.000100,"287,669,365,846",+0.5049,0.50,0.00295,-,-
+Microstates and islands,Nauru,H3,10,"15,048","2,413","+8,077",0.0020,0.00248,0.00891,99.0639
+Microstates and islands,Nauru,H3,11,"2,150","16,837","+4,855",0.0020,0.0149,0.0461,99.6303
+Microstates and islands,Nauru,H3,12,307,"117,834","+4,642",0.0020,0.103,0.357,99.8762
+Microstates and islands,Nauru,S2,16,"19,793","1,412","+6,436",0.0020,0.118,0.0225,98.7643
+Microstates and islands,Nauru,S2,17,"4,948","5,638","+4,655",0.0020,0.420,0.142,99.3401
+Microstates and islands,Nauru,S2,18,"1,237","22,550","+4,566",0.0020,1.72,0.379,99.7098
+Microstates and islands,Nauru,S2,19,309,"90,188","+4,432",0.0020,7.38,1.61,99.8576
+Microstates and islands,Nauru,rHEALPix,10,"24,381","1,180",+88.24,0.0020,0.424,-,98.7820
+Microstates and islands,Nauru,rHEALPix,11,"2,709","10,621",+182.4,0.0020,3.68,-,99.5434
+Microstates and islands,Nauru,rHEALPix,12,301,"95,577",+56.85,0.0020,32.5,-,99.8688
+Microstates and islands,Norfolk Island,"ITACaRT, count",1,"100,000,000",1,"+1,430,341",0.25,0.00317,-,-
+Microstates and islands,Norfolk Island,"ITACaRT, count",2,"25,000,000",1,"-392,415",0.25,0.00339,-,-
+Microstates and islands,Norfolk Island,"ITACaRT, count",3,"1,000,000",41,"-3,560",0.25,0.00347,-,-
+Microstates and islands,Norfolk Island,"ITACaRT, count",4,"250,000",162,"-15,712",0.25,0.00402,-,-
+Microstates and islands,Norfolk Island,"ITACaRT, count",5,"10,000","4,110","-1,130",0.25,0.00476,-,-
+Microstates and islands,Norfolk Island,"ITACaRT, count",6,"2,500","16,461",+145.9,0.25,0.00516,-,-
+Microstates and islands,Norfolk Island,"ITACaRT, count",7,100,"411,452",-31.53,0.25,0.00514,-,-
+Microstates and islands,Norfolk Island,"ITACaRT, count",8,25.0,"1,645,803",-34.57,0.25,0.00677,-,-
+Microstates and islands,Norfolk Island,"ITACaRT, count",9,1.00,"41,146,462",-0.8591,0.25,0.00620,-,-
+Microstates and islands,Norfolk Island,"ITACaRT, count",10,0.250,"164,585,835",-0.9380,0.25,0.00555,-,-
+Microstates and islands,Norfolk Island,"ITACaRT, count",11,0.0100,"4,114,652,225",+0.6052,0.25,0.00559,-,-
+Microstates and islands,Norfolk Island,"ITACaRT, count",12,0.00250,"16,458,609,015",+0.6122,0.25,0.00548,-,-
+Microstates and islands,Norfolk Island,"ITACaRT, count",13,0.000100,"411,465,105,289",+0.3204,0.25,0.00575,-,-
+Microstates and islands,Norfolk Island,H3,10,"15,048","2,446",+22.19,0.036,0.00314,0.00751,98.8386
+Microstates and islands,Norfolk Island,H3,11,"2,150","17,156","+2,007",0.036,0.0190,0.0769,99.5909
+Microstates and islands,Norfolk Island,H3,12,307,"120,019","+1,398",0.036,0.120,0.385,99.8219
+Microstates and islands,Norfolk Island,S2,16,"19,793","1,867","+3,469",0.036,0.189,0.0456,98.5993
+Microstates and islands,Norfolk Island,S2,17,"4,948","7,455","+1,722",0.036,0.774,0.189,99.2846
+Microstates and islands,Norfolk Island,S2,18,"1,237","29,814","+1,520",0.036,3.09,0.504,99.6651
+Microstates and islands,Norfolk Island,S2,19,309,"119,230","+1,302",0.036,13.6,2.10,99.8074
+Microstates and islands,Norfolk Island,rHEALPix,10,"24,381","1,689",+798.1,0.036,0.801,-,98.6233
+Microstates and islands,Norfolk Island,rHEALPix,11,"2,709","15,193",+271.4,0.036,7.01,-,99.5428
+Microstates and islands,Norfolk Island,rHEALPix,12,301,"136,706",+44.66,0.036,63.0,-,99.8556
+Microstates and islands,Heard Island and McDonald Islands,"ITACaRT, count",1,"100,000,000",4,"+13,009",0.027,0.0106,-,-
+Microstates and islands,Heard Island and McDonald Islands,"ITACaRT, count",2,"25,000,000",17,"+76,322",0.027,0.0100,-,-
+Microstates and islands,Heard Island and McDonald Islands,"ITACaRT, count",3,"1,000,000",397,"+5,412",0.027,0.0105,-,-
+Microstates and islands,Heard Island and McDonald Islands,"ITACaRT, count",4,"250,000","1,578",-919.6,0.027,0.0180,-,-
+Microstates and islands,Heard Island and McDonald Islands,"ITACaRT, count",5,"10,000","39,489",+68.04,0.027,0.0149,-,-
+Microstates and islands,Heard Island and McDonald Islands,"ITACaRT, count",6,"2,500","157,944",-7.933,0.027,0.0197,-,-
+Microstates and islands,Heard Island and McDonald Islands,"ITACaRT, count",7,100,"3,948,661",+7.516,0.027,0.0189,-,-
+Microstates and islands,Heard Island and McDonald Islands,"ITACaRT, count",8,25.0,"15,794,492",-2.108,0.027,0.0183,-,-
+Microstates and islands,Heard Island and McDonald Islands,"ITACaRT, count",9,1.00,"394,863,115",-0.04398,0.027,0.0190,-,-
+Microstates and islands,Heard Island and McDonald Islands,"ITACaRT, count",10,0.250,"1,579,452,453",-0.04841,0.027,0.0185,-,-
+Microstates and islands,Heard Island and McDonald Islands,"ITACaRT, count",11,0.0100,"39,486,314,374",+0.02880,0.027,0.0189,-,-
+Microstates and islands,Heard Island and McDonald Islands,"ITACaRT, count",12,0.00250,"157,945,257,121",+0.02643,0.027,0.0192,-,-
+Microstates and islands,Heard Island and McDonald Islands,"ITACaRT, count",13,0.000100,"3,948,631,429,688",+0.02685,0.027,0.0192,-,-
+Microstates and islands,Heard Island and McDonald Islands,H3,9,"105,333","3,560","-5,408",0.00089,0.00626,0.0102,98.8782
+Microstates and islands,Heard Island and McDonald Islands,H3,10,"15,048","24,944","-4,452",0.00089,0.0341,0.0686,99.6008
+Microstates and islands,Heard Island and McDonald Islands,H3,11,"2,150","174,669","-4,104",0.00089,0.214,0.559,99.8488
+Microstates and islands,Heard Island and McDonald Islands,S2,14,"316,690","1,253","-7,319",0.00089,0.179,0.0205,98.0916
+Microstates and islands,Heard Island and McDonald Islands,S2,15,"79,173","5,031","-3,569",0.00089,0.707,0.127,99.0405
+Microstates and islands,Heard Island and McDonald Islands,S2,16,"19,793","20,113","-4,113",0.00089,2.93,0.475,99.4625
+Microstates and islands,Heard Island and McDonald Islands,S2,17,"4,948","80,445","-4,200",0.00089,12.4,1.83,99.8005
+Microstates and islands,Heard Island and McDonald Islands,rHEALPix,9,"219,428","1,803","+1,939",0.00089,189,-,98.4770
+Lots,Lot 12 m2,"ITACaRT, count",1,"100,000,000",0,"-1,000,000",78,0.000411,-,-
+Lots,Lot 12 m2,"ITACaRT, count",2,"25,000,000",0,"-1,000,000",78,0.000586,-,-
+Lots,Lot 12 m2,"ITACaRT, count",3,"1,000,000",0,"-1,000,000",78,0.000479,-,-
+Lots,Lot 12 m2,"ITACaRT, count",4,"250,000",0,"-1,000,000",78,0.000564,-,-
+Lots,Lot 12 m2,"ITACaRT, count",5,"10,000",0,"-1,000,000",78,0.000473,-,-
+Lots,Lot 12 m2,"ITACaRT, count",6,"2,500",0,"-1,000,000",78,0.000407,-,-
+Lots,Lot 12 m2,"ITACaRT, count",7,100,0,"-1,000,000",78,0.000448,-,-
+Lots,Lot 12 m2,"ITACaRT, count",8,25.0,0,"-1,000,000",78,0.000453,-,-
+Lots,Lot 12 m2,"ITACaRT, count",9,1.00,11,"-83,334",78,0.000531,-,-
+Lots,Lot 12 m2,"ITACaRT, count",10,0.250,48,-0.6674,78,0.000543,-,-
+Lots,Lot 12 m2,"ITACaRT, count",11,0.0100,"1,202","+1,666",78,0.000819,-,-
+Lots,Lot 12 m2,"ITACaRT, count",12,0.00250,"4,801",+207.7,78,0.000608,-,-
+Lots,Lot 12 m2,"ITACaRT, count",13,0.000100,"120,012",+99.33,78,0.00111,-,-
+Lots,Lot 12 m2,S2,27,0.00472,"2,605","-3,606",1.3,0.268,0.0391,98.9773
+Lots,Lot 12 m2,S2,28,0.00118,"10,402","-5,327",1.3,1.06,0.234,99.5165
+Lots,Lot 12 m2,S2,29,0.000295,"41,579","-6,021",1.3,4.37,0.668,99.7796
+Lots,Lot 12 m2,S2,30,0.0000737,"166,325","-5,967",1.3,18.7,3.30,99.8933
+Lots,Lot 12 m2,rHEALPix,17,0.00510,"2,348","-2,602",1.3,178,-,94.1656
+Lots,Lot 120 m2,"ITACaRT, count",1,"100,000,000",0,"-1,000,000",364,0.000574,-,-
+Lots,Lot 120 m2,"ITACaRT, count",2,"25,000,000",0,"-1,000,000",364,0.000478,-,-
+Lots,Lot 120 m2,"ITACaRT, count",3,"1,000,000",0,"-1,000,000",364,0.000499,-,-
+Lots,Lot 120 m2,"ITACaRT, count",4,"250,000",0,"-1,000,000",364,0.000489,-,-
+Lots,Lot 120 m2,"ITACaRT, count",5,"10,000",0,"-1,000,000",364,0.000627,-,-
+Lots,Lot 120 m2,"ITACaRT, count",6,"2,500",0,"-1,000,000",364,0.000502,-,-
+Lots,Lot 120 m2,"ITACaRT, count",7,100,1,"-166,666",364,0.000529,-,-
+Lots,Lot 120 m2,"ITACaRT, count",8,25.0,5,"+41,667",364,0.000566,-,-
+Lots,Lot 120 m2,"ITACaRT, count",9,1.00,121,"+8,334",364,0.000589,-,-
+Lots,Lot 120 m2,"ITACaRT, count",10,0.250,478,"-4,166",364,0.000918,-,-
+Lots,Lot 120 m2,"ITACaRT, count",11,0.0100,"11,998",-166.4,364,0.000603,-,-
+Lots,Lot 120 m2,"ITACaRT, count",12,0.00250,"47,985",-312.3,364,0.000713,-,-
+Lots,Lot 120 m2,"ITACaRT, count",13,0.000100,"1,199,572",-356.4,364,0.000592,-,-
+Lots,Lot 120 m2,S2,25,0.0755,"1,867","-3,032",0.31,0.161,0.0294,99.0082
+Lots,Lot 120 m2,S2,26,0.0189,"7,469","-2,898",0.31,0.624,0.187,99.4904
+Lots,Lot 120 m2,S2,27,0.00472,"29,898","-2,164",0.31,2.46,0.518,99.7404
+Lots,Lot 120 m2,S2,28,0.00118,"119,577","-2,289",0.31,10.3,2.56,99.8760
+Lots,Lot 120 m2,rHEALPix,16,0.0459,"2,617",+500.3,0.31,159,-,98.9043
+Lots,"Lot 1,200 m2","ITACaRT, count",1,"100,000,000",0,"-1,000,000",67,0.000562,-,-
+Lots,"Lot 1,200 m2","ITACaRT, count",2,"25,000,000",0,"-1,000,000",67,0.000922,-,-
+Lots,"Lot 1,200 m2","ITACaRT, count",3,"1,000,000",0,"-1,000,000",67,0.000614,-,-
+Lots,"Lot 1,200 m2","ITACaRT, count",4,"250,000",0,"-1,000,000",67,0.000713,-,-
+Lots,"Lot 1,200 m2","ITACaRT, count",5,"10,000",0,"-1,000,000",67,0.000648,-,-
+Lots,"Lot 1,200 m2","ITACaRT, count",6,"2,500",0,"-1,000,000",67,0.000667,-,-
+Lots,"Lot 1,200 m2","ITACaRT, count",7,100,14,"+166,667",67,0.000630,-,-
+Lots,"Lot 1,200 m2","ITACaRT, count",8,25.0,49,"+20,833",67,0.000715,-,-
+Lots,"Lot 1,200 m2","ITACaRT, count",9,1.00,"1,200",-0.02868,67,0.000724,-,-
+Lots,"Lot 1,200 m2","ITACaRT, count",10,0.250,"4,795","-1,042",67,0.000847,-,-
+Lots,"Lot 1,200 m2","ITACaRT, count",11,0.0100,"119,990",-83.36,67,0.000950,-,-
+Lots,"Lot 1,200 m2","ITACaRT, count",12,0.00250,"480,000",-0.02868,67,0.000768,-,-
+Lots,"Lot 1,200 m2","ITACaRT, count",13,0.000100,"12,000,815",+67.89,67,0.000799,-,-
+Lots,"Lot 1,200 m2",H3,15,0.895,"1,207",+121.7,0.011,0.00173,0.00363,98.5447
+Lots,"Lot 1,200 m2",S2,24,0.302,"3,374","+2,132",0.011,0.329,0.0804,99.1884
+Lots,"Lot 1,200 m2",S2,25,0.0755,"13,504","+2,726",0.011,1.31,0.210,99.6220
+Lots,"Lot 1,200 m2",S2,26,0.0189,"53,998","+2,392",0.011,5.45,1.30,99.7677
+Lots,"Lot 1,200 m2",S2,27,0.00472,"216,014","+2,494",0.011,23.5,4.38,99.8975
+Lots,"Lot 1,200 m2",rHEALPix,15,0.413,"2,901","-1,832",0.011,1.36,-,99.1584
+Lots,"Lot 1,200 m2",rHEALPix,16,0.0459,"26,168",+423.6,0.011,11.8,-,99.6834
+Lots,"Lot 1,200 m2",rHEALPix,17,0.00510,"235,418",+24.29,0.011,105,-,99.9112
+Lots,Lot 1.2 ha,"ITACaRT, count",1,"100,000,000",0,"-1,000,000",2.0,0.000758,-,-
+Lots,Lot 1.2 ha,"ITACaRT, count",2,"25,000,000",0,"-1,000,000",2.0,0.000681,-,-
+Lots,Lot 1.2 ha,"ITACaRT, count",3,"1,000,000",0,"-1,000,000",2.0,0.000734,-,-
+Lots,Lot 1.2 ha,"ITACaRT, count",4,"250,000",0,"-1,000,000",2.0,0.000717,-,-
+Lots,Lot 1.2 ha,"ITACaRT, count",5,"10,000",1,"-166,667",2.0,0.000681,-,-
+Lots,Lot 1.2 ha,"ITACaRT, count",6,"2,500",4,"-166,667",2.0,0.000617,-,-
+Lots,Lot 1.2 ha,"ITACaRT, count",7,100,121,"+8,333",2.0,0.000763,-,-
+Lots,Lot 1.2 ha,"ITACaRT, count",8,25.0,478,"-4,167",2.0,0.000731,-,-
+Lots,Lot 1.2 ha,"ITACaRT, count",9,1.00,"11,994",-500.0,2.0,0.00108,-,-
+Lots,Lot 1.2 ha,"ITACaRT, count",10,0.250,"48,005",+104.2,2.0,0.00137,-,-
+Lots,Lot 1.2 ha,"ITACaRT, count",11,0.0100,"1,200,010",+8.339,2.0,0.00134,-,-
+Lots,Lot 1.2 ha,"ITACaRT, count",12,0.00250,"4,799,989",-2.286,2.0,0.00133,-,-
+Lots,Lot 1.2 ha,"ITACaRT, count",13,0.000100,"119,999,765",-1.953,2.0,0.00144,-,-
+Lots,Lot 1.2 ha,H3,14,6.27,"1,769","+4,875",0.0056,0.00187,0.00533,98.8328
+Lots,Lot 1.2 ha,H3,15,0.895,"12,378","+4,470",0.0056,0.0103,0.0375,99.5926
+Lots,Lot 1.2 ha,S2,22,4.83,"2,403","+4,225",0.0056,0.222,0.0479,98.9500
+Lots,Lot 1.2 ha,S2,23,1.21,"9,614","+4,434",0.0056,0.865,0.159,99.4824
+Lots,Lot 1.2 ha,S2,24,0.302,"38,460","+4,538",0.0056,3.66,0.665,99.7005
+Lots,Lot 1.2 ha,S2,25,0.0755,"153,832","+4,486",0.0056,15.8,3.92,99.8679
+Lots,Lot 1.2 ha,rHEALPix,14,3.72,"3,228",-386.9,0.0056,1.44,-,99.1238
+Lots,Lot 1.2 ha,rHEALPix,15,0.413,"29,065",+60.43,0.0056,12.4,-,99.7227
+Lots,Lot 1.2 ha,rHEALPix,16,0.0459,"261,569",-0.7363,0.0056,111,-,99.8943
+Lots,Lot 12 ha,"ITACaRT, count",1,"100,000,000",0,"-1,000,000",0.88,0.000653,-,-
+Lots,Lot 12 ha,"ITACaRT, count",2,"25,000,000",0,"-1,000,000",0.88,0.000641,-,-
+Lots,Lot 12 ha,"ITACaRT, count",3,"1,000,000",0,"-1,000,000",0.88,0.000542,-,-
+Lots,Lot 12 ha,"ITACaRT, count",4,"250,000",1,"+1,083,333",0.88,0.000550,-,-
+Lots,Lot 12 ha,"ITACaRT, count",5,"10,000",13,"+83,333",0.88,0.000755,-,-
+Lots,Lot 12 ha,"ITACaRT, count",6,"2,500",48,-0.0002754,0.88,0.000575,-,-
+Lots,Lot 12 ha,"ITACaRT, count",7,100,"1,195","-4,167",0.88,0.000643,-,-
+Lots,Lot 12 ha,"ITACaRT, count",8,25.0,"4,801",+208.3,0.88,0.000641,-,-
+Lots,Lot 12 ha,"ITACaRT, count",9,1.00,"120,001",+8.333,0.88,0.000779,-,-
+Lots,Lot 12 ha,"ITACaRT, count",10,0.250,"479,988",-25.00,0.88,0.000811,-,-
+Lots,Lot 12 ha,"ITACaRT, count",11,0.0100,"11,999,970",-2.500,0.88,0.000671,-,-
+Lots,Lot 12 ha,"ITACaRT, count",12,0.00250,"47,999,995",-0.1044,0.88,0.000656,-,-
+Lots,Lot 12 ha,"ITACaRT, count",13,0.000100,"1,199,998,926",-0.8953,0.88,0.000673,-,-
+Lots,Lot 12 ha,H3,13,43.9,"2,869","+1,247",0.33,0.00326,0.00856,99.0121
+Lots,Lot 12 ha,H3,14,6.27,"20,044",-697.6,0.33,0.0163,0.0848,99.6627
+Lots,Lot 12 ha,H3,15,0.895,"140,304",-726.0,0.33,0.254,0.455,99.8034
+Lots,Lot 12 ha,S2,20,77.3,"1,670","-1,038",0.33,0.143,0.0292,98.8228
+Lots,Lot 12 ha,S2,21,19.3,"6,683",-589.8,0.33,0.588,0.120,99.3279
+Lots,Lot 12 ha,S2,22,4.83,"26,729",-701.9,0.33,2.33,0.455,99.6503
+Lots,Lot 12 ha,S2,23,1.21,"106,912",-739.3,0.33,9.99,2.28,99.8365
+Lots,Lot 12 ha,rHEALPix,13,33.4,"3,590",+542.1,0.33,1.45,-,99.1214
+Lots,Lot 12 ha,rHEALPix,14,3.72,"32,294",+46.66,0.33,12.6,-,99.6834
+Lots,Lot 12 ha,rHEALPix,15,0.413,"290,630",-8.388,0.33,115,-,99.8903
+Lots,Lot 0.9 km2,"ITACaRT, count",1,"100,000,000",0,"-1,000,000",0.38,0.000525,-,-
+Lots,Lot 0.9 km2,"ITACaRT, count",2,"25,000,000",0,"-1,000,000",0.38,0.000659,-,-
+Lots,Lot 0.9 km2,"ITACaRT, count",3,"1,000,000",1,"+111,111",0.38,0.000715,-,-
+Lots,Lot 0.9 km2,"ITACaRT, count",4,"250,000",4,"+111,111",0.38,0.000852,-,-
+Lots,Lot 0.9 km2,"ITACaRT, count",5,"10,000",91,"+11,111",0.38,0.000726,-,-
+Lots,Lot 0.9 km2,"ITACaRT, count",6,"2,500",361,"+2,778",0.38,0.000682,-,-
+Lots,Lot 0.9 km2,"ITACaRT, count",7,100,"8,999",-111.1,0.38,0.000737,-,-
+Lots,Lot 0.9 km2,"ITACaRT, count",8,25.0,"35,994",-166.7,0.38,0.000879,-,-
+Lots,Lot 0.9 km2,"ITACaRT, count",9,1.00,"899,987",-14.44,0.38,0.000960,-,-
+Lots,Lot 0.9 km2,"ITACaRT, count",10,0.250,"3,600,006",+1.667,0.38,0.000993,-,-
+Lots,Lot 0.9 km2,"ITACaRT, count",11,0.0100,"89,999,961",-0.4333,0.38,0.000777,-,-
+Lots,Lot 0.9 km2,"ITACaRT, count",12,0.00250,"359,999,864",-0.3778,0.38,0.000760,-,-
+Lots,Lot 0.9 km2,"ITACaRT, count",13,0.000100,"8,999,996,553",-0.3830,0.38,0.000874,-,-
+Lots,Lot 0.9 km2,H3,12,307,"3,770","-6,578",2.3,0.00359,0.0122,99.2012
+Lots,Lot 0.9 km2,H3,13,43.9,"26,448","-4,395",2.3,0.0230,0.126,99.7168
+Lots,Lot 0.9 km2,H3,14,6.27,"185,123","-4,465",2.3,0.156,0.644,99.8943
+Lots,Lot 0.9 km2,S2,19,309,"2,503","-5,538",2.3,0.248,0.0561,98.8970
+Lots,Lot 0.9 km2,S2,20,77.3,"10,020","-4,743",2.3,0.981,0.171,99.5367
+Lots,Lot 0.9 km2,S2,21,19.3,"40,088","-4,545",2.3,3.96,0.725,99.7909
+Lots,Lot 0.9 km2,S2,22,4.83,"160,365","-4,464",2.3,17.4,3.03,99.8898
+Lots,Lot 0.9 km2,rHEALPix,12,301,"2,984","-2,022",2.3,213,-,99.1469

@@ -1,0 +1,5 @@
+# The same bytes on every machine: the manifests give the sha256 of the files.
+* text=auto eol=lf
+public-data/** -text
+*.woff2 binary
+*.png binary

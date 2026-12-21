@@ -1,0 +1,8 @@
+Requirement,Claim,Declared,Measured,Source,Agrees
+15,sequence of levels,"fourteen levels, 10 km to 1 cm",nominal side 10 km at Res 1 and 1 cm at Res 13; measured Res 1 to 13,itacart.resolutions; cells of cell-area-by-level,yes
+24,finest level,the sequence stops at resolution 13; a finer level is refused,"geo_to_cell(-47, -22, 14): refused (ResolutionError)",live call,yes
+28,"theoretical average cell area, Res 1","100,008,533 m2 over 5,100,221 cells","100,008,533 m2 (WGS84 surface 5.100656e+14 m2 over the same cells)",closed form of the ellipsoid surface,yes
+"28, 29","ordinary cells (parallelograms, meridian triangles), Res 1",0.999915 of the theoretical average,0.999915 to 0.999915 (246 cells; GeographicLib 0.999915 to 0.999915),cells of cell-area-by-level,yes
+"28, 29","polar caps, Res 1",0.121,0.1214 (2 cells),cells of cell-area-by-level,yes
+"28, 29","antemeridian trapezoids, Res 1",0.032 to 2.067 (3941 cells),0.484 to 1.647 (42 sampled),cells of cell-area-by-level,yes (inside the range)
+all,record of the installed itacart,"frozen record (itacart 1.2.0), sha256 53010a0aa0514c74...",itacart 1.2.1: sha256 53010a0aa0514c74...,itacart.conformance(),same record

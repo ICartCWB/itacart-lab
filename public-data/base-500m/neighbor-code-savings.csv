@@ -1,0 +1,6 @@
+Dataset,Items,Vertices crossing Res 1,Into a neighboring Res 1 cell,Bytes (blob),Bytes with the code,Gain,Gap to integer deltas (bit-packed)
+Real data,377,364,360,"107,300","106,399",0.84%,9.80%
+Land parcels,202,withheld,withheld,withheld,withheld,0.36%,9.30%
+Administrative zoning,82,withheld,withheld,withheld,withheld,0.28%,9.89%
+Plan surfaces,92,withheld,withheld,withheld,withheld,1.27%,10.22%
+Synthetic,36,69,69,"58,980","58,808",0.29%,10.05%

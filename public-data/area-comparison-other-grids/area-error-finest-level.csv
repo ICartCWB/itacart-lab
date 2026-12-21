@@ -1,0 +1,33 @@
+Polygon,Class,Geodesic area (m²),"ITACaRT count, res. 13 (m²)",Against the registered polygon (m²),Count time (ms)
+Brazil,Large countries,"8,467,129,347,000","-6,348",-4.2,"4,715"
+Australia,Large countries,"7,691,283,753,000",refused,-,-
+India,Large countries,"3,148,249,779,000","-1,922",-3.9,"3,867"
+Argentina,Large countries,"2,782,471,635,000","-3,725",+4.3,"2,673"
+Kazakhstan,Large countries,"2,720,709,280,000","-1,966",+2.2,"2,255"
+South Africa,Large countries,"1,220,060,966,000",-499,+0.97,"1,079"
+France,Medium countries,"636,064,017,600",-895,+3.0,"1,305"
+Ukraine,Medium countries,"571,972,911,700",-486,+0.65,987
+Madagascar,Medium countries,"592,828,713,200",-515,-0.25,680
+Sweden,Medium countries,"445,650,572,500",-110,+0.51,"1,339"
+Kenya,Medium countries,"592,189,907,300",-825,+31,618
+Uruguay,Medium countries,"177,467,519,500",-524,+0.33,257
+Sri Lanka,Small countries,"66,291,216,320",+133,-26,516
+Jamaica,Small countries,"11,032,896,470",-20,-7.6,95
+Austria,Small countries,"83,993,198,300",-19,+0.44,396
+Estonia,Small countries,"45,819,039,200",-320,-0.82,478
+Faroe Islands,Small countries,"1,328,521,589",-138,+2.0,234
+Lesotho,Small countries,"30,106,518,070",-79,+0.64,118
+Falkland Islands,Small countries,"11,597,223,910",+239,+1.8,897
+Singapore,Microstates and islands,"510,503,174",+33,-0.032,14
+Malta,Microstates and islands,"325,688,051",+3.6,+0.0030,18
+Monaco,Microstates and islands,"18,839,680",+2.1,-0.0057,2.7
+Isle of Man,Microstates and islands,"574,817,393",+25,+0.018,22
+Nauru,Microstates and islands,"28,766,922",+15,-0.00030,3.0
+Norfolk Island,Microstates and islands,"41,146,497",+13,+3.0,5.8
+Heard Island and McDonald Islands,Microstates and islands,"394,863,132",+11,-0.0057,19
+Lot 12 m2,Lots,12.00,+0.0012,+0.00025,1.1
+Lot 120 m2,Lots,120.0,-0.043,+0.00090,0.59
+"Lot 1,200 m2",Lots,"1,200",+0.081,+0.00050,0.80
+Lot 1.2 ha,Lots,"12,000",-0.023,+0.00055,1.4
+Lot 12 ha,Lots,"120,000",-0.11,-0.0015,0.67
+Lot 0.9 km2,Lots,"900,000",-0.34,-0.00035,0.87

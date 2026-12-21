@@ -1,0 +1,8 @@
+Category,Modality,Values,Records,Vertical bytes,Gas without,Additional
+Infrastructure,Base and height,Synthetic,2,14,"301,500",11.2%
+Infrastructure,Single,Declared,2,12,"288,080",10.7%
+Infrastructure,Vector,Synthetic,4,120,"930,198",11.6%
+Zoning,Single,Declared,9,12,"2,836,178",1.1%
+Zoning,Single,Synthetic,1,12,"1,640,782",1.9%
+Zoning,Vector,Declared,15,43,"400,133",20.4%
+Zoning,Vector,Synthetic,1,267,"1,640,782",15.1%

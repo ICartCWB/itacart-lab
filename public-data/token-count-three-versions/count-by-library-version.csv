@@ -1,0 +1,9 @@
+Property,1.2.0,1.2.1,1.2.2
+Edges of the polygon,Geodesic: densified again from 505.1 m on,Geodesic: densified again from 505.1 m on,Straight on the plane between cells
+Center on the outline,Last bits of the floating point,Center moved 1 um east and 10 nm north,"Center moved infinitesimally east, then north"
+Arithmetic,Floating point,"Floating point, vertices on a 5 mm lattice","Whole numbers, from the cell indices"
+Rings that meet,"make_valid, then the count","make_valid, then the count","Structure of the rings, no repair"
+Test circle: count minus exact,-292 (Linux) / -302 (Windows),0 on both,0 on both
+Cut along a row: parts minus whole,"-29,999",0 on both,0 on both
+Same count on Linux and Windows,0 of 4 reference items,436 of 436 items,436 of 436 items
+Equal to the exact half-open count,Not measured,198 of 413 areal items,413 of 413 areal items

@@ -1,0 +1,519 @@
+{
+  "package": "ITACaRT Web Lab: public data",
+  "version": "0.1.0",
+  "about": "sha256 of every file of the package and, for the tables, of the frozen file each one comes from.",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "2c04d02ec6ab9b15910426a5fd0c2db2c2c03f538fb18f2a5fdf7bffe930826c",
+      "bytes": 44304
+    },
+    {
+      "path": "area-comparison-other-grids/area-error-by-class.csv",
+      "sha256": "5a20e766fa0e6e1c91fa1a26261cbc988d907366c55c6616f823ca2b4f49c70a",
+      "bytes": 2716,
+      "rows": 25,
+      "source_sha256": "5a20e766fa0e6e1c91fa1a26261cbc988d907366c55c6616f823ca2b4f49c70a"
+    },
+    {
+      "path": "area-comparison-other-grids/area-error-finest-level.csv",
+      "sha256": "0362282aa483805fd312e2ed30d7b85370ebc3567a2b5538a69ac94cebce44c1",
+      "bytes": 1990,
+      "rows": 32,
+      "source_sha256": "4ab5849977e1ab317473961873c89024edd4c0ff3e21e778fd92ebd69cbb834d"
+    },
+    {
+      "path": "area-comparison-other-grids/coverings.csv",
+      "sha256": "62aba4e7b727af2776ab3a99042884ce5b627ede4429e4f43b85995a73b78772",
+      "bytes": 62759,
+      "rows": 694,
+      "source_sha256": "62aba4e7b727af2776ab3a99042884ce5b627ede4429e4f43b85995a73b78772"
+    },
+    {
+      "path": "area-comparison-other-grids/exact-count-pick.csv",
+      "sha256": "fab3e8d11b42a02b72093b73ef5e25cdd9d5a124c9486efe2fa667f534b39e4c",
+      "bytes": 2625,
+      "rows": 32,
+      "source_sha256": "fab3e8d11b42a02b72093b73ef5e25cdd9d5a124c9486efe2fa667f534b39e4c"
+    },
+    {
+      "path": "area-comparison-other-grids/grid-limitations.csv",
+      "sha256": "68644f76ee885c9582d434cb6ad1a51bf3454529ef740d80b5c538839417ad4a",
+      "bytes": 1889,
+      "rows": 9,
+      "source_sha256": "ef09fdc6927461800955cbfb4ab9e0c1858f688544ff28b73e6d16bb5ecf0a82"
+    },
+    {
+      "path": "area-comparison-other-grids/grid-properties.csv",
+      "sha256": "1cec9f361c91ebfa36287e4635fe64b0132b569f2bc16789ac4b7fd239387322",
+      "bytes": 2326,
+      "rows": 9,
+      "source_sha256": "4d8b78b3945000154d97f7ead671906a56f284db6d5d150fa37d0d54385d0645"
+    },
+    {
+      "path": "base-500m/area-unit-by-latitude.csv",
+      "sha256": "22a2dd6cbe4ecbf7ff01c57646e2c3c73658aa75dbab3275f09cefde8dde5d69",
+      "bytes": 620,
+      "rows": 9,
+      "source_sha256": "22a2dd6cbe4ecbf7ff01c57646e2c3c73658aa75dbab3275f09cefde8dde5d69"
+    },
+    {
+      "path": "base-500m/block-gas-limits.csv",
+      "sha256": "ce5912582433feb14743cbed72147e34489817ca68b9191f190f734ef164336d",
+      "bytes": 340,
+      "rows": 5,
+      "source_sha256": "e6a8844ef40712a96cda8b7ce9ef9225589caaf23fbc6d0b5cdcb4774fa6e209"
+    },
+    {
+      "path": "base-500m/canonicalization-checks.csv",
+      "sha256": "509b5e86074710bfff5acc5d190af1ce2518b9851912c031b9fa9c4cc11a648c",
+      "bytes": 397,
+      "rows": 6,
+      "source_sha256": "2dd10cc89337aa013ffe3ae4d5a2170891c7500c11ad0dd16ac2ddb269819c44"
+    },
+    {
+      "path": "base-500m/canonicalization-integers-vs-cells.csv",
+      "sha256": "741b0e4189faceffde39e85eb223033a704005cb314abbf1996f5736e3a17e93",
+      "bytes": 646,
+      "rows": 9,
+      "source_sha256": "9ca4d90d73448beee607737fdb0f084587e822d4c3eedc1f6a832bd0d71ab231"
+    },
+    {
+      "path": "base-500m/catalog-registrations.csv",
+      "sha256": "fea56cf1891ce71df4fd3d2466cf82b8f721f553bfafa894baf6b5f0e227286a",
+      "bytes": 238,
+      "rows": 3,
+      "source_sha256": "87562e3d63d72df9e66374db18e1b1b7e7cefd65d700472b6fcfc17ad59de751"
+    },
+    {
+      "path": "base-500m/densification-threshold.csv",
+      "sha256": "3b122da7504561570b3bd6b31bcabfc43c61ce44917bb09879451bd48ec2bbcb",
+      "bytes": 462,
+      "rows": 9,
+      "source_sha256": "a85d8d0f9339581dd6062e07d40a42a76e365075f370b853fe96427674395d2c"
+    },
+    {
+      "path": "base-500m/fidelity-integers-vs-cells.csv",
+      "sha256": "0efac6cf5c053b0314417cae4513ba0566323ac4af15ba02a6bd8f838269ef67",
+      "bytes": 607,
+      "rows": 6,
+      "source_sha256": "71ebca26c48f8fa65be81ad390edaa477442e52210589611636a9ae811b6a4a0"
+    },
+    {
+      "path": "base-500m/format-sizes.csv",
+      "sha256": "8a1a12dc74de2c35fdaea50333fb5e4780eedc15a321cf2db60568928c5949c7",
+      "bytes": 538,
+      "rows": 5,
+      "source_sha256": "6b195c94176a835aa25dcb28d7ae15a981bbe64a05f48cc9949bbc549f22379d"
+    },
+    {
+      "path": "base-500m/fuji-audit.csv",
+      "sha256": "36fbeb047f4e981f486f3456bb7aee248ad10954b5323e74f6cea726c8716cda",
+      "bytes": 329,
+      "rows": 6,
+      "source_sha256": "5fea9fb34bac8df16213f72b6b155aa7bf11d7526a43d66812d6c6171c674684"
+    },
+    {
+      "path": "base-500m/fuji-block-gas-limit.csv",
+      "sha256": "93e67850fb48c6c117cd672f0a3dd3145797d4eb73bfbdc654eb0eaf7bd046e2",
+      "bytes": 1155,
+      "rows": 20,
+      "source_sha256": "5d8edccc91b2d29c083dfe88ae4630c442af8f55344457998211dbdaa0164fb6"
+    },
+    {
+      "path": "base-500m/fuji-deployment.csv",
+      "sha256": "0fa783ddfdf25ab4170b09879dda68b988539794691bd951646dc0409b620aa0",
+      "bytes": 546,
+      "rows": 3,
+      "source_sha256": "9992ede2b3c5c1b2565efd7e215b968abf967d88c8d7ca373f3fac5401c141a0"
+    },
+    {
+      "path": "base-500m/fuji-fractionation.csv",
+      "sha256": "85f01ddb6726cac1acd2eb262c65ac4fc2c52edbcedc4330b7da30d77a495944",
+      "bytes": 574,
+      "rows": 4,
+      "source_sha256": "acc59e4bd02760a187a602d01fd0c54c3b228567177e619d10d192522f49e98e"
+    },
+    {
+      "path": "base-500m/fuji-gas-parity.csv",
+      "sha256": "795d8b9cd0f421809a27b45cd160bfe1da902cbcee4a4bd3e30b0ef194cbb8d6",
+      "bytes": 579,
+      "rows": 8,
+      "source_sha256": "2786bccb7d4e8eecedd5fa14d13e7b3b0a8e144731d8dda0ade1c118ea7c957f"
+    },
+    {
+      "path": "base-500m/fuji-registered-sets.csv",
+      "sha256": "289b96cd205a4ec063ff97e63917d54502d18cfebf91ab96aabe294f7ba389fa",
+      "bytes": 702,
+      "rows": 10,
+      "source_sha256": "5ca8a28d2ad08696678f161bffbd7f033329957481d680605060db17cc1210f8"
+    },
+    {
+      "path": "base-500m/fuji-staged-registrations.csv",
+      "sha256": "9d6708abc631a44e284f21e0efcdea47b619769b35c50cdca249611dca24c8e9",
+      "bytes": 1980,
+      "rows": 12,
+      "source_sha256": "276d90f157bd0f7e9fa2c2a52a07e56cad16a00844021b64146a237eaa6daa76"
+    },
+    {
+      "path": "base-500m/gas-by-part.csv",
+      "sha256": "a2a78c0c90909b7ab9b42dc5724d7f5eb769ba9df535a29ba72608801662677d",
+      "bytes": 507,
+      "rows": 6,
+      "source_sha256": "2991777ccc7c2c80513fcd7b326fb9b4e2f4bac7cf0eb52ba2baa4a51e79c4ab"
+    },
+    {
+      "path": "base-500m/gas-models.csv",
+      "sha256": "8d57708ff3409532347e9bc04ba658c282ffe81bd3fc70d471d2027b90bf7b25",
+      "bytes": 1015,
+      "rows": 12,
+      "source_sha256": "6009ba81476d1d12ba79b5f349e519b990c087e130849c1e6a12b7654f722eea"
+    },
+    {
+      "path": "base-500m/grid-contribution-by-dataset.csv",
+      "sha256": "24ba46ddf9a00bea875b72573f901e1080bd1d30d3949aa495747780bf122dfc",
+      "bytes": 516,
+      "rows": 5,
+      "source_sha256": "927fd3f1f91defd7314bd11b1135739fcf0820c61bca015de2a028e1b62cab74"
+    },
+    {
+      "path": "base-500m/hierarchy-areas.csv",
+      "sha256": "567f94d6ca6f563d238e9de5c6890b296f7d7db9e708a21a358ae6f373a036bf",
+      "bytes": 1174,
+      "rows": 21,
+      "source_sha256": "567f94d6ca6f563d238e9de5c6890b296f7d7db9e708a21a358ae6f373a036bf"
+    },
+    {
+      "path": "base-500m/hierarchy-prefixes.csv",
+      "sha256": "a45e8ad2fa419104b38475a2be37979f60d179a8954c561c6d8f47eddcade16b",
+      "bytes": 99,
+      "rows": 1,
+      "source_sha256": "997a7fa03b04b5a525f16e09129acf6f14c39ca08b97b31594168e0aad0738e9"
+    },
+    {
+      "path": "base-500m/neighbor-code-savings.csv",
+      "sha256": "22750866dd8c980ee3d86a7546eb55ffff8f5010ba24c90e4bd1694a6f1fee0c",
+      "bytes": 449,
+      "rows": 5,
+      "source_sha256": "d431bf64cfee0583bfea41aea23b12ab7d1869ee4bbb45379d92d0928d16c84f"
+    },
+    {
+      "path": "base-500m/quantization-by-compression.csv",
+      "sha256": "ccf6915516d31800b1ab21515bf7eb687d19a449f5149911402dda93d5c277bb",
+      "bytes": 600,
+      "rows": 5,
+      "source_sha256": "b37103c571d7cafbfe1fe8d33488c2f97e5ec3bf356ed296500b96e57dbac2c1"
+    },
+    {
+      "path": "base-500m/registration-checks.csv",
+      "sha256": "477a4dd65c9f1b01ec52d98c8503dcac1503d30d39c2bf03943ff14e93493177",
+      "bytes": 903,
+      "rows": 7,
+      "source_sha256": "1abb26b29e3083d290f5fe1594073dfac3a21833b4088376e2a56cdd8c36d3e0"
+    },
+    {
+      "path": "base-500m/size-by-design.csv",
+      "sha256": "ae44c54abbb5306c5d3946c5e0471ed4a97e0eb167888d28794697f33106a5f7",
+      "bytes": 4287,
+      "rows": 35,
+      "source_sha256": "377f79646879ecff9e6c1e3e92b4edc0c6debd733e4f998cb06f35d969fbcf9f"
+    },
+    {
+      "path": "base-500m/size-by-level.csv",
+      "sha256": "7e012511074deb507a5a14628c44bd3ce60bb311d852d2c8fbc2fe965f1aa808",
+      "bytes": 211,
+      "rows": 3,
+      "source_sha256": "7e012511074deb507a5a14628c44bd3ce60bb311d852d2c8fbc2fe965f1aa808"
+    },
+    {
+      "path": "base-500m/size-by-position.csv",
+      "sha256": "97f3c7f7f11a10b1e97eae2bffa019876ccfcc24066a9cf34c3d51557ba0e1a5",
+      "bytes": 2071,
+      "rows": 28,
+      "source_sha256": "97f3c7f7f11a10b1e97eae2bffa019876ccfcc24066a9cf34c3d51557ba0e1a5"
+    },
+    {
+      "path": "base-500m/size-by-threshold.csv",
+      "sha256": "133188af97b870b86a14f6f77d7011981922cf8706c7905e77ffa8c7d6857539",
+      "bytes": 600,
+      "rows": 10,
+      "source_sha256": "133188af97b870b86a14f6f77d7011981922cf8706c7905e77ffa8c7d6857539"
+    },
+    {
+      "path": "base-500m/size-law.csv",
+      "sha256": "bd7e66933d0bbcf4c8021ed38232f764db6996cd7260bfb5a0d2b9007a039f7e",
+      "bytes": 508,
+      "rows": 5,
+      "source_sha256": "2e19a28d1f1752adbecab5b93a981d895a2be6473e33d6e4d8686e28149da1ff"
+    },
+    {
+      "path": "base-500m/size-position-fit.csv",
+      "sha256": "0a22a5f4019b019b7e3ecf1e046eb43fc41700158f2bff37915a73bba768c206",
+      "bytes": 188,
+      "rows": 3,
+      "source_sha256": "0a22a5f4019b019b7e3ecf1e046eb43fc41700158f2bff37915a73bba768c206"
+    },
+    {
+      "path": "base-500m/size-prediction-error.csv",
+      "sha256": "6216a7aa43361c04b6a858c0abe306c5feadfcaa858452df9efe1473ef293d75",
+      "bytes": 1809,
+      "rows": 18,
+      "source_sha256": "7a122630f3367db2058e0acc2aec16c34399e5ab7a2459071109cb3e3d36f80c"
+    },
+    {
+      "path": "base-500m/staged-registration.csv",
+      "sha256": "14a724d9e465b72e8af4a171c4b0cf8e935be59ca3de8f07068a3459b3395da9",
+      "bytes": 912,
+      "rows": 5,
+      "source_sha256": "66d6e6efe3184dbd0277965b9d8aae8e8c8abcd5b2e255e6284832eb70048fb3"
+    },
+    {
+      "path": "base-500m/storage-path.csv",
+      "sha256": "d6712f5259db4877af4f243086e800c09349a307338a3bb5aaafaaccb6d669ce",
+      "bytes": 847,
+      "rows": 19,
+      "source_sha256": "d3fcaf36b6a3c6e200cdb9561eee5650df1aaae8b267ed0348df85c0fe78f40d"
+    },
+    {
+      "path": "base-500m/token-recount.csv",
+      "sha256": "e7cf946ce85615043269615d1102d169439fb3ab901cde132f20366e9f466d7d",
+      "bytes": 352,
+      "rows": 6,
+      "source_sha256": "28f9a56138918fbaf22bfa429976ba1dca40131d030a54bddfc21a49e6faa513"
+    },
+    {
+      "path": "base-500m/tokens-vs-geodesic-area.csv",
+      "sha256": "721bfe0af5fb6079ee1726e14ca8b33deafe11c66428626d1af77daae8f59aeb",
+      "bytes": 454,
+      "rows": 5,
+      "source_sha256": "88c34845d072ab798b3fcd81df5fa425e6d41a8a493eb128136ff1f87b8bd644"
+    },
+    {
+      "path": "base-500m/vertex-fidelity-by-position.csv",
+      "sha256": "847a62fa83ff44ad6a37e3ea96580179705db722cdd5619da1cb5ec48cbcb5ae",
+      "bytes": 1905,
+      "rows": 28,
+      "source_sha256": "847a62fa83ff44ad6a37e3ea96580179705db722cdd5619da1cb5ec48cbcb5ae"
+    },
+    {
+      "path": "base-500m/vertex-fidelity.csv",
+      "sha256": "f85a90b6356c5aa501e385def5367384977924830552226aa61c8876752228a7",
+      "bytes": 732,
+      "rows": 5,
+      "source_sha256": "e82cad0e5cb3d2b47f9872e82ff6970734f40d6d877d7710c073ac32830480fe"
+    },
+    {
+      "path": "base-500m/vertex-ladder.csv",
+      "sha256": "f953948f5578983fa8cf4d6c58ca08ecec0626312486e9b56cd205c6fc42e7b1",
+      "bytes": 1268,
+      "rows": 12,
+      "source_sha256": "d31dd5d82580c98ad9ddec8da4f1e50fc283ab152ba8b62ba8c41b6ed6b4f16d"
+    },
+    {
+      "path": "base-500m/vertical-data-gas.csv",
+      "sha256": "fca5532926c4e4de4e1764ad39b84d08810e46ac0b170efe583be0c534e0a6da",
+      "bytes": 423,
+      "rows": 7,
+      "source_sha256": "c60c7b5a2a7960fff576eac422e7a34eb537d93c67a0e981f4c12f7a69fedabc"
+    },
+    {
+      "path": "blocked-experiment/blocked-error-by-block.csv",
+      "sha256": "889d671df8bbbd54c12424a3fd557193b1c23bb3f5c51b78cf96d65d25b2670b",
+      "bytes": 8375,
+      "rows": 83,
+      "source_sha256": "889d671df8bbbd54c12424a3fd557193b1c23bb3f5c51b78cf96d65d25b2670b"
+    },
+    {
+      "path": "blocked-experiment/blocked-error-by-class.csv",
+      "sha256": "066543f891229b54b3b25a577a4af05225949b75b4156b74fcb5b2795c560eda",
+      "bytes": 708,
+      "rows": 15,
+      "source_sha256": "066543f891229b54b3b25a577a4af05225949b75b4156b74fcb5b2795c560eda"
+    },
+    {
+      "path": "blocked-experiment/blocked-error-summary.csv",
+      "sha256": "05338d969d9ed1117da50366693a2268764166bf8622b1522de9a79e5faf77a1",
+      "bytes": 626,
+      "rows": 3,
+      "source_sha256": "05338d969d9ed1117da50366693a2268764166bf8622b1522de9a79e5faf77a1"
+    },
+    {
+      "path": "blocked-experiment/error-vs-cell-size.csv",
+      "sha256": "45619e04b78ad46784e7f6976750351c9232ed7e20d59395bbf6ee788619582e",
+      "bytes": 1191,
+      "rows": 33,
+      "source_sha256": "45619e04b78ad46784e7f6976750351c9232ed7e20d59395bbf6ee788619582e"
+    },
+    {
+      "path": "cell-geometry-other-grids/cell-geometry-four-grids.csv",
+      "sha256": "fc28068c5cde58ee47282b248d9d8873e49797005e290ab7c1f8ed4f72f2af8d",
+      "bytes": 694,
+      "rows": 5,
+      "source_sha256": "3b819a0cdb5a24320b50694f55548399a3e283d84f8116c5ae00e95ceb91c001"
+    },
+    {
+      "path": "dictionary.json",
+      "sha256": "93cdfee1b2ad892d22849c397ce18d4b1de25cf989ba1ea99eea5ac944a7477b",
+      "bytes": 103178
+    },
+    {
+      "path": "grid-conformance-geodesics/cell-angle-relation.csv",
+      "sha256": "8c2b22e8136cb2a948a5921ab9cf53f0048b8437b39c82add17d220d332be1f9",
+      "bytes": 745,
+      "rows": 13,
+      "source_sha256": "8c2b22e8136cb2a948a5921ab9cf53f0048b8437b39c82add17d220d332be1f9"
+    },
+    {
+      "path": "grid-conformance-geodesics/cell-area-by-level.csv",
+      "sha256": "4276dbb96ff4b1fd128a1050e58881c149f62a69eef70a5daa43e4908dc522ec",
+      "bytes": 789,
+      "rows": 13,
+      "source_sha256": "4276dbb96ff4b1fd128a1050e58881c149f62a69eef70a5daa43e4908dc522ec"
+    },
+    {
+      "path": "grid-conformance-geodesics/cell-reach-map.csv",
+      "sha256": "fe359a4837ac6b19f6270723ac5bfd691e821a3b978352e886b5acdff50ce319",
+      "bytes": 3508124,
+      "rows": 64800,
+      "source_sha256": "1b44d2004b58ed59b6297a524a097dd420da548946a6cce85f0831d6eef0b680"
+    },
+    {
+      "path": "grid-conformance-geodesics/cell-reference-points.csv",
+      "sha256": "c1c90461bec90c466855e29664fe1af58c35049097bcbf766c72406fbc3f5e32",
+      "bytes": 781,
+      "rows": 5,
+      "source_sha256": "c1c90461bec90c466855e29664fe1af58c35049097bcbf766c72406fbc3f5e32"
+    },
+    {
+      "path": "grid-conformance-geodesics/cell-shape-extremes.csv",
+      "sha256": "09e4ee2fb9c8110e9a3c050d3239b00db21131e68b6b65637c03da8d56770982",
+      "bytes": 556,
+      "rows": 6,
+      "source_sha256": "574a25622d1d8f57fee1ce3e6fb05ddc45cd5f4ecab821d974ba85c1dea65e26"
+    },
+    {
+      "path": "grid-conformance-geodesics/conformance-declared-vs-measured.csv",
+      "sha256": "3a7d9d85e8eca0d71635ad93abbeaa0bbfe8e9715f293c36654b2a39f7fbb3ee",
+      "bytes": 1176,
+      "rows": 7,
+      "source_sha256": "11f4f669994c89fe8305774997efa6d78f2eacc109fee7542a31ab0fa7e38e5c"
+    },
+    {
+      "path": "grid-conformance-geodesics/geodesic-accuracy.csv",
+      "sha256": "f3a09efab9c4bb2bd047d93fc179c053d172bdd26dacfcb19bae34a66e8859c5",
+      "bytes": 557,
+      "rows": 5,
+      "source_sha256": "f3a09efab9c4bb2bd047d93fc179c053d172bdd26dacfcb19bae34a66e8859c5"
+    },
+    {
+      "path": "reproduction-1-3-0/count-times.csv",
+      "sha256": "ca71b6303791646fab5544dcdcd4bfae7fca06878879ee4e6f2719a869536a9a",
+      "bytes": 297,
+      "rows": 2,
+      "source_sha256": "dbe979630f9516b5e479d90cfbaf682913c37d16bf629f77849d441c2283eed6"
+    },
+    {
+      "path": "reproduction-1-3-0/fuji-audit-1-3-0.csv",
+      "sha256": "15ccce5dbbac8d46565b57f0a1de3ac23609fdbe3ef722c184c4d474e2fb669c",
+      "bytes": 375,
+      "rows": 7,
+      "source_sha256": "eee5de54cf6e91ae61d8997fbc96704870d0a48d04aee85b0566fa76ec378c2d"
+    },
+    {
+      "path": "reproduction-1-3-0/identity-1-2-2-vs-1-3-0.csv",
+      "sha256": "2eb72a8ab82b4ec0fc6fa35bd063d1b1bfc5f0ecb0a2e2f5852c7952fe907684",
+      "bytes": 436,
+      "rows": 9,
+      "source_sha256": "af7352ca5672fa3ca4bb0e6c68bcfbf0045247afaf36c2b25dc16c99b36ff872"
+    },
+    {
+      "path": "reproduction-1-3-0/pipeline-times.csv",
+      "sha256": "f63c590141c0682e0c4b0728cad60ce810cba6ef2f021526498a787f537c91d4",
+      "bytes": 530,
+      "rows": 5,
+      "source_sha256": "38e2602b586a3bf01d631e4f6357e0a718dbec5ac55ad5f7e70a3880ef9130e1"
+    },
+    {
+      "path": "reproduction-1-3-0/requirement-17-self-assessment.csv",
+      "sha256": "b818e9b513b64b98e3fa6b9ae24fc8286fe905644f331e5bb02f079f4ebbcfd4",
+      "bytes": 808,
+      "rows": 2,
+      "source_sha256": "3030b2d6e20fdd31ecbbe30b86a73e4e52074edf078c382ff66f3b86e84cbae6"
+    },
+    {
+      "path": "reproduction-1-3-0/rerun-1-3-0.csv",
+      "sha256": "94e925fc4a85a6d0a80acd314294224190dad5f1ad30a9b58d123a04339a08e2",
+      "bytes": 370,
+      "rows": 5,
+      "source_sha256": "1f1b8100e4b57c0eaf293fb462974659a87459de61445eca4cdb25bf28f32859"
+    },
+    {
+      "path": "reproduction-1-3-0/test-circle-count-1-3-0.csv",
+      "sha256": "75fa89e08bc07f45ff2ce0c714197168760d251e9da2ef2ee15ad094536604b0",
+      "bytes": 234,
+      "rows": 2,
+      "source_sha256": "1eda5ee5b22b64c2f588e23b8fd1fcf4de2f430110672d5992bda3c81f690761"
+    },
+    {
+      "path": "reproduction-1-3-0/token-recount-1-3-0.csv",
+      "sha256": "2f0fd2264b455c5e153937295d188ecae909893d82194d6f20f90e73b5715ad9",
+      "bytes": 360,
+      "rows": 6,
+      "source_sha256": "472e2fb68bad1ee798352a08900d60837fc0af43f16016b427d2843f0fbc667d"
+    },
+    {
+      "path": "same-size-pairs-times/same-size-pairs-summary.csv",
+      "sha256": "0eaf023e74f64d19c25082808080f7e045baddf9f1c344aeb4946f9d42215a54",
+      "bytes": 151,
+      "rows": 3,
+      "source_sha256": "4bd69c3d5de185418f1eac86ed65751293405ac4efb8a0b94fea225af9a7bf76"
+    },
+    {
+      "path": "sets.json",
+      "sha256": "70b59709732c168017b26c47a14217094848da59e40195064929dee8cf25f4d2",
+      "bytes": 7682
+    },
+    {
+      "path": "times-same-cell-size/times-same-cell-size-summary.csv",
+      "sha256": "1382aef4baa4f9ea3d0d98de24b9499c267ee762129b20d32cac2ea57e534a94",
+      "bytes": 189,
+      "rows": 3,
+      "source_sha256": "1382aef4baa4f9ea3d0d98de24b9499c267ee762129b20d32cac2ea57e534a94"
+    },
+    {
+      "path": "times-same-cell-size/times-same-cell-size.csv",
+      "sha256": "1f8e4d1fa4ffe7698d694a0fefd9cb9f49b18f7a7fc44fe7710e30fe02c22c07",
+      "bytes": 7257,
+      "rows": 83,
+      "source_sha256": "c29de760a432eabee44a846bbdaea5a3a8e983095ff46b5d965c8e3617dc35cc"
+    },
+    {
+      "path": "token-count-three-versions/count-by-library-version.csv",
+      "sha256": "c53fcf987ea10cfbe583a05a99bb2489312f66cfceb0bca82d5be15ab18a234b",
+      "bytes": 858,
+      "rows": 8,
+      "source_sha256": "4af451086f3102b8fc43fa2d4499371208b6bf4e4899563c6c10e6be88dd3221"
+    },
+    {
+      "path": "token-count-three-versions/count-history.csv",
+      "sha256": "55fcf382d11f4bd8a24b8d7ed3eee2ab79ed86f8caa765bbdf35ef07674afdd0",
+      "bytes": 270,
+      "rows": 3,
+      "source_sha256": "2c4bcf1a917d0c7b15bcde85572048343a0456699fc66142ff6c8b90d8488351"
+    },
+    {
+      "path": "token-count-three-versions/grid-geodesy-rerun-1-2-2.csv",
+      "sha256": "be5168dab2669750dd125219f83d295074fc425d33f6435bc902c436e1195072",
+      "bytes": 2238,
+      "rows": 12,
+      "source_sha256": "f6b540aee92687988bf8f921ebfaa94b40a303d5244f707f505e4f1533660423"
+    },
+    {
+      "path": "token-count-three-versions/test-circle-count.csv",
+      "sha256": "fc0fbc8c62674d0a0064ffe9fd589af1d19615903d9ebdb1dcc2acfa7c2cc3f2",
+      "bytes": 393,
+      "rows": 6,
+      "source_sha256": "09d89caa0fb428bb789404bf67187c6af763d16e39c4fe336f7a1c98b98cf9ab"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+Grid,Res.,Mean area (km²),"Normalized area, std","Normalized area, min","Normalized area, max","Compactness (ZSC), mean","Compactness (ZSC), std","Compactness (ZSC), min","Compactness (ZSC), max","Angular deviation (°), mean","Angular deviation (°), std","Angular deviation (°), max"
+ITACaRT,3,1.00,0.0055,0.5236,2.9299,0.8045,0.0652,0.5252,0.8862,34.53,16.73,75.17
+H3,8,0.75,0.1247,0.5931,1.1950,0.9513,0.0014,0.9424,0.9523,2.32,1.75,14.65
+S2,13,1.30,0.1463,0.5857,1.2376,0.8768,0.0096,0.8241,0.8862,8.87,7.80,34.82
+rHEALPix,9,0.22,<0.0001,1.0000,1.0000,0.8675,0.0290,0.7639,1.0000,7.33,12.51,59.91
+ISEA4H (article),12,3.04,0.0040,0.9955,1.0090,0.9468,0.0036,0.9354,0.9512,6.66,2.34,33.15

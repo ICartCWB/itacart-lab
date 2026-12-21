@@ -1,0 +1,27 @@
+---
+/** The page before and the one after. The last page of a part leads to the next part, and that of the results, to the data. */
+import { data, href, pagesOf, parts, type Lang, type Page, type Part } from "../site/pages";
+import { text } from "../site/text";
+
+interface Props {
+  lang: Lang;
+  part: Part;
+  page: Page;
+}
+const { lang, part, page } = Astro.props;
+const t = text[lang];
+const pages = pagesOf(part);
+const at = pages.indexOf(page);
+const before = pages[at - 1];
+const after = pages[at + 1];
+const following = parts[parts.indexOf(part) + 1];
+const next = after
+  ? { label: after.number, name: after.name[lang], to: after }
+  : following
+    ? { label: `${t.part} ${parts.indexOf(following) + 1}`, name: following.name[lang], to: following.overview }
+    : { label: data.name[lang], name: data.title[lang], to: data };
+---
+<nav class="pp-pager" aria-label={t.pagesOf.replace("{part}", part.name[lang])}>
+  {before && <a href={href(before, lang)}><span>{`← ${before.number}`}</span>{before.name[lang]}</a>}
+  <a class="next" href={href(next.to, lang)}><span>{`${next.label} →`}</span>{next.name}</a>
+</nav>

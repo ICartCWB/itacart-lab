@@ -1,0 +1,33 @@
+---
+/** The pages of a part. Wide screens have a list beside the text; phones, chips above it. Only one of the two is there at each width. */
+import { href, type Lang, type Page, type Part } from "../site/pages";
+
+interface Props {
+  lang: Lang;
+  part: Part;
+  page: Page;
+}
+const { lang, part, page } = Astro.props;
+const label = part.name[lang];
+const current = (item: Page) => (item === page ? "page" : undefined);
+---
+<nav class="pp-side" aria-label={label}>
+  <ul class="il-partnav grouped">
+    <li><a href={href(part.overview, lang)} aria-current={current(part.overview)}><span class="n">{part.overview.number}</span>{part.overview.name[lang]}</a></li>
+    {part.groups.map((group) => (
+      <>
+        {group.name && <li class="grp"><span class="b">{group.name[lang]}</span>{group.about && <span class="f">{group.about[lang]}</span>}</li>}
+        {group.pages.map((item) => <li><a href={href(item, lang)} aria-current={current(item)}><span class="n">{item.number}</span>{item.name[lang]}</a></li>)}
+      </>
+    ))}
+  </ul>
+</nav>
+<nav class="il-chips grouped" aria-label={label}>
+  <a href={href(part.overview, lang)} aria-current={current(part.overview)}><span class="n">{part.overview.number}</span>{part.overview.name[lang]}</a>
+  {part.groups.map((group) => (
+    <>
+      {group.name && <span class="grp"><b>{group.name[lang]}</b>{group.about && ` · ${group.about[lang]}`}</span>}
+      {group.pages.map((item) => <a href={href(item, lang)} aria-current={current(item)}><span class="n">{item.number}</span>{item.name[lang]}</a>)}
+    </>
+  ))}
+</nav>

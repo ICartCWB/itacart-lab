@@ -1,0 +1,6 @@
+Scope,Items,Mean displacement (cm),Max p95 displacement (cm),Max displacement (cm),Reach of the vertex cells (cm),Mean displacement / own reach,Max displacement / own reach,Max Hausdorff (cm),Median |area error| (ppm),Edge model: median |ppm|,Edge model: max |ppm|
+Real data,372,0.414,0.904,1.039,0.764 to 1.117,0.423,0.995,1.011,16.61,0.062,"1,326.2"
+Land parcels,199,0.413,withheld,withheld,0.764 to 1.117,0.422,0.984,withheld,42.88,0.000,withheld
+Administrative zoning,80,0.422,withheld,withheld,0.972 to 0.984,0.431,0.982,withheld,13.71,0.553,withheld
+Plan surfaces,92,0.409,withheld,withheld,0.970 to 0.980,0.419,0.995,withheld,2.48,2.521,withheld
+Synthetic,59,0.408,0.854,1.095,0.777 to 1.118,0.418,0.996,1.014,0.15,0.000,1.1

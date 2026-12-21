@@ -1,0 +1,10 @@
+Grid,Where,Measured
+ITACaRT,Count from the cells of the registry,"count_cells_in_rings refuses Australia at every resolution: its test of the domain takes one box around all the vertices; count_internal_cells, from the outline in degrees, counts it"
+ITACaRT,Shape,"angular deviation 34° within 40° of the equator, 36° beyond 42°; compactness 0.81 and 0.79"
+H3,Area,"defined on the sphere: the sum of its cells' areas (h3.cell_area, on the sphere of the authalic radius) misses the ellipsoid's by +4,490 ppm at the equator to -8,914 ppm at the poles (the same at 35.3°), at every resolution; cells of different area: the number of cells times the mean cell misses the area by 1.5% to 6.5%; the area needs the sum of the cells (median 0.054 s per covering)"
+H3,Finest cell,"resolution 15, 0.9 m²: no covering in the range for Lot 12 m2, Lot 120 m2"
+S2,Area,"defined on the sphere, like H3: its areas are in steradians, on the unit sphere, and miss the ellipsoid's as H3's do; cells of different area: the number of cells times the mean cell misses the area by 7.8%; the area needs the sum of the cells (median 0.36 s)"
+S2,Covering,"its coverer tests the center of every cell of the box: up to 61 s per covering; for a part with no center inside, the adapter returns the cells that touch it (undone here)"
+rHEALPix,Polar faces (above 41.9°),"the library finds the centroid of every cell by numerical integration, about 50 ms per cell against 0.3 ms near the equator: 26 coverings left out (estimated 13 min to 7 h each), Falkland Islands, Faroe Islands without any covering"
+rHEALPix,Shape,"angular deviation 0° within 40° of the equator, 22° beyond 42°; compactness 0.88 and 0.84"
+rHEALPix,Finest cell and count,the library stops at resolution 15 (0.41 m²) unless told otherwise; no level of 1 cm²; no count without listing; cells of area not round (0.219 km² at resolution 9)

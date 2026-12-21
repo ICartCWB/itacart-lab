@@ -1,0 +1,33 @@
+Polygon,Class,Vertices,Lattice points on the outline (B),On east-west edges (%),Count − Pick and the rule (cells),Count − registered area (cm²),"Pick bound, B/2 + χ (cm²)","Radius × perimeter, res. 13 (m²)","Largest |count − registered| ÷ (radius × perimeter), res. 1–13"
+Brazil,Large countries,"46,808","601,813",33,0,"-41,602","300,923","255,747",0.0047
+Australia,Large countries,"47,914","486,203",30,refused,-,"243,143","319,749",-
+India,Large countries,"34,871","314,049",15,0,"-38,906","157,038","199,838",0.0053
+Argentina,Large countries,"25,871","243,311",20,0,"+43,314","121,659","155,152",0.0034
+Kazakhstan,Large countries,"24,203","172,292",0,0,"+21,892","86,150","149,652",0.0066
+South Africa,Large countries,"13,902","107,102",0,0,"+9,677","53,552","78,557",0.011
+France,Medium countries,"14,936","150,461",31,0,"+30,108","75,240","80,985",0.0057
+Ukraine,Medium countries,"10,928","78,892",0,0,"+6,480","39,448","60,797",0.0022
+Madagascar,Medium countries,"8,684","48,788",0,0,"-2,482","24,397","49,911",0.0049
+Sweden,Medium countries,"10,797","101,868",0,0,"+5,071","50,940","59,169",0.013
+Kenya,Medium countries,"7,592","746,318",87,0,"+306,471","373,161","41,758",0.0074
+Uruguay,Medium countries,"3,646","24,043",0,0,"+3,300","12,022","21,532",0.0078
+Sri Lanka,Small countries,"4,422","719,855",94,0,"-260,854","359,932","22,941",0.0095
+Jamaica,Small countries,"1,395","158,304",63,0,"-76,259","79,153","7,005",0.031
+Austria,Small countries,"4,716","34,829",18,0,"+4,424","17,415","23,359",0.012
+Estonia,Small countries,"4,593","36,286",27,0,"-8,172","18,151","23,635",0.025
+Faroe Islands,Small countries,"1,710","126,727",91,0,"+19,796","63,374","8,098",0.032
+Lesotho,Small countries,"1,736","87,624",89,0,"+6,373","43,813","8,910",0.046
+Falkland Islands,Small countries,"5,443","247,247",89,0,"+18,144","123,638","29,930",0.015
+Singapore,Microstates and islands,210,"1,175",0,0,-322,588,"1,082",0.083
+Malta,Microstates and islands,241,796,0,0,+30,400,"1,236",0.042
+Monaco,Microstates and islands,39,265,0,0,-58,133,184,0.20
+Isle of Man,Microstates and islands,281,"1,125",0,0,+178,563,"1,360",0.036
+Nauru,Microstates and islands,44,94,0,0,-3.0,48,222,0.13
+Norfolk Island,Microstates and islands,73,"60,544",99,0,"+30,126","30,273",469,0.13
+Heard Island and McDonald Islands,Microstates and islands,245,757,0,0,-58,379,"1,297",0.046
+Lot 12 m2,Lots,9,13,0,0,+2.5,7,0.19,0.12
+Lot 120 m2,Lots,9,58,0,0,+9.0,30,0.80,0.030
+"Lot 1,200 m2",Lots,12,30,0,0,+5.0,16,1.6,0.15
+Lot 1.2 ha,Lots,12,29,0,0,+5.5,15,5.0,0.080
+Lot 12 ha,Lots,10,43,0,0,-16,22,17,0.15
+Lot 0.9 km2,Lots,11,31,0,0,-3.5,16,44,0.045

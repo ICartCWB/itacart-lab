@@ -1,0 +1,14 @@
+---
+import Layout from "../layouts/Page.astro";
+import { home, href } from "../site/pages";
+import { text } from "../site/text";
+---
+<Layout lang="en" title={text.en.notFound}>
+  <main class="il-wrap" id="content">
+    <header class="il-pagehead">
+      <h1 class="il-h1">{text.en.notFound}</h1>
+      <p class="il-lede">{text.en.notFoundText} <a href={href(home, "en")}>{text.en.backHome}</a>.</p>
+      <p class="il-lede" lang="pt-BR">{text.pt.notFoundText} <a href={href(home, "pt")}>{text.pt.backHome}</a>.</p>
+    </header>
+  </main>
+</Layout>

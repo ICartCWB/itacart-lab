@@ -1,0 +1,6 @@
+Pairs,Count,Inverse converged,Distance (m),Inverse: max |distance error| (m),Inverse: max relative error,Inverse: max azimuth error x distance (m),Direct: max position error (m)
+short,"2,000","2,000",1.0e-02 to 1.0e+03,6.4e-09,1.0e-07,2.2e-09,6.3e-06
+long,"2,000","2,000",1.0e+05 to 1.5e+07,6.4e-05,7.3e-12,1.5e-04,7.8e-05
+high latitude,"1,000","1,000",1.0e+00 to 9.7e+05,5.7e-07,7.8e-10,1.3e-07,6.8e-06
+antimeridian,"1,000","1,000",1.0e+00 to 5.0e+05,3.3e-06,1.2e-08,9.1e-07,6.3e-06
+near-antipodal,500,77,2.0e+07 to 2.0e+07,7.7e-05,3.9e-12,3.1e-02,8.6e-05

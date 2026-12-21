@@ -1,0 +1,45 @@
+/* What the site adds to the Design System. Each block says why it is needed; the sheets of the Design System are not edited. */
+
+/* Form controls and scroll bars follow the theme. */
+:root { color-scheme: light; }
+[data-theme="dark"] { color-scheme: dark; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme]) { color-scheme: dark; } }
+
+/* One document for every width. The design has two: at 1080 px and below, the menu and the chips; above, the bar and the list. */
+.st-nav { margin-left: auto; }
+.st-alone { margin: 28px 0 56px; }
+@media (max-width: 1080px) {
+  .st-nav, .pp-side { display: none; }
+  .st-rh .il-tools { margin-left: auto; }
+  .il-mobile-menu { position: sticky; top: var(--nav-height); z-index: 39; }
+}
+@media (min-width: 1081px) {
+  .il-mobile-menu, .il-chips.grouped { display: none; }
+  /* On wide screens the header of an inner page scrolls away; on the phone it stays, and the figures stick under it. */
+  .il-rh.st-rh { position: static; top: auto; z-index: auto; transition: none; }
+  .il-rh.st-rh .il-header-inner { transition: none; }
+}
+
+/* The icon of the theme button is the theme it leads to. */
+.st-sun { display: none; }
+[data-theme="dark"] .st-sun { display: block; }
+[data-theme="dark"] .st-moon { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .st-sun { display: block; }
+  :root:not([data-theme]) .st-moon { display: none; }
+}
+
+/* Straight to the content, for who uses the keyboard. */
+.st-skip { position: absolute; left: 8px; top: 8px; z-index: 50; padding: 10px 14px; border-radius: var(--radius-md); background: var(--surface); color: var(--ink); font-weight: 600; transform: translateY(-200%); }
+.st-skip:focus { transform: none; }
+
+/* A page that is still to come: shorter than its list of pages. */
+.st-short { margin-bottom: 56px; }
+@media (max-width: 1080px) { .st-short { margin-bottom: 0; } .st-short .st-soon { margin-top: 20px; } }
+.st-soon .il-icon { margin-top: 2px; color: var(--orange-ink); }
+.st-soon p { margin: 0; }
+.st-soon b { color: var(--ink); }
+
+/* Targets of 44 px: the buttons of the header have 36 px in the Design System. What is seen keeps its size. */
+.il-iconbtn { position: relative; }
+.il-iconbtn::after { content: ""; position: absolute; inset: -5px; }

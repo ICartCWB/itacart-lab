@@ -1,0 +1,10 @@
+Measure,1 km,500 m,300 m
+Items with an edge more than 1 cm off the geodesic,13,0,0
+Largest offset in the base (mm),19.22,4.85,1.75
+Largest offset over continental Brazil (mm),25.71,6.43,2.31
+Vertices of the base,"42,481","44,312","48,269"
+Bytes of the base,"183,875","192,874","211,454"
+Bytes against 1 km,-,+4.9%,+15.0%
+Bytes of the real data,"99,974","107,300","122,718"
+Gas of the 430 registrations (million),378.6,392.4,420.3
+Gas against 1 km,-,+3.6%,+11.0%
