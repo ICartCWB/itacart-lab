@@ -1,0 +1,9 @@
+---
+import { words } from "../site/format";
+import type { Lang } from "../site/pages";
+
+interface Props {
+  lang: Lang;
+}
+---
+<div class="ex-more-list"><p class="ex-more-ttl" role="heading" aria-level="2">{words(Astro.props.lang)("More to explore", "Mais para explorar")}</p><slot /></div>

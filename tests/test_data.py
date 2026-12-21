@@ -50,6 +50,53 @@ class Numbers(unittest.TestCase):
             self.assertTrue(function.__doc__, name)
 
 
+class Drawings(unittest.TestCase):
+    """What the scripts of two drawings read: a compact writing of public tables, and nothing else."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.package = Package(ROOT / "public-data")
+
+    def test_the_samples_of_the_map_are_those_of_the_table(self):
+        written = build.reach_map(self.package)
+        numbers, number, places = [], 0, 0
+        for letter in written["samples"]:  # as src/results/grid/samples.ts reads it
+            digit = build.DIGITS.index(letter)
+            number |= (digit & 31) << 5 * places
+            places += 1
+            if digit < 32:
+                numbers.append(-(number >> 1) - 1 if number & 1 else number >> 1)
+                number = places = 0
+        self.assertEqual(len(numbers), 2 * written["columns"] * written["rows"])
+        table = {(float(row["Lon (deg)"]), float(row["Lat (deg)"])): row for row in self.package["cell-reach-map"].rows}
+        for j in range(written["rows"]):
+            reach = angle = 0
+            for i in range(written["columns"]):
+                k = 2 * (j * written["columns"] + i)
+                reach, angle = reach + numbers[k], angle + numbers[k + 1]
+                row = table[written["west"] + i * written["step"], written["south"] + j * written["step"]]
+                self.assertAlmostEqual(reach / 10000, float(row["Reach (cm)"]), delta=0.00006)
+                self.assertAlmostEqual(angle / 100, float(row["Base angle (deg)"]), delta=0.006)
+                self.assertEqual([j, i] in written["trapezoids"], row["Family"] == "trapezoid")
+
+    def test_every_covering_with_an_error_has_a_mark(self):
+        rows = [row for row in self.package["coverings"].rows if row["Area error (ppm)"] not in ("refused", "-", "")]
+        marks = build.coverings(self.package)
+        self.assertEqual(sum(map(len, marks.values())), len(rows))
+        self.assertEqual(sorted(mark[1] for of_class in marks.values() for mark in of_class), sorted(float(row["Time (s)"].replace(",", "")) for row in rows))
+
+
+class Sets(unittest.TestCase):
+    def test_every_frozen_set_says_the_pages_that_read_it(self):
+        package = Package(ROOT / "public-data")
+        with (ROOT / "datagen" / "numbers.csv").open(encoding="utf-8", newline="") as file:
+            panel = build.sets_panel(package, list(csv.DictReader(file)))
+        self.assertEqual(len(panel["sets"]), len(package.sets))
+        for entry in panel["sets"]:
+            self.assertTrue(entry["pages"], entry["set"])
+            self.assertNotIn("data", entry["pages"], entry["set"])
+
+
 class Slug(unittest.TestCase):
     def test_slug(self):
         for text, expected in {"Median |error| (ppm)": "median-error-ppm", "32,000,000 (Fuji)": "32000000-fuji", "-10.000": "minus-10-000", ">=4096 B": "from-4096-b",

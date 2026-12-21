@@ -1,0 +1,63 @@
+---
+/** The opening of the results: a story told by the scroll, what the results do not claim, and the pages of the part. */
+import { Icon } from "../../kit/Icon";
+import { Term } from "../../kit/pieces";
+import { answered } from "../../kit/requirement-list";
+import Layout from "../../layouts/Page.astro";
+import { num, words } from "../../site/format";
+import { data, href, pagesOf, proposal, type Lang, type Page, type Part } from "../../site/pages";
+import { chain, limits } from "./data";
+import { Story } from "./Story";
+
+interface Props {
+  lang: Lang;
+  part: Part;
+  page: Page;
+}
+const { lang, part, page } = Astro.props;
+const w = words(lang);
+const m = (text: string) => num(text, lang);
+
+const questions: Partial<Record<string, string>> = {
+  "results/grid": w("Are the cells equal in area, and how far can a point be from the center of its cell?", "As células têm a mesma área, e a que distância um ponto pode ficar do centro da sua célula?"),
+  "results/library": w("Does the library compute what the grid defines, the same way on two platforms?", "A biblioteca calcula o que a grade define, do mesmo jeito em duas plataformas?"),
+  "results/other-grids": w("How close is the area of each grid to the area of a polygon, and at what cost?", "Quão perto a área de cada grade fica da área de um polígono, e a que custo?"),
+  "results/binary": w("How many bytes does a geometry take, and can we know before encoding?", "Quantos bytes uma geometria ocupa, e dá para saber antes de codificar?"),
+  "results/grid-contribution": w("What does the grid add that integer coordinates do not?", "O que a grade acrescenta que as coordenadas inteiras não dão?"),
+  "results/on-chain": w("What does a record cost, and how large can it be?", "Quanto custa um registro, e que tamanho ele pode ter?"),
+};
+---
+<Layout lang={lang} page={page} story>
+  <main id="content">
+    <Story lang={lang} />
+    <section class="il-section" id="after-story" aria-labelledby="claims" data-place>
+      <div class="il-wrap">
+        <p class="il-eyebrow">{part.name[lang]}</p>
+        <h2 class="il-h2" id="claims" style="margin-bottom:16px">{w("What the results do not claim", "O que os resultados não afirmam")}</h2>
+        <ul class="rs-claims">
+          <li><b>{w("Not every machine.", "Não é toda máquina.")}</b> {w("Two platforms were tested: Linux and Windows.", "Duas plataformas foram testadas: Linux e Windows.")}</li>
+          <li><b>{w("Not survey accuracy.", "Não é a acurácia do levantamento.")}</b> {w("Displacements measure the representation by cells, not the accuracy of a survey.", "Os deslocamentos medem a representação por células, não a acurácia de um levantamento.")}</li>
+          <li><b>{w("Not the legal polygon.", "Não é o polígono legal.")}</b> {w(`The tokens measure the polygon formed by the cells, not the legal polygon. In the ${limits.polygons} real polygons compared, the median difference from the geodesic area is ${limits.difference} parts per million.`, `Os tokens medem o polígono formado pelas células, não o polígono legal. Nos ${limits.polygons} polígonos reais comparados, a diferença mediana para a área geodésica é de ${m(limits.difference)} partes por milhão.`)}</li>
+          <li><b>{w("Not checked by the contract.", "Não é conferido pelo contrato.")}</b> {w("The contract checks neither the declared count nor the ", "O contrato não confere nem a contagem declarada nem o ")}<Term id="densificationStep" lang={lang}>{w("densification step", "passo de densificação")}</Term>{w(`. Anyone can check both from the bytes on chain, as the audit of the ${limits.records} records on Fuji did.`, `. Qualquer pessoa pode conferir os dois a partir dos bytes na rede, como fez a auditoria dos ${limits.records} registros no Fuji.`)}</li>
+          <li><b>{w("Not a ranking of grids.", "Não é um ranking de grades.")}</b> {w(`The comparison with H3, S2 and rHEALPix measures the area of ${limits.compared} polygons, with the area each library gives; errors are compared only at the same cell size, over ${limits.placements} placements of each polygon, and the times compare implementations, not grids.`, `A comparação com H3, S2 e rHEALPix mede a área de ${limits.compared} polígonos, com a área que cada biblioteca dá; os erros só são comparados no mesmo tamanho de célula, em ${limits.placements} posicionamentos de cada polígono, e os tempos comparam implementações, não grades.`)}</li>
+          <li><b>{w("Not the mainnet.", "Não é a mainnet.")}</b> {w(`The observed limit is the Fuji block gas limit on ${chain.readOn}; the other limits are sensitivity scenarios.`, `O limite observado é o limite de gas do bloco do Fuji em ${chain.readOn}; os outros limites são cenários de sensibilidade.`)}</li>
+          <li><b>{w("No cost in AVAX.", "Custos só em gas.")}</b> {w("Costs are in gas; a value in AVAX needs a dated mainnet price with its source.", "Aqui, nenhum custo está em AVAX: um custo em AVAX pede o preço datado da mainnet, com a fonte.")}</li>
+          <li><b>{w("No item by item.", "Nada item a item.")}</b> {w("Restricted land parcels enter only in aggregates; public and synthetic items appear one by one.", "Os terrenos restritos só entram em agregados; os itens públicos e os sintéticos aparecem um a um.")}</li>
+        </ul>
+        <h2 class="il-h2" id="in-part" style="margin:40px 0 8px" data-place>{w("In this part", "Nesta parte")}</h2>
+        <p class="il-note" style="margin:0 0 8px">{w("Six pages, by the property measured; the numbers are the requirements each page answers.", "Seis páginas, pela propriedade medida; os números são os requisitos a que cada página responde.")}</p>
+        <ul class="op-pages">
+          {pagesOf(part).slice(1).map((item) => (
+            <li><a href={href(item, lang)}><span class="n">{item.number}</span><span class="t">{item.name[lang]}</span><span class="d">{questions[item.id]}</span><span class="rq">{answered(item, lang).map(({ number }) => <i>{number}</i>)}</span></a></li>
+          ))}
+          <li><a href={href(data, lang)}><span class="n">{data.name[lang]}</span><span class="t">{data.title[lang]}</span><span class="d">{w("How to cite, manifests, versions and contracts.", "Como citar, manifestos, versões e contratos.")}</span></a></li>
+        </ul>
+        <p class="il-note" style="margin-top:20px"><b>{w("Sources.", "Fontes.")}</b> {w("Requirements and components: as in the Proposal. Results: nine frozen sets, with the manifests on the Data and citation page. Restricted items only in aggregates.", "Requisitos e componentes: como na Proposta. Resultados: nove conjuntos congelados, com os manifestos na página Dados e citação. Itens restritos só em agregados.")}</p>
+        <div class="op-pager"><a class="il-btn" href={href(proposal.overview, lang)}>{proposal.name[lang]}</a><a class="il-btn primary" href={href(data, lang)}>{data.title[lang]}<Icon name="arrowRight" size={16} /></a></div>
+      </div>
+    </section>
+  </main>
+</Layout>
+<script>
+  import "./map";
+</script>

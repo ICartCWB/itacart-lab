@@ -1,0 +1,17 @@
+---
+/** A visible call to another page of the site. */
+import { words } from "../site/format";
+import { allPages, href, type Lang } from "../site/pages";
+
+interface Props {
+  lang: Lang;
+  /** The id of the page in the site map. */
+  to: string;
+  kicker: string;
+  text: string;
+}
+const { lang, to, kicker, text } = Astro.props;
+const page = allPages.find(({ id }) => id === to);
+if (!page) throw new Error(`There is no page “${to}”`);
+---
+<a class="rs-call" href={href(page, lang)}><span class="k">{kicker}</span><span class="t">{text}</span><span class="go">{words(lang)("See it on", "Veja em")} {page.number} · {page.name[lang]} ›</span></a>

@@ -1,0 +1,214 @@
+---
+/** Data and citation: how to cite the work, where every number comes from, and the versions, the manifests and the contracts behind the results. */
+import Copy from "../../kit/Copy.astro";
+import { FoldedTable, FrozenBadge, Term } from "../../kit/pieces";
+import Layout from "../../layouts/Page.astro";
+import { num as write, words } from "../../site/format";
+import type { Lang, Page } from "../../site/pages";
+import { AUTHOR, LIBRARY, LICENSE, LINKS, PAPER, text } from "../../site/text";
+import * as data from "./data";
+
+interface Props {
+  lang: Lang;
+  page: Page;
+}
+const { lang, page } = Astro.props;
+const w = words(lang);
+const num = (number: string) => write(number, lang);
+const { again, application, fuji, version } = data;
+const reserved = text[lang].reserved;
+
+const ORCID = "0009-0006-4168-1043";
+const TITLE = "An Equal-Area Parallelogram";
+const PURPOSE = "for Terrestrial Cadastral Mapping---Designed for Usability and Blockchain Integration";
+const bibtex = {
+  paper: `@article{silva2025itacart,
+  author  = {Silva, Israel Nunes da and Dietzsch, Gabriel and Shiguemori, Elcio Hideiti},
+  title   = {{ITACaRT}: ${TITLE} {Discrete Global Grid System} ${PURPOSE}},
+  journal = {${PAPER.journal}},
+  volume  = {77},
+  year    = {2025},
+  doi     = {10.14393/rbcv77n0a-79281}
+}`,
+  library: `@software{silva2026itacart,
+  author       = {Silva, Israel Nunes da},
+  title        = {{itacart}: ${TITLE} {DGGS} ${PURPOSE}},
+  version      = {${LIBRARY.version}},
+  date         = {${LIBRARY.date}},
+  organization = {Python Package Index (PyPI)},
+  url          = {${LINKS.package}},
+  note         = {Python package, BSD-3-Clause license}
+}`,
+  data: `@dataset{silva_itacart_lab,
+  author    = {Silva, Israel Nunes da},
+  title     = {{ITACaRT Web Lab}: data and results},
+  publisher = {Zenodo},
+  version   = {[reserved]},
+  doi       = {[reserved]},
+  note      = {ORCID ${ORCID}}
+}`,
+};
+
+const beside = (set: "cell-geometry-other-grids" | "area-comparison-other-grids" | "blocked-experiment") =>
+  w(
+    `${version(set, "itacart")}, beside h3 ${version(set, "h3")}, s2sphere ${version(set, "s2sphere")} and vgrid ${version(set, "vgrid")}`,
+    `${version(set, "itacart")}, ao lado de h3 ${version(set, "h3")}, s2sphere ${version(set, "s2sphere")} e vgrid ${version(set, "vgrid")}`,
+  );
+const python = (full: string) => full.split(".").slice(0, 2).join(".");
+const geometry = (set: Parameters<typeof version>[0]) => `${version(set, "shapely")} / ${version(set, "geos")}`;
+const name = (set: Parameters<typeof data.nameOf>[0]) => data.nameOf(set)[lang];
+const both = w("Linux and Windows", "Linux e Windows");
+const sameTimes = w("Linux; the times of the area comparison", "Linux; os tempos da comparação de área");
+const software = [
+  [
+    name("grid-conformance-geodesics"),
+    w(
+      `Produced with ${version("grid-conformance-geodesics", "itacart")}; run again equal with ${again.first.with} (${again.first.equal} files) and with ${application.itacart} (${again.now} files: the conformance record keeps the status and coverage of every requirement, with a new justification of requirement 17)`,
+      `Produzido com a ${version("grid-conformance-geodesics", "itacart")}; rodado de novo, igual, com a ${again.first.with} (${num(again.first.equal)} arquivos) e com a ${application.itacart} (${num(again.now)} arquivos: o registro de conformidade mantém a situação e a cobertura de todos os requisitos, com uma nova justificativa do requisito 17)`,
+    ),
+    version("grid-conformance-geodesics", "cadastral-processor"),
+    geometry("grid-conformance-geodesics"),
+    `Python ${version("grid-conformance-geodesics", "python")}`,
+  ],
+  [
+    name("token-count-three-versions"),
+    w(`1.2.0 to ${version("token-count-three-versions", "itacart")}, kept as history`, `1.2.0 a ${version("token-count-three-versions", "itacart")}, mantido como história`),
+    version("token-count-three-versions", "cadastral-processor"),
+    geometry("token-count-three-versions"),
+    both,
+  ],
+  [
+    name("base-500m").split(":")[0]!,
+    w(`Produced with ${version("base-500m", "itacart")}; run again equal with ${application.itacart}, file by file`, `Produzido com a ${version("base-500m", "itacart")}; rodado de novo, igual, com a ${application.itacart}, arquivo por arquivo`),
+    `${version("base-500m", "cadastral-processor")}; blockchain_client ${version("base-500m", "blockchain-client")}`,
+    geometry("base-500m"),
+    `${both}; forge ${version("base-500m", "forge")}, web3 ${version("base-500m", "web3")}`,
+  ],
+  [
+    name("reproduction-1-3-0"),
+    w(`${version("reproduction-1-3-0", "itacart")}: identity, counts, Fuji audit and times`, `${version("reproduction-1-3-0", "itacart")}: identidade, contagens, auditoria do Fuji e tempos`),
+    `${version("reproduction-1-3-0", "cadastral-processor")}; blockchain_client ${application.blockchain_client}`,
+    geometry("reproduction-1-3-0"),
+    `${both}; Python ${version("reproduction-1-3-0", "python")}`,
+  ],
+  [
+    name("cell-geometry-other-grids"),
+    `${beside("cell-geometry-other-grids")} (rHEALPix)`,
+    "—",
+    geometry("cell-geometry-other-grids"),
+    w(`Linux; times on Windows; Python ${python(version("cell-geometry-other-grids", "python"))}`, `Linux; tempos no Windows; Python ${python(version("cell-geometry-other-grids", "python"))}`),
+  ],
+  [
+    name("area-comparison-other-grids"),
+    `${beside("area-comparison-other-grids")}, ${w(`with rHEALPix configured up to resolution ${data.finestOfHealpix}`, `com o rHEALPix configurado até a resolução ${data.finestOfHealpix}`)}`,
+    "—",
+    geometry("area-comparison-other-grids"),
+    w(`Linux; times from one machine, in one session; Python ${python(version("area-comparison-other-grids", "python"))}`, `Linux; tempos de uma máquina, numa sessão; Python ${python(version("area-comparison-other-grids", "python"))}`),
+  ],
+  [name("same-size-pairs-times"), w(`${version("blocked-experiment", "itacart")}; reads the area comparison, with no new measure`, `${version("blocked-experiment", "itacart")}; lê a comparação de área, sem nova medida`), "—", "—", sameTimes],
+  [
+    name("blocked-experiment"),
+    `${beside("blocked-experiment")}; ${w(`${data.placements} placements of each polygon`, `${data.placements} posicionamentos de cada polígono`)}`,
+    "—",
+    `— / ${version("blocked-experiment", "geos")}`,
+    w("Linux; measures on one machine, in several processes", "Linux; medidas numa máquina, em vários processos"),
+  ],
+  [name("times-same-cell-size"), w(`${version("times-same-cell-size", "itacart")}; reads the times of the area comparison, with no new measure`, `${version("times-same-cell-size", "itacart")}; lê os tempos da comparação de área, sem nova medida`), "—", "—", sameTimes],
+];
+
+const set = w("Set", "Conjunto");
+const heads = {
+  frozen: [set, w("Pages", "Páginas"), w("Frozen on", "Congelado em"), w("Files", "Arquivos"), w("Manifest (sha256)", "Manifesto (sha256)")],
+  software: [set, "itacart", "cadastral_processor", "Shapely / GEOS", w("Platforms", "Plataformas")],
+  contracts: [w("Contract", "Contrato"), w("Address", "Endereço"), w("Deployment", "Implantação"), w("Block", "Bloco"), "Links"],
+};
+---
+<Layout lang={lang} page={page}>
+  <main class="il-wrap" id="content" style="padding-bottom:56px">
+    <header class="il-pagehead">
+      <p class="il-eyebrow">{page.title[lang]}</p>
+      <h1 class="il-h1">{page.title[lang]}</h1>
+      <p class="il-lede">{w("How to cite this work, where every number comes from, and the versions, manifests and contracts behind the results.", "Como citar este trabalho, de onde vem cada número, e as versões, os manifestos e os contratos por trás dos resultados.")}</p>
+      <div class="il-headmeta"><FrozenBadge>{w("Frozen results", "Resultados congelados")}</FrozenBadge></div>
+    </header>
+
+    <section class="rs-sec" aria-labelledby="cite">
+      <h2 id="cite">{w("How to cite", "Como citar")}</h2>
+      <p class="lead">{w("Cite the paper for the grid, the library for the reference implementation, and the deposit for the data and results shown on this site.", "Cite o artigo pela grade, a biblioteca pela implementação de referência e o depósito pelos dados e resultados mostrados neste site.")}</p>
+      <div class="rs-cards">
+        <div class="rs-card">
+          <h3>{w("The paper", "O artigo")}</h3>
+          <p>{PAPER.before} <i>{PAPER.journal}</i>{PAPER.after}. CC BY 4.0.</p>
+          <p style="margin:0">BibTeX <Copy lang={lang} from="bibtex-paper" what={w("the BibTeX of the paper", "o BibTeX do artigo")} /></p>
+          <pre class="rs-bib" id="bibtex-paper">{bibtex.paper}</pre>
+        </div>
+        <div class="rs-card">
+          <h3>{w("The library", "A biblioteca")}</h3>
+          <p>Silva, I. N. <i>itacart</i>: An Equal-Area Parallelogram DGGS for Terrestrial Cadastral Mapping—Designed for Usability and Blockchain Integration. {w("Version", "Versão")} {LIBRARY.version}, <span class="rs-nw">{LIBRARY.date}</span>. Python Package Index (PyPI), <a href={LINKS.package}>pypi.org/project/itacart</a>. BSD 3-Clause.</p>
+          <p style="margin:0">BibTeX <Copy lang={lang} from="bibtex-library" what={w("the BibTeX of the library", "o BibTeX da biblioteca")} /></p>
+          <pre class="rs-bib" id="bibtex-library">{bibtex.library}</pre>
+          <p class="il-note" style="margin:8px 0 0">{w("Every result on this site is of version 1.3.0; the page on the reference implementation also tells the history of the count in earlier versions.", "Todos os resultados deste site são da versão 1.3.0; a página da implementação de referência também conta a história da contagem em versões anteriores.")}</p>
+        </div>
+        <div class="rs-card">
+          <h3>{w("The data and the results", "Os dados e os resultados")}</h3>
+          <p>Silva, I. N. <i>ITACaRT Web Lab: data and results</i>. Zenodo, {w("version", "versão")} <span class="rs-pending">{reserved}</span>. doi:<span class="rs-pending">{reserved}</span>. ORCID <a href={`https://orcid.org/${ORCID}`}>{ORCID}</a>.</p>
+          <p style="margin:0">BibTeX <Copy lang={lang} from="bibtex-data" what={w("the BibTeX of the data", "o BibTeX dos dados")} /></p>
+          <pre class="rs-bib" id="bibtex-data">{bibtex.data}</pre>
+          <p class="il-note" style="margin:8px 0 0">{w("The deposit holds the same public package the site reads; its DOI is reserved until publication.", "O depósito guarda o mesmo pacote público que o site lê; o DOI fica reservado até a publicação.")}</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="rs-sec" aria-labelledby="flow">
+      <h2 id="flow">{w("Where the numbers come from", "De onde vêm os números")}</h2>
+      <p class="lead">{w("No experiment was run again for this site. One export reads the frozen results and writes one public package, which the site and the deposit share.", "Nenhum experimento foi rodado de novo para este site. Uma exportação lê os resultados congelados e escreve um pacote público, que o site e o depósito compartilham.")}</p>
+      <ol class="rs-flow"><li><b>{w("Frozen results", "Resultados congelados")}</b>{w("Nine sets, each with its manifest: the sha256 of every file.", "Nove conjuntos, cada um com o seu manifesto: o sha256 de cada arquivo.")}</li><li><b>{w("Public export", "Exportação pública")}</b>{w("One package with its own manifest: the sha256 of each file and of the frozen file it comes from. Restricted items enter only in aggregates.", "Um pacote com o próprio manifesto: o sha256 de cada arquivo e do arquivo congelado de onde ele vem. Itens restritos só entram em agregados.")}</li><li><b>{w("Site and deposit", "Site e depósito")}</b>{w("Both read the same package. Every number on the Results pages is read from one of the nine sets.", "Os dois leem o mesmo pacote. Todo número das páginas de Resultados é lido de um dos nove conjuntos.")}</li></ol>
+      <p class="il-note" style="margin:12px 0 0">{w("Visibility: land parcels with restricted visibility never appear as a row, a point or a map, not even with an anonymous id; only public aerodromes, public protection plans and synthetic items appear one by one.", "Visibilidade: terrenos de visibilidade restrita nunca aparecem como uma linha, um ponto ou um mapa, nem com um identificador anônimo; só aeródromos públicos, planos de proteção públicos e itens sintéticos aparecem um a um.")}</p>
+    </section>
+
+    <section class="rs-sec" aria-labelledby="frozen">
+      <h2 id="frozen">{w("Frozen results", "Resultados congelados")}</h2>
+      <p class="lead">{w("The manifest hash is the sha256 of the list that gives the sha256 of every file of the set.", "O hash do manifesto é o sha256 da lista que dá o sha256 de cada arquivo do conjunto.")}</p>
+      <div class="il-table-wrap"><table class="il-table stack"><thead><tr>{heads.frozen.map((head) => <th scope="col">{head}</th>)}</tr></thead><tbody>{data.frozen.map((entry) => (
+        <tr><td data-label={heads.frozen[0]}>{entry.name[lang]}</td><td data-label={heads.frozen[1]}>{entry.pages[lang]}</td><td data-label={heads.frozen[2]}><span class="rs-nw">{entry.on}</span></td><td data-label={heads.frozen[3]}>{entry.files}</td><td data-label={heads.frozen[4]}><span class="rs-hash" id={`manifest-${entry.id}`}>{entry.manifest}</span><Copy lang={lang} from={`manifest-${entry.id}`} what={`${w("the manifest of", "o manifesto de")} ${entry.name[lang]}`} /></td></tr>
+      ))}</tbody></table></div>
+    </section>
+
+    <section class="rs-sec" aria-labelledby="software">
+      <h2 id="software">{w("Software versions", "Versões dos programas")}</h2>
+      <p class="lead">{w("Versions as each frozen set recorded them. Every result on the site is of itacart 1.3.0: the sets produced before were run again with it.", "As versões que cada conjunto congelado registrou. Todos os resultados do site são da itacart 1.3.0: os conjuntos produzidos antes foram rodados de novo com ela.")}</p>
+      <div class="il-table-wrap"><table class="il-table stack"><thead><tr>{heads.software.map((head) => <th scope="col">{head}</th>)}</tr></thead><tbody>{software.map((row) => (
+        <tr>{row.map((cell, i) => <td data-label={heads.software[i]}>{cell}</td>)}</tr>
+      ))}</tbody></table></div>
+      <p class="il-note" style="margin:10px 0 0">{w("Current versions of the application: itacart", "Versões atuais da aplicação: itacart")} {application.itacart}, <code>cadastral_processor</code> {application.cadastral_processor} {w("and", "e")} <code>blockchain_client</code> {application.blockchain_client}. {w("The records on ", "Os registros no ")}<Term id="fuji" lang={lang}>Fuji</Term>{w(" were written with itacart 1.2.2 and checked again with 1.3.0.", " foram gravados com a itacart 1.2.2 e conferidos de novo com a 1.3.0.")}</p>
+    </section>
+
+    <section class="rs-sec" aria-labelledby="contracts">
+      <h2 id="contracts">{w("Contracts on the Fuji test network", "Contratos na rede de testes Fuji")}</h2>
+      <p class="lead">{w(`Avalanche Fuji, chain id ${fuji.chain}. The code read from the network is the one of the compiled artifacts. The `, `Avalanche Fuji, chain id ${fuji.chain}. O código lido da rede é o dos artefatos compilados. O `)}<Term id="blockGasLimit" lang={lang}>{w("block gas limit", "limite de gas do bloco")}</Term>{w(` read on ${fuji.readOn} was ${fuji.limit} over ${fuji.blocks} blocks. A test network: it holds only public or synthetic geometries.`, `, lido em ${fuji.readOn}, era de ${num(fuji.limit)} em ${fuji.blocks} blocos. É uma rede de testes: só guarda geometrias públicas ou sintéticas.`)}</p>
+      <div class="il-table-wrap"><table class="il-table stack"><thead><tr>{heads.contracts.map((head) => <th scope="col">{head}</th>)}</tr></thead><tbody>{data.contracts.map(({ name: contract, address, transaction, block }) => (
+        <tr><td data-label={heads.contracts[0]}><code>{contract}</code></td><td data-label={heads.contracts[1]}><span class="rs-hash" id={`address-${contract}`}>{address}</span><Copy lang={lang} from={`address-${contract}`} what={`${w("the address of", "o endereço de")} ${contract}`} /></td><td data-label={heads.contracts[2]}><span class="rs-hash">{`${transaction.slice(0, 12)}…${transaction.slice(-6)}`}</span></td><td data-label={heads.contracts[3]}>{num(block)}</td><td data-label={heads.contracts[4]}><a href={`https://testnet.snowtrace.io/address/${address}`} aria-label={`${contract}: Snowtrace`}>Snowtrace</a> · <a href={`https://repo.sourcify.dev/${fuji.chain}/${address}`} aria-label={`${contract}: Sourcify`}>Sourcify</a></td></tr>
+      ))}</tbody></table></div>
+      <FoldedTable id="records" lang={lang} title={w("The records on Fuji, by set", "Os registros no Fuji, por conjunto")} head={[set, w("Records", "Registros"), w("Repetitions refused", "Repetições recusadas"), "Bytes", w("Median gas", "Gas mediano")]} rows={data.records.map(({ name: records, registered, refused, bytes, gas }) => [records[lang], registered, refused, num(bytes), num(gas)])} />
+    </section>
+
+    <section class="rs-sec" aria-labelledby="licenses">
+      <h2 id="licenses">{w("Licenses and credits", "Licenças e créditos")}</h2>
+      <dl class="rs-kv">
+        <dt>{w("Site content", "Conteúdo do site")}</dt><dd>{w("Texts, figures and data: ", "Textos, figuras e dados: ")}<a href={LICENSE.url} rel="license">{LICENSE.name}</a>{w("; code: MIT", "; código: MIT")}</dd>
+        <dt>{w("itacart library", "Biblioteca itacart")}</dt><dd>BSD 3-Clause</dd>
+        <dt>{w("Paper and its figures", "Artigo e as suas figuras")}</dt><dd>CC BY 4.0, Silva, Dietzsch {w("and", "e")} Shiguemori (2025)</dd>
+        <dt>{w("Zoo geometry", "Geometria do zoológico")}</dt><dd>© {w("OpenStreetMap contributors", "colaboradores do OpenStreetMap")}, ODbL</dd>
+        <dt>{w("Fonts", "Fontes")}</dt><dd>Space Grotesk, Inter, JetBrains Mono · SIL Open Font License</dd>
+        <dt>{w("World outline", "Contorno do mundo")}</dt><dd>{w("Natural Earth 1:110m land, public domain, through the world-atlas package · ISC", "Natural Earth, terras em 1:110m, domínio público, pelo pacote world-atlas · ISC")}</dd>
+        <dt>{w("Comparison with other grids", "Comparação com outras grades")}</dt><dd>{w(`Adapters and protocol of dggs-bench (Juhász, 2026, preprint under review); countries from Natural Earth ${data.naturalEarth}, 1:50M and 1:10M, public domain`, `Adaptadores e protocolo do dggs-bench (Juhász, 2026, preprint em revisão); países do Natural Earth ${data.naturalEarth}, 1:50M e 1:10M, domínio público`)}</dd>
+        <dt>{w("Icons", "Ícones")}</dt><dd>Lucide · ISC</dd>
+        <dt>Site</dt><dd><a href={AUTHOR.url}>{AUTHOR.name}</a></dd>
+      </dl>
+    </section>
+  </main>
+</Layout>
+<script>
+  import "../../kit/copy";
+  import "../../kit/fold";
+</script>

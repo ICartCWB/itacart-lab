@@ -14,7 +14,7 @@ const en = {
   language: "Language",
   toDark: "Switch to dark theme",
   toLight: "Switch to light theme",
-  pagesOf: "Pages of {part}",
+  pagesOf: { why: "Pages of Why", proposal: "Pages of Proposal", results: "Pages of Results" } as Record<string, string>,
   part: "Part",
   description: "Why, proposal and results of registering cadastral geometries on an immutable ledger with an equal-area discrete global grid system.",
   underConstruction: "Under construction",
@@ -31,8 +31,7 @@ const en = {
   documentation: "Documentation",
   package: "Python package on PyPI",
   source: "Source code",
-  fine: ["ITACaRT © ITA and IEAv, BSD 3-Clause. Site content license", ". Results come from frozen experiments; restricted items appear only in aggregates."],
-  license: "[text to confirm]",
+  fine: ["ITACaRT © ITA and IEAv, BSD 3-Clause. Texts and data of this site: ", "; code: MIT. Results come from frozen experiments; restricted items appear only in aggregates."],
 };
 
 type Text = typeof en;
@@ -46,7 +45,7 @@ const pt: Text = {
   language: "Idioma",
   toDark: "Mudar para o tema escuro",
   toLight: "Mudar para o tema claro",
-  pagesOf: "Páginas de {part}",
+  pagesOf: { why: "Páginas do Por quê", proposal: "Páginas da Proposta", results: "Páginas dos Resultados" },
   part: "Parte",
   description: "Por quê, proposta e resultados do registro de geometrias cadastrais numa rede imutável com um sistema de grade global discreta de áreas iguais.",
   underConstruction: "Em construção",
@@ -63,8 +62,7 @@ const pt: Text = {
   documentation: "Documentação",
   package: "Pacote Python no PyPI",
   source: "Código-fonte",
-  fine: ["ITACaRT © ITA e IEAv, BSD 3-Clause. Licença do conteúdo do site", ". Os resultados vêm de experimentos congelados; os itens restritos aparecem só em agregados."],
-  license: "[pendente]",
+  fine: ["ITACaRT © ITA e IEAv, BSD 3-Clause. Textos e dados deste site: ", "; código: MIT. Os resultados vêm de experimentos congelados; os itens restritos aparecem só em agregados."],
 };
 
 export const text: Record<Lang, Text> = { en, pt };
@@ -78,6 +76,8 @@ export const PAPER = {
   after: ", v. 77, 2025. doi:10.14393/rbcv77n0a-79281",
 };
 
+/** Of the texts, the figures and the data. The code is under the MIT license, in the file LICENSE. */
+export const LICENSE = { name: "CC BY 4.0", url: "https://creativecommons.org/licenses/by/4.0/" };
 export const LINKS = {
   documentation: "https://itacart.github.io/itacart/",
   package: "https://pypi.org/project/itacart/",

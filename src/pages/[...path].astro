@@ -1,8 +1,15 @@
 ---
-import Pager from "../components/Pager.astro";
-import PartNav from "../components/PartNav.astro";
+import PartPage from "../components/PartPage.astro";
 import UnderConstruction from "../components/UnderConstruction.astro";
 import Layout from "../layouts/Page.astro";
+import Binary from "../results/binary/Binary.astro";
+import Contribution from "../results/contribution/Contribution.astro";
+import Data from "../results/data/Data.astro";
+import Grid from "../results/grid/Grid.astro";
+import Library from "../results/library/Library.astro";
+import OnChain from "../results/on-chain/OnChain.astro";
+import Opening from "../results/opening/Opening.astro";
+import OtherGrids from "../results/other-grids/OtherGrids.astro";
 import { allPages, data, home, partOf, type Lang, type Page } from "../site/pages";
 
 export function getStaticPaths() {
@@ -10,32 +17,39 @@ export function getStaticPaths() {
   return allPages.flatMap((page) => languages.map((lang) => ({ params: { path: page.path[lang] || undefined }, props: { page, lang } })));
 }
 
+/** The pages that have their content. The others still say that they are under construction. */
+const ready: Partial<Record<string, typeof OnChain>> = {
+  results: Opening,
+  "results/grid": Grid,
+  "results/library": Library,
+  "results/other-grids": OtherGrids,
+  "results/binary": Binary,
+  "results/grid-contribution": Contribution,
+  "results/on-chain": OnChain,
+};
+
 interface Props {
   page: Page;
   lang: Lang;
 }
 const { page, lang } = Astro.props;
 const part = partOf(page);
-// In the parts whose groups have a subject, the line over the title names the group too.
-const group = part?.groups.find((item) => item.about && item.pages.includes(page));
+const Content = ready[page.id];
 ---
-<Layout lang={lang} page={page}>
-  <main class="il-wrap" id="content">
-    <header class="il-pagehead">
-      {part && <p class="il-eyebrow">{page !== part.overview && <><b>{page.number}</b>{" · "}</>}{[part.name, group?.name, group?.about].filter((name) => name !== undefined).map((name) => name[lang]).join(" · ")}</p>}
-      {!part && page !== home && <p class="il-eyebrow">{page === data ? page.title[lang] : page.name[lang]}</p>}
-      <h1 class="il-h1">{page.title[lang]}</h1>
-    </header>
-    {part ? (
-      <div class="pp-layout st-short">
-        <PartNav lang={lang} part={part} page={page} />
-        <div class="pp-main">
-          <UnderConstruction lang={lang} />
-          <Pager lang={lang} part={part} page={page} />
-        </div>
-      </div>
-    ) : (
+{page === data ? (
+  <Data lang={lang} page={page} />
+) : Content && part ? (
+  <Content lang={lang} part={part} page={page} />
+) : part ? (
+  <PartPage lang={lang} part={part} page={page} short><UnderConstruction lang={lang} /></PartPage>
+) : (
+  <Layout lang={lang} page={page}>
+    <main class="il-wrap" id="content">
+      <header class="il-pagehead">
+        {page !== home && <p class="il-eyebrow">{page.name[lang]}</p>}
+        <h1 class="il-h1">{page.title[lang]}</h1>
+      </header>
       <div class="st-alone"><UnderConstruction lang={lang} /></div>
-    )}
-  </main>
-</Layout>
+    </main>
+  </Layout>
+)}

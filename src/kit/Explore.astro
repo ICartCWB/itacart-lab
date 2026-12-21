@@ -1,0 +1,22 @@
+---
+/** A section of “More to explore”: closed at first, one demonstration inside. fold.ts opens it. */
+import { words } from "../site/format";
+import type { Lang } from "../site/pages";
+import { Icon } from "./Icon";
+
+interface Props {
+  /** Its name in the address of the page. */
+  id: string;
+  title: string;
+  about: string;
+  lang: Lang;
+}
+const { id, title, about, lang } = Astro.props;
+const w = words(lang);
+---
+<div class="ex-more" id={`m-${id}`} data-fold={id}>
+  <div role="heading" aria-level="3">
+    <button class="ex-more-head" type="button" aria-expanded="false" aria-controls={`m-${id}-body`}><span class="kind">{w("Explore", "Explorar")}</span><span class="tx"><span class="t">{title}</span><span class="d">{about}</span></span><Icon name="down" size={20} class="chev" /></button>
+  </div>
+  <div class="ex-more-body" id={`m-${id}-body`} hidden><div class="ex-mini"><div class="side" style="grid-column:1/-1"><slot /></div></div></div>
+</div>

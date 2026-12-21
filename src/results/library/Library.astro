@@ -1,0 +1,165 @@
+---
+/** Evaluation of the reference implementation: what the library declares, and what was measured of its geodesics and of its count. */
+import PartPage from "../../components/PartPage.astro";
+import Explain from "../../kit/Explain.astro";
+import Explore from "../../kit/Explore.astro";
+import ExploreList from "../../kit/ExploreList.astro";
+import Glance from "../../kit/Glance.astro";
+import { Ends } from "../../kit/PickBars";
+import PickFacts from "../../kit/PickFacts";
+import { Bars, FoldedTable, FrozenBadge, Status } from "../../kit/pieces";
+import Requirements from "../../kit/Requirements";
+import { answered } from "../../kit/requirement-list";
+import SeeAlso from "../../kit/SeeAlso.astro";
+import { num as write, powers, value, words } from "../../site/format";
+import type { Lang, Page, Part } from "../../site/pages";
+import Circle from "./Circle";
+import * as data from "./data";
+import Times from "./Times";
+
+interface Props {
+  lang: Lang;
+  part: Part;
+  page: Page;
+}
+const { lang, part, page } = Astro.props;
+const w = words(lang);
+const num = (text: string) => write(text, lang);
+const { base, claims, record, lines } = data;
+const cells = w("cells", "células");
+
+const pairs: Record<data.Pairs, string> = {
+  short: w("short", "curtos"),
+  long: w("long", "longos"),
+  "high-latitude": w("high latitude", "latitude alta"),
+  antimeridian: w("antimeridian", "antimeridiano"),
+  "near-antipodal": w("near-antipodal", "quase antípodas"),
+};
+/** Where an error stands on the scale from 10⁻¹⁰ to 10⁻³ m. */
+const onScale = (error: string) => (100 * (Math.log10(Number(error)) + 10)) / 7;
+
+const claimFacts = (requirement: string, declared: string, measured: string, agrees: string): [string, string][] => [
+  [w("Requirement", "Requisito"), requirement],
+  [w("Declared", "Declarado"), declared],
+  [w("Measured", "Medido"), measured],
+  [w("Agrees", "Confere"), agrees],
+];
+const claimed = [
+  ...claims.map((claim) => ({
+    id: claim.id,
+    label: `${claim.requirement} · ${claim.name[lang].split(/,| \(/)[0]}`,
+    facts: claimFacts(claim.requirement, claim.declared[lang], claim.measured[lang], claim.agrees[lang]),
+  })),
+  {
+    id: "record",
+    label: w("Record", "Registro"),
+    facts: claimFacts(
+      w("all", "todos"),
+      record.declared[lang],
+      w(
+        `itacart 1.3.0: the same status and coverage in ${record.kept} of ${record.kept} requirements; the same justification in ${record.justified}, all but requirement 17`,
+        `itacart 1.3.0: a mesma situação e a mesma cobertura em ${record.kept} de ${record.kept} requisitos; a mesma justificativa em ${record.justified}, todos menos o requisito 17`,
+      ),
+      w("same status", "mesma situação"),
+    ),
+  },
+];
+
+const properties = [
+  [w("Test circle: count minus exact", "Círculo de teste: contagem menos a exata"), data.properties.off],
+  [w("Cut along a row: parts minus whole", "Corte ao longo de uma linha: partes menos o todo"), data.properties.cut],
+  [w("Same count on Linux and Windows", "Mesma contagem no Linux e no Windows"), data.properties.same],
+  [w("Equal to the exact half-open count", "Igual à contagem semiaberta exata"), data.properties.exact],
+] as const;
+
+const recounted: [string, string][] = [
+  [w("Items processed", "Itens processados"), num(base.processed)],
+  [w("Blobs equal to those of the base at 500 m (sha256)", "Blobs iguais aos da base a 500 m (sha256)"), num(base.blobs)],
+  [w("Counts equal to the catalog (1.2.2)", "Contagens iguais às do catálogo (1.2.2)"), num(base.catalog)],
+  [w("Counts equal to the whole-number reference, areal items", "Contagens iguais à referência em números inteiros, itens de área"), num(base.reference)],
+  [w("Blobs equal on the two platforms", "Blobs iguais nas duas plataformas"), num(base.sameBlobs)],
+  [w("Counts equal on the two platforms", "Contagens iguais nas duas plataformas"), num(base.sameCounts)],
+];
+---
+<PartPage lang={lang} part={part} page={page}>
+  <p class="il-lede" slot="lede">{w("Conformance is declared by the library and checked; geodesics match an independent library; with version 1.3.0 the token count is the same on the two platforms tested and exact in every area item of the base.", "A conformidade é declarada pela biblioteca e conferida; as geodésicas coincidem com as de uma biblioteca independente; com a versão 1.3.0, a contagem de tokens é a mesma nas duas plataformas testadas e exata em todos os itens de área da base.")}</p>
+  <Fragment slot="meta">
+    <FrozenBadge>{w("Frozen result", "Resultado congelado")}</FrozenBadge>
+    <Requirements client:load lang={lang} requirements={answered(page, lang)} />
+  </Fragment>
+
+  <Glance lang={lang} results={[
+    { number: num(base.reference), text: w("area items whose token count equals a count written apart from the library", "itens de área cuja contagem de tokens é igual à de um código escrito à parte da biblioteca"), section: "base" },
+    { number: num(base.sameCounts), text: w("items with the same blob and the same count on Linux and Windows", "itens com o mesmo blob e a mesma contagem no Linux e no Windows"), section: "base" },
+    { number: `${num(lines.error)} m`, text: w(`largest distance error against GeographicLib, on lines up to ${lines.km} km`, `maior erro de distância em relação à GeographicLib, em linhas de até ${num(lines.km)} km`), section: "geo" },
+    { number: num(`${claimed.length} of ${claimed.length}`), text: w("claims of the library's own conformance record that agree with the measurements", "afirmações do registro de conformidade da própria biblioteca que conferem com as medidas"), section: "conf" },
+  ]} />
+  <Circle client:load lang={lang} title={page.title[lang]} numbers={data.circle} />
+  <SeeAlso lang={lang} to="results/other-grids" kicker={w("Beside other libraries", "Ao lado de outras bibliotecas")} text={w("The count of the library beside the listings of H3, S2 and rHEALPix: the area of a polygon and its time", "A contagem da biblioteca ao lado das listagens de H3, S2 e rHEALPix: a área de um polígono e o tempo que ela leva")} />
+
+  <ExploreList lang={lang}>
+    <Explore lang={lang} id="ver" title={w("Three versions of the count", "Três versões da contagem")} about={w("What each change of version moved in the count of the catalog.", "O que cada mudança de versão alterou na contagem do catálogo.")}>
+      <PickFacts client:visible name="change" label={w("Change of version", "Mudança de versão")} look="segments" first={data.changes.at(-1)!.id} options={data.changes.map(({ id, changed, items, sum, range }) => ({
+        id,
+        label: id.replace("-", w(" to ", " a ")),
+        facts: [
+          [w("Items whose count changed", "Itens cuja contagem mudou"), num(`${changed} of ${items}`)],
+          [w("Sum of the changes", "Soma das mudanças"), `${num(sum)} ${cells}`],
+          [w("Smallest to largest change", "Da menor à maior mudança"), `${num(range)} ${cells}`],
+        ],
+      }))} />
+      <Bars bars={data.changes.map(({ id, changed, items }) => ({ label: id.replace("-", w(" to ", " a ")), shown: num(`${changed} of ${items}`), length: value(changed), color: "c2" }))} />
+      <p class="il-note" style="margin:8px 0 0">{w("Blobs, hashes and record identities stayed the same; only the counts moved. Version 1.3.0 keeps the count of 1.2.2.", "Blobs, hashes e identidades de registro ficaram iguais; só as contagens mudaram. A versão 1.3.0 mantém a contagem da 1.2.2.")}</p>
+      <FoldedTable id="versions" lang={lang} title={w("The three versions, table", "As três versões, tabela")} head={[w("Property", "Propriedade"), "1.2.0", "1.2.1", "1.2.2"]} rows={properties.map(([name, values]) => [name, ...values.map((text) => text[lang])])} />
+    </Explore>
+    <Explore lang={lang} id="conf" title={w("Declared and checked", "Declarado e conferido")} about={w("The library's own conformance record, against measurements.", "O registro de conformidade da própria biblioteca, diante das medidas.")}>
+      <p style="margin:0 0 6px">{w(`Declared (OGC Topic 21 / ISO 19170-1), the same from 1.2.0 to 1.3.0: ${data.conformance.en}. One of the requirements declared fully met, requirement 17, holds only in part: the neighbor functions refuse, with an exception, the cells at the end of each row and in the polar row, as the justification of version 1.3.0 itself states. None of the answers given was wrong.`, `Declarado (OGC Topic 21 / ISO 19170-1), igual da 1.2.0 à 1.3.0: ${data.conformance.pt}. Um dos requisitos declarados como cumpridos por inteiro, o 17, só se cumpre em parte: as funções de vizinhança recusam, com uma exceção, as células do fim de cada linha e da linha polar, como a própria justificativa da versão 1.3.0 informa. Nenhuma das respostas dadas estava errada.`)}</p>
+      <p class="rs-pkcap">{w(`${claimed.length} claims crossed with measurements, without a conformance test suite`, `${claimed.length} afirmações cruzadas com medidas, sem uma suíte de testes de conformidade`)}</p>
+      <PickFacts client:visible name="claim" label={w("Claim", "Afirmação")} class="rs-fx-text" options={claimed} />
+    </Explore>
+    <Explore lang={lang} id="geo" title={w("Geodesics against GeographicLib", "Geodésicas diante da GeographicLib")} about={w("Distances, azimuths and densification against an independent library.", "Distâncias, azimutes e densificação diante de uma biblioteca independente.")}>
+      <p class="rs-pkcap">{w("Largest distance error of the inverse problem, per family of pairs (log scale)", "Maior erro de distância do problema inverso, por família de pares (escala logarítmica)")}</p>
+      <Bars numberStyle="width:auto" longest={100} bars={data.pairs.map(({ id, error }) => ({ label: pairs[id], shown: `${num(powers(error))} m`, length: onScale(error), color: "c3" }))} />
+      <Ends of={["10⁻¹⁰ m", "10⁻³ m"]} style="margin:2px 4.2em 12px 0" />
+      <PickFacts client:visible name="pairs" label={w("Family of pairs", "Família de pares")} options={[
+        ...data.pairs.map(({ id, count, from, to, converged, error }) => ({
+          id: id as string,
+          label: pairs[id],
+          facts: [
+            [w("Pairs", "Pares"), w(`${count}, from ${from} to ${to} m`, `${num(count)}, de ${num(from)} a ${num(to)} m`)],
+            [w("Inverse converged", "Inverso convergiu"), num(`${converged} of ${count}`)],
+            [w("Largest distance error", "Maior erro de distância"), `${num(powers(error))} m`],
+            ...(id === "near-antipodal" ? [[w("Note", "Nota"), w("a known weak spot of Vincenty’s method", "um ponto fraco conhecido do método de Vincenty")] as [string, string]] : []),
+          ] as [string, string][],
+        })),
+        {
+          id: "densification",
+          label: w("densification", "densificação"),
+          facts: [
+            [w("Segments", "Segmentos"), `${num(data.densified.segments)}, n = ⌊d / max⌋ + 1`],
+            [w("Points", "Pontos"), w(`within ${data.densified.offset} of GeographicLib’s`, `a até ${num(data.densified.offset)} dos da GeographicLib`)],
+          ],
+        },
+      ]} />
+    </Explore>
+    <Explore lang={lang} id="perf" title={w("Time to count", "Tempo da contagem")} about={w("Level-13 counts from the blob, public aerodromes.", "Contagens de nível 13 a partir do blob, aeródromos públicos.")}>
+      <Times client:visible lang={lang} times={data.times} />
+      <p class="il-note" style="margin:8px 0 0">{w(`Milliseconds, median of 3 runs after a warm-up, itacart ${data.timed.version}, one process, on ${data.timed.platform}. The count reads only the bytes of the blob.`, `Milissegundos, mediana de 3 execuções depois de um aquecimento, itacart ${data.timed.version}, um processo, no ${data.timed.platform}. A contagem lê só os bytes do blob.`)}</p>
+    </Explore>
+    <Explore lang={lang} id="base" title={w("The base at 500 m", "A base a 500 m")} about={w("Every item counted again with version 1.3.0, on Linux and on Windows.", "Todos os itens contados de novo com a versão 1.3.0, no Linux e no Windows.")}>
+      <div class="rs-lanes">
+        <div class="rs-lane det"><span class="q"><span class="tag">{w("Determinism", "Determinismo")}</span>{w("Same count on Linux and Windows", "Mesma contagem no Linux e no Windows")}</span><Status kind="ok">{num(base.sameCounts)}</Status></div>
+        <div class="rs-lane exa"><span class="q"><span class="tag">{w("Exactness", "Exatidão")}</span>{w("Equal to a count written apart from the library", "Igual a uma contagem escrita à parte da biblioteca")}</span><Status kind="ok">{num(base.reference)}</Status></div>
+      </div>
+      <div style="margin-top:12px"></div>
+      <PickFacts client:visible name="platform" label={w("Platform", "Plataforma")} look="segments" options={["Linux", "Windows"].map((name) => ({ id: name.toLowerCase(), label: name, facts: recounted }))} />
+    </Explore>
+  </ExploreList>
+
+  <Explain lang={lang} items={[
+    ["read", w("How to read", "Como ler"), w("Each row answers one question with its own mark: the platforms agree (determinism) or the count is exact (exactness). A count can be the same on both platforms and still not be exact; that was version 1.2.1.", "Cada linha responde a uma pergunta com a própria marca: as plataformas concordam (determinismo) ou a contagem é exata (exatidão). Uma contagem pode ser igual nas duas plataformas e ainda não ser exata; era o caso da versão 1.2.1.")],
+    ["why", w("Why", "Por quê"), w("Tokens are counted off chain from the stored blob; an auditor on another machine must reproduce the number (requirements 4 and 5).", "Os tokens são contados fora da rede, a partir do blob gravado; um auditor em outra máquina tem de reproduzir o número (requisitos 4 e 5).")],
+    ["scope", w("Scope", "Escopo"), w("Linux and Windows were tested, with the library pinned at 1.3.0. Other platforms are not claimed.", "Foram testados o Linux e o Windows, com a biblioteca fixada na 1.3.0. Nada se afirma sobre outras plataformas.")],
+  ]} />
+  <p class="il-note"><b>{w("Sources.", "Fontes.")}</b> {w("Frozen results of the grid, conformance and geodesics, of the token count in three library versions, of the base at 500 m and of the reproduction with version 1.3.0; manifests on the Data and citation page. Restricted items only in aggregates.", "Resultados congelados da grade, da conformidade e das geodésicas, da contagem de tokens em três versões da biblioteca, da base a 500 m e da reprodução com a versão 1.3.0; manifestos na página Dados e citação. Itens restritos só em agregados.")}</p>
+</PartPage>

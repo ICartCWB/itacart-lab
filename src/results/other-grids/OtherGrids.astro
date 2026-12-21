@@ -1,0 +1,148 @@
+---
+/** Comparison with other grids: the area that each one gives for the same polygon, at the same cell size, and the time it takes. */
+import PartPage from "../../components/PartPage.astro";
+import Explain from "../../kit/Explain.astro";
+import Explore from "../../kit/Explore.astro";
+import ExploreList from "../../kit/ExploreList.astro";
+import PickFacts from "../../kit/PickFacts";
+import { FoldedTable, FrozenBadge, Term } from "../../kit/pieces";
+import Requirements from "../../kit/Requirements";
+import { answered } from "../../kit/requirement-list";
+import { num as write, words } from "../../site/format";
+import type { Lang, Page, Part } from "../../site/pages";
+import Blocks from "./Blocks";
+import * as data from "./data";
+import { SERIES, Swatch } from "./Log";
+import { GRIDS, nameOf } from "./polygons";
+import { Cost, Exact, FaceToFace, PairedTests, Slopes } from "./Sections";
+
+interface Props {
+  lang: Lang;
+  part: Part;
+  page: Page;
+}
+const { lang, part, page } = Astro.props;
+const w = words(lang);
+const num = (text: string) => write(text, lang);
+const { finest, limits, method, placements, rhealpix, summaries, times, unit } = data;
+const [atEquator, atPoles] = unit.sphere.map(num);
+const p = Number(summaries.rhealpix.p).toFixed(2);
+
+const forTheFigure = data.blocks.map(({ ppm, ...block }) => block);
+
+const cost = (grid: "h3" | "s2" | "rhealpix"): [string, string] => {
+  const { time, range, sooner } = summaries[grid];
+  const more = grid === "h3" ? w(`; less time than the count in ${sooner} blocks`, `; menos tempo que a contagem em ${num(sooner)} blocos`) : "";
+  return [GRIDS[grid], w(`${time} times the count, in the median (${range})${more}`, `${num(time)} vezes a contagem, na mediana (${num(range)})${more}`)];
+};
+
+const limited = [
+  [
+    w("Refused to count mainland Australia, at every resolution: the test of its domain takes one box around all the vertices.", "Recusou contar a Austrália continental, em todas as resoluções: o teste do seu domínio toma uma caixa em volta de todos os vértices."),
+    w(
+      `Shape: angular deviation ${limits.shape.deviation}° and compactness ${limits.shape.compact} within ${limits.shape.near}° of the equator; ${limits.shape.farDeviation}° and ${limits.shape.farCompact} beyond ${limits.shape.far}°.`,
+      `Forma: desvio angular de ${limits.shape.deviation}° e compacidade de ${num(limits.shape.compact)} a até ${limits.shape.near}° do equador; ${limits.shape.farDeviation}° e ${num(limits.shape.farCompact)} além de ${limits.shape.far}°.`,
+    ),
+  ],
+  [
+    w(`Areas on a sphere: ${atEquator} ppm at the equator to ${atPoles} ppm at the poles, at every resolution.`, `Áreas numa esfera: de ${atEquator} ppm no equador a ${atPoles} ppm nos polos, em todas as resoluções.`),
+    w(`Finest cell ${limits.h3.cell} m², at resolution ${limits.h3.level}: no covering for the lots of ${limits.h3.lots[0]} and ${limits.h3.lots[1]} m².`, `Célula mais fina de ${num(limits.h3.cell)} m², na resolução ${limits.h3.level}: nenhuma cobertura para os lotes de ${limits.h3.lots[0]} e ${limits.h3.lots[1]} m².`),
+  ],
+  [
+    w("Areas on a sphere, like H3.", "Áreas numa esfera, como H3."),
+    w(`Its coverer tests the center of every cell of the box: up to ${limits.slowest} s per covering.`, `O seu gerador de coberturas testa o centro de cada célula da caixa: até ${limits.slowest} s por cobertura.`),
+  ],
+  [
+    w(
+      `Above ${limits.latitude} of latitude, its library finds the centroid of each cell by numerical integration: ${limits.leftOut} coverings left out, none for the Faroe and Falkland Islands.`,
+      `Acima de ${num(limits.latitude)} de latitude, a sua biblioteca acha o centroide de cada célula por integração numérica: ${limits.leftOut} coberturas ficaram de fora, e as Ilhas Faroé e Malvinas (Falkland) não têm nenhuma.`,
+    ),
+    w(`No level of 1 cm² and no count without listing; cells of area not round, ${rhealpix.ninth} at resolution 9.`, `Nenhum nível de 1 cm² e nenhuma contagem sem listar; células de área não redonda, ${num(rhealpix.ninth)} na resolução 9.`),
+  ],
+];
+---
+<PartPage lang={lang} part={part} page={page}>
+  <p class="il-lede" slot="lede">{w(`Counted at 1 cm², the ITACaRT area is exact to half a cell on the outline. At the same cell size, its error is in the median about ${times.h3} times smaller than that of H3 and ${times.s2} times smaller than that of S2, whose libraries compute areas on a sphere, and the same as that of rHEALPix, the other equal-area grid, which took ${summaries.rhealpix.time} times as long.`, `Contada a 1 cm², a área do ITACaRT é exata a menos de meia célula no contorno. No mesmo tamanho de célula, o seu erro é, na mediana, cerca de ${times.h3} vezes menor que o de H3 e ${times.s2} vezes menor que o de S2, cujas bibliotecas calculam áreas numa esfera, e igual ao do rHEALPix, a outra grade de área igual, que levou ${num(summaries.rhealpix.time)} vezes o tempo.`)}</p>
+  <Fragment slot="meta">
+    <FrozenBadge>{w("Frozen result", "Resultado congelado")}</FrozenBadge>
+    <Requirements client:load lang={lang} requirements={answered(page, lang)} />
+  </Fragment>
+
+  <Blocks client:load lang={lang} title={page.title[lang]} blocks={forTheFigure} summaries={summaries} told={data.told} method={method} />
+
+  <ExploreList lang={lang}>
+    <Explore lang={lang} id="exact" title={w("The count is the area", "A contagem é a área")} about={w("In cm², in integers, without listing cells.", "Em cm², em inteiros, sem listar células.")}>
+      <Exact client:visible lang={lang} polygons={data.exact} />
+      <p class="il-note" style="margin:8px 0 0">{w("On the registered polygon, whose vertices are centers of cells, Pick's theorem with the ", "No polígono registrado, cujos vértices são centros de células, o teorema de Pick com a ")}<Term id="halfOpen" lang={lang}>{w("half-open rule", "regra semiaberta")}</Term>{w(` predicts the count without counting, and the prediction equals the count, cell for cell, in all ${finest.polygons} polygons counted. The count differs from the area of the registered polygon only by half a cell for each center on the outline. Against the geodesic area of countries and islands, it errs by ${finest.error} ppm (class medians), in ${finest.time}; its time grows about ${finest.growth} times from resolution 1 to 13.`, ` prevê a contagem sem contar, e a previsão é igual à contagem, célula por célula, em todos os ${finest.polygons} polígonos contados. A contagem difere da área do polígono registrado só por meia célula para cada centro sobre o contorno. Diante da área geodésica de países e ilhas, ela erra ${num(finest.error)} ppm (medianas das classes), em ${num(finest.time)}; o seu tempo cresce cerca de ${num(finest.growth)} vezes da resolução 1 à 13.`)}</p>
+    </Explore>
+    <Explore lang={lang} id="same" title={w("At the same cell size, block by block", "No mesmo tamanho de célula, bloco a bloco")} about={w("The count against H3 and S2, with the paired tests.", "A contagem contra H3 e S2, com os testes pareados.")}>
+      <PairedTests client:visible lang={lang} tests={data.tests} summaries={{ h3: summaries.h3, s2: summaries.s2 }} />
+      <p class="il-note" style="margin:8px 0 0">{w(`At the same cell size, the count errs significantly less than H3 and than S2, over the blocks and over the polygons (Wilcoxon signed-rank test, p < 10⁻⁵ in each comparison). Method: the error of the count at exactly the cell size of the other grid is interpolated between its two neighboring resolutions; one block was extrapolated, S2 at level 30 in the lot of 12 m², whose cell is smaller than resolution 13. Each polygon was placed ${placements} times at random; the error is the root mean square over the placements.`, `No mesmo tamanho de célula, a contagem erra significativamente menos que H3 e que S2, sobre os blocos e sobre os polígonos (teste de Wilcoxon, postos sinalizados, p < 10⁻⁵ em cada comparação). Método: o erro da contagem exatamente no tamanho de célula da outra grade é interpolado entre as suas duas resoluções vizinhas; um bloco foi extrapolado, S2 no nível 30 no lote de 12 m², cuja célula é menor que a da resolução 13. Cada polígono foi posicionado ${placements} vezes ao acaso; o erro é a raiz do erro quadrático médio nos posicionamentos.`)}</p>
+      <FoldedTable
+        id="blocks"
+        lang={lang}
+        wide
+        title={w(`The ${data.blocks.length} blocks, table`, `Os ${data.blocks.length} blocos, tabela`)}
+        head={[w("Polygon", "Polígono"), w("Grid", "Grade"), w("Resolution", "Resolução"), w("Mean cell (m²)", "Célula média (m²)"), w("Count read at", "Contagem lida em"), w("Grid RMS (ppm)", "RMS da grade (ppm)"), w("Count RMS at the cell (ppm)", "RMS da contagem na célula (ppm)"), w("Grid RMS (m²)", "RMS da grade (m²)"), w("Count RMS (m²)", "RMS da contagem (m²)"), w("Ratio (grid ÷ count)", "Razão (grade ÷ contagem)")]}
+        rows={data.blocks.map(({ polygon, grid, level, cell, read, ppm, error }) => [nameOf(polygon)[lang], GRIDS[grid], level, num(cell), read.replace("extrapolated", w("extrapolated", "extrapolada")), num(ppm.grid), num(ppm.count), num(error.grid), num(error.count), num(error.ratio)])}
+      />
+    </Explore>
+    <Explore lang={lang} id="size" title={w("The error and the size of the cell", "O erro e o tamanho da célula")} about={w("Why the size has to be the same: the exponent of the error on the cell.", "Por que o tamanho tem de ser o mesmo: o expoente do erro em função da célula.")}>
+      <Slopes client:visible lang={lang} relation={data.relation} />
+      <p class="il-note" style="margin:8px 0 0">{w("In the two grids of equal area, the error grows with the area of the cell, close to the 3/4 of cuts that add up at random along the outline. In H3 and S2 the error is almost all systematic, the same in every placement, and barely changes with the cell: it is the difference between their sphere and the ellipsoid. So the error is compared between grids only at the same cell size.", "Nas duas grades de área igual, o erro cresce com a área da célula, perto dos 3/4 de cortes que se somam ao acaso ao longo do contorno. Em H3 e S2 o erro é quase todo sistemático, o mesmo em todo posicionamento, e quase não muda com a célula: é a diferença entre a esfera delas e o elipsoide. Por isso o erro das grades só é comparado no mesmo tamanho de célula.")}</p>
+    </Explore>
+    <Explore lang={lang} id="rh" title={w("Face to face with rHEALPix", "Frente a frente com o rHEALPix")} about={w("The other grid of equal area: the same error, much more time.", "A outra grade de área igual: o mesmo erro, muito mais tempo.")}>
+      <FaceToFace client:visible lang={lang} classes={data.faced} />
+      <p class="rs-key"><span><Swatch of={0} />{w("ITACaRT, count", "ITACaRT, contagem")}</span><span><Swatch of={3} />rHEALPix</span></p>
+      <p class="il-note" style="margin:6px 0 0">{w(`At the same cell size, the error is the same: the count errs less in ${summaries.rhealpix.less} blocks, the median ratio is ${summaries.rhealpix.ratio}, and the difference is not significant (Wilcoxon signed-rank, p = ${p}). The gain of ITACaRT lies in the time and in the unit: at the same cell size, rHEALPix took from ${summaries.rhealpix.range} times the time of the count, ${summaries.rhealpix.time} in the median, and its cell is a fraction of the ellipsoid, ${rhealpix.ninth} at resolution 9.`, `No mesmo tamanho de célula, o erro é o mesmo: a contagem erra menos em ${num(summaries.rhealpix.less)} blocos, a razão mediana é ${num(summaries.rhealpix.ratio)}, e a diferença não é significativa (Wilcoxon, postos sinalizados, p = ${num(p)}). O ganho do ITACaRT está no tempo e na unidade: no mesmo tamanho de célula, o rHEALPix levou de ${num(summaries.rhealpix.range)} vezes o tempo da contagem, ${num(summaries.rhealpix.time)} na mediana, e a sua célula é uma fração do elipsoide, ${num(rhealpix.ninth)} na resolução 9.`)}</p>
+      <FoldedTable id="properties" lang={lang} title={w("Properties of the two grids", "Propriedades das duas grades")} head={[w("Property", "Propriedade"), "ITACaRT", "rHEALPix"]} rows={data.properties.map(({ name, of }) => [name[lang], ...of.map((text) => text[lang])])} />
+    </Explore>
+    <Explore lang={lang} id="unit" title={w("A round unit, equal area on the ellipsoid", "Uma unidade redonda, de área igual no elipsoide")} about={w("What one cell measures in each grid.", "Quanto mede uma célula em cada grade.")}>
+      <PickFacts client:visible name="unit" label={w("Grid", "Grade")} look="segments" class="rs-fx-text" options={[
+        {
+          id: "itacart",
+          label: "ITACaRT",
+          facts: [
+            [w("Cell of ITACaRT", "Célula do ITACaRT"), w("1 km², 1 m² and 1 cm², at resolutions 3, 9 and 13", "1 km², 1 m² e 1 cm², nas resoluções 3, 9 e 13")],
+            [w("Earlier test", "Teste anterior"), w(`${unit.equal} of ${unit.points} cells within 1 ppm of 1 km²`, `${num(unit.equal)} de ${num(unit.points)} células a até 1 ppm de 1 km²`)],
+          ],
+        },
+        {
+          id: "rhealpix",
+          label: "rHEALPix",
+          facts: [
+            [w("Equal area on the ellipsoid", "Área igual no elipsoide"), w(`its cells within ${rhealpix.nominal} ppm of nominal`, `as suas células a até ${num(rhealpix.nominal)} ppm da nominal`)],
+            [w("A fraction, not a round unit", "Uma fração, e não uma unidade redonda"), w(`${rhealpix.ninth} at resolution 9; ${rhealpix.centimeter.en}`, `${num(rhealpix.ninth)} na resolução 9; ${rhealpix.centimeter.pt}`)],
+          ],
+        },
+        {
+          id: "sphere",
+          label: w("H3 and S2", "H3 e S2"),
+          facts: [
+            [w("Areas on a sphere", "Áreas numa esfera"), w(`${atEquator} ppm at the equator, ${atPoles} ppm at the poles`, `${atEquator} ppm no equador, ${atPoles} ppm nos polos`)],
+            [w("At any resolution", "Em qualquer resolução"), w("the error stays at the difference between their sphere and the ellipsoid", "o erro fica na diferença entre a esfera delas e o elipsoide")],
+          ],
+        },
+      ]} />
+    </Explore>
+    <Explore lang={lang} id="cost" title={w("Cost", "Custo")} about={w("How long each grid takes to reach an error: a reading of cost, not of grids.", "Quanto tempo cada grade leva para chegar a um erro: uma leitura do custo, e não das grades.")}>
+      <p class="rs-pkcap" style="margin:0 0 4px">{w("Time of the listing ÷ time of the count, at the same cell size", "Tempo da listagem ÷ tempo da contagem, no mesmo tamanho de célula")}</p>
+      <dl class="il-facts rs-fx-text">{(["h3", "s2", "rhealpix"] as const).map(cost).map(([name, fact]) => <div><dt>{name}</dt><dd>{fact}</dd></div>)}</dl>
+      <Cost client:visible lang={lang} marks={data.costs} />
+      <p class="rs-key">{SERIES.map((name, i) => <span><Swatch of={i} />{name}{i === 0 && w(", with a pair", ", com par")}</span>)}<span><Swatch of={0} look="lite" />{w("ITACaRT, other resolutions", "ITACaRT, outras resoluções")}</span><span><Swatch of={0} look="hol" />{w("at the floor of the reference", "no piso da referência")}</span></p>
+      <p class="il-note" style="margin:6px 0 0">{w(`In the chart, a count drawn full has a pair: a covering with cells of close size, up to ${data.apart} apart, in one placement. The times compare implementations, from one machine in one session. The count works on the outline, not on the cells. The structure of rHEALPix would also allow a count without listing, but its library only lists.`, `No gráfico, uma contagem desenhada cheia tem par: uma cobertura com células de tamanho próximo, a até ${data.apart} de diferença, num posicionamento. Os tempos comparam implementações, de uma máquina, numa sessão. A contagem trabalha no contorno, e não nas células. A estrutura do rHEALPix também permitiria uma contagem sem listar, mas a sua biblioteca só lista.`)}</p>
+    </Explore>
+    <Explore lang={lang} id="limits" title={w("Limits in this comparison", "Limites nesta comparação")} about={w("What each grid did not do, or did at a cost.", "O que cada grade não fez, ou fez a um custo.")}>
+      <div class="rs-lim">{limited.map((items, i) => (
+        <div class="rs-limc"><p class="h"><Swatch of={i} />{SERIES[i]}</p><ul>{items.map((item) => <li>{item}</li>)}</ul></div>
+      ))}</div>
+    </Explore>
+  </ExploreList>
+
+  <Explain lang={lang} items={[
+    ["read", w("How to read", "Como ler"), w(`One mark per block: the error of the count against that of the other grid at exactly the same cell size, as the root mean square over ${placements} placements of the polygon, in m². Below the diagonal, the count errs less. Choose the other grid above the chart; tap a mark to read the block.`, `Uma marca por bloco: o erro da contagem contra o da outra grade exatamente no mesmo tamanho de célula, como a raiz do erro quadrático médio em ${placements} posicionamentos do polígono, em m². Abaixo da diagonal, a contagem erra menos. Escolha a outra grade acima do gráfico; toque numa marca para ler o bloco.`)],
+    ["why", w("Why", "Por quê"), w("The cadastre keeps the area. In ITACaRT the count of cells is the area, in cm² at resolution 13, and equal area makes one cell a fixed unit for the tokens (requirement 2).", "O cadastro guarda a área. No ITACaRT, a contagem de células é a área, em cm² na resolução 13, e a área igual faz de uma célula uma unidade fixa para os tokens (requisito 2).")],
+    ["scope", w("Scope", "Escopo"), w(`${method.polygons} polygons, from ${method.smallest} to the area of Brazil, none across the antimeridian or in the polar caps. Each library gives its own area; errors are compared only at the same cell size. Times compare implementations.`, `${method.polygons} polígonos, de ${method.smallest} à área do Brasil, nenhum sobre o antimeridiano nem nas calotas polares. Cada biblioteca dá a própria área; os erros só são comparados no mesmo tamanho de célula. Os tempos comparam implementações.`)],
+  ]} />
+  <p class="il-note"><b>{w("Sources.", "Fontes.")}</b> {w("Frozen results of the blocked experiment, of the area comparison, of the pairs and of the times at the same cell size: countries of Natural Earth and six generated lots; no item of the base. Manifests on the Data and citation page. Times from one machine, in one session.", "Resultados congelados do experimento em blocos, da comparação de área, dos pares e dos tempos no mesmo tamanho de célula: países do Natural Earth e seis lotes gerados; nenhum item da base. Manifestos na página Dados e citação. Tempos de uma máquina, numa sessão.")}</p>
+</PartPage>

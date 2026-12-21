@@ -1,0 +1,179 @@
+---
+/** Binary geometry representation: how many bytes a geometry takes, what they depend on, and what the bytes keep. */
+import PartPage from "../../components/PartPage.astro";
+import Explain from "../../kit/Explain.astro";
+import Explore from "../../kit/Explore.astro";
+import ExploreList from "../../kit/ExploreList.astro";
+import PickBars, { Ends } from "../../kit/PickBars";
+import PickFacts from "../../kit/PickFacts";
+import { Bars, FrozenBadge, Term } from "../../kit/pieces";
+import Requirements from "../../kit/Requirements";
+import { answered } from "../../kit/requirement-list";
+import { num as write, value, words } from "../../site/format";
+import type { Lang, Page, Part } from "../../site/pages";
+import { setName } from "../names";
+import ByPosition from "./ByPosition";
+import Coarser from "./Coarser";
+import * as data from "./data";
+import Designs from "./Designs";
+
+interface Props {
+  lang: Lang;
+  part: Part;
+  page: Page;
+}
+const { lang, part, page } = Astro.props;
+const w = words(lang);
+const num = (text: string) => write(text, lang);
+const set = w("Set", "Conjunto");
+const items = w("Items", "Itens");
+
+const scopes: Record<(typeof data.scopes)[number]["id"], string> = {
+  "real-data-all": w("Real data (all)", "Dados reais (todos)"),
+  "real-land-parcels": w("Real: land parcels", "Reais: terrenos"),
+  "real-administrative-zoning": w("Real: administrative zoning", "Reais: zoneamento administrativo"),
+  "real-plan-surfaces": w("Real: plan surfaces", "Reais: superfícies de planos"),
+  "synthetic-polygons": w("synthetic polygons", "polígonos sintéticos"),
+  "synthetic-lines": w("synthetic lines", "linhas sintéticas"),
+};
+const formats = {
+  "twkb-p7": w("TWKB, same precision ¹", "TWKB, mesma precisão\u00a0¹"),
+  "wkb-legal-vertices": w("WKB, legal vertices", "WKB, vértices legais"),
+  "wkb-same-vertices": w("WKB, same vertices", "WKB, mesmos vértices"),
+  treeblob: "TreeBlob",
+  "geojson-full-precision": "GeoJSON",
+  "geojson-7-dp": w("GeoJSON, 7 decimals", "GeoJSON, 7 casas"),
+  "index-text": w("Cell indices as text", "Índices das células em texto"),
+  "geojson-7-dp-gzip": w("GeoJSON, 7 dp, gzip", "GeoJSON, 7 casas, gzip"),
+  "index-text-gzip": w("Indices as text, gzip", "Índices em texto, gzip"),
+};
+const inBars = (group: readonly { id: keyof typeof formats; times: string }[]) =>
+  group.map(({ id, times }) => ({ label: formats[id], shown: `${num(times)}×`, length: value(times), color: id === "twkb-p7" ? ("mute" as const) : ("" as const) }));
+const families: Record<(typeof data.families)[number]["id"], string> = {
+  "catalog-items": w("catalog items", "itens do catálogo"),
+  "random-polygon": w("random polygon", "polígono aleatório"),
+  "random-multipolygon": w("random multipolygon", "multipolígono aleatório"),
+  "random-line": w("random line", "linha aleatória"),
+  "random-multipoint": w("random multipoint", "multiponto aleatório"),
+  "fresh-interpreter-pythonhashseed-4242": w("fresh interpreter (PYTHONHASHSEED=4242)", "interpretador novo (PYTHONHASHSEED=4242)"),
+};
+const timed = (id: (typeof data.times)[number]["id"]) => (id === "all" ? w("All", "Todos") : setName(id, lang));
+const { polygons, prediction } = data.designs;
+---
+<PartPage lang={lang} part={part} page={page}>
+  <p class="il-lede" slot="lede">{w("The size of a ", "O tamanho de um ")}<Term id="geometryBlob" lang={lang}>GeometryBlob</Term>{w(` grows with the number of vertices and with the spacing between them, measured on the grid; on ${polygons} real polygons, a formula predicts it before encoding with a mean error of ${prediction.grid.error}.`, ` cresce com o número de vértices e com o espaçamento entre eles, medido na grade; em ${polygons} polígonos reais, uma fórmula o prevê antes de codificar, com erro médio de ${num(prediction.grid.error)}.`)}</p>
+  <Fragment slot="meta">
+    <FrozenBadge>{w("Frozen result", "Resultado congelado")}</FrozenBadge>
+    <Requirements client:load lang={lang} requirements={answered(page, lang)} />
+  </Fragment>
+
+  <Designs client:load lang={lang} title={page.title[lang]} numbers={data.designs} />
+
+  <ExploreList lang={lang}>
+    <Explore lang={lang} id="sets" title={w("Real data, by set", "Dados reais, por conjunto")} about={w("The error of the prediction, per kind of geometry.", "O erro da previsão, por tipo de geometria.")}>
+      <p class="rs-pkcap">{w("Mean error of the predicted bytes, spacing measured on the grid", "Erro médio dos bytes previstos, espaçamento medido na grade")}</p>
+      <Bars longest={3.5} bars={data.scopes.map(({ id, items, error }) => ({ label: `${scopes[id]} · ${items}`, shown: num(error), length: value(error), color: "c3" }))} />
+      <Ends of={["0%", num("3.5%")]} style="margin-bottom:12px" />
+      <PickFacts client:visible name="set" label={set} options={data.scopes.map(({ id, items, error, high, within }) => ({
+        id,
+        label: scopes[id],
+        facts: [
+          [id === "synthetic-lines" ? w("Lines", "Linhas") : w("Polygons", "Polígonos"), items],
+          [w("Mean error", "Erro médio"), num(error)],
+          [w("95th percentile", "Percentil 95"), num(high)],
+          [w("Within 5%", "Dentro de 5%"), num(within)],
+        ],
+      }))} />
+    </Explore>
+    <Explore lang={lang} id="formats" title={w("Against other formats", "Em relação a outros formatos")} about={w(`The same ${polygons} polygons in usual formats, in multiples of the GeometryBlob.`, `Os mesmos ${polygons} polígonos em formatos usuais, em múltiplos do GeometryBlob.`)}>
+      <PickBars client:visible name="format" label={w("Kind of format", "Tipo de formato")} longest={12.5} reference={1} ends={["0×", num("12.5×")]} options={[
+        { id: "binary", label: w("Binary", "Binário"), bars: inBars(data.formats.binary) },
+        { id: "text", label: w("Text", "Texto"), bars: inBars(data.formats.text) },
+        { id: "compressed", label: w("Compressed text", "Texto comprimido"), bars: inBars(data.formats.compressed) },
+      ]} />
+      <p class="il-note" style="margin:6px 0 0">{w(`Dashed line: the GeometryBlob, ${data.blob} bytes in all. ¹ `, `Linha tracejada: o GeometryBlob, ${num(data.blob)} bytes ao todo. ¹ `)}<Term id="twkb" lang={lang}>TWKB</Term>{w(" is a transport format, shown only as a reference of size.", " é um formato de transporte, mostrado só como referência de tamanho.")}</p>
+    </Explore>
+    <Explore lang={lang} id="coarser" title={w("Coarser levels, other densification steps", "Níveis mais grossos, outros passos de densificação")} about={w("What changes when the level or the step changes.", "O que muda quando o nível ou o passo muda.")}>
+      <Coarser client:visible lang={lang} numbers={data.coarser} />
+    </Explore>
+    <Explore lang={lang} id="canonical" title={w("One blob in every test", "Um blob em todos os testes")} about={w("Spellings, random geometries and a fresh interpreter.", "Grafias, geometrias aleatórias e um interpretador novo.")}>
+      <PickFacts client:visible name="family" label={w("Family", "Família")} options={[
+        ...data.families.map(({ id, objects, encodings, two, failures, refused }) => ({
+          id,
+          label: families[id],
+          facts: [
+            [w("Objects", "Objetos"), num(objects)],
+            [w("Encodings", "Codificações"), num(encodings)],
+            [w("With two blobs", "Com dois blobs"), two],
+            [w("Round-trip failures", "Falhas de ida e volta"), failures],
+            [w("Refused inputs", "Entradas recusadas"), refused],
+          ] as [string, string][],
+        })),
+        {
+          id: "platforms",
+          label: w("Two platforms", "Duas plataformas"),
+          facts: [
+            [w("Blobs of the base, Linux and Windows", "Blobs da base, Linux e Windows"), w(`equal in ${data.platforms} items`, `iguais em ${num(data.platforms)} itens`)],
+            [w("Version", "Versão"), "1.3.0"],
+          ],
+        },
+      ]} />
+      <p class="il-note" style="margin:6px 0 0">{w("Within the families tested; an input the pipeline refuses gives no blob.", "Dentro das famílias testadas; uma entrada que o processamento recusa não dá blob.")}</p>
+    </Explore>
+    <Explore lang={lang} id="cell" title={w("Within the cell", "Dentro da célula")} about={w("How far vertices move when they become cells.", "Quanto os vértices se movem ao virar células.")}>
+      <PickFacts client:visible name="scope" label={w("Scope", "Escopo")} options={data.moves.map(({ id, items: count, mean, reach, share, largest }) => ({
+        id,
+        label: setName(id, lang),
+        facts: [
+          [items, count],
+          [w("Mean displacement", "Deslocamento médio"), `${num(mean)} cm`],
+          ...(largest ? [[w("Largest displacement", "Maior deslocamento"), `${num(largest)} cm`] as const] : []),
+          [w("Reach of the vertex cells", "Alcance das células dos vértices"), `${num(reach)} cm`],
+          [w("Largest displacement over own reach", "Maior deslocamento sobre o próprio alcance"), num(share)],
+        ],
+      }))} />
+      <p class="il-note" style="margin:6px 0 0">{w(`At the 28 positions, from Greenwich to 160° W and from the equator to 80° S, the largest ratio is ${data.largestShare}. A representation uncertainty of the order of a centimeter.`, `Nas 28 posições, de Greenwich a 160° W e do equador a 80° S, a maior razão é ${num(data.largestShare)}. Uma incerteza de representação da ordem de um centímetro.`)}</p>
+    </Explore>
+    <Explore lang={lang} id="time" title={w("Time per item", "Tempo por item")} about={w("Ingest, cells and encoding, without token counting.", "Ingestão, células e codificação, sem a contagem de tokens.")}>
+      <div class="rs-tim" style="margin:0 0 12px"><Bars longest={Math.max(...data.times.map(({ item }) => value(item))) * 1.08} bars={data.times.map(({ id, items, item }) => ({ label: `${timed(id)} · ${items}`, shown: `${num(item)} ms`, length: value(item), color: "c3" }))} /></div>
+      <PickFacts client:visible name="timed" label={set} options={data.times.map(({ id, items: count, item, vertex, total }) => ({
+        id,
+        label: timed(id),
+        facts: [
+          [items, count],
+          [w("Median per item", "Mediana por item"), `${num(item)} ms`],
+          ...(total ? [[w("All the items", "Todos os itens"), `${num(total)} s`] as const] : []),
+          [w("Encoding, per vertex", "Codificação, por vértice"), `${num(vertex)} µs`],
+        ],
+      }))} />
+      <p class="il-note" style="margin:6px 0 0">{w("Median of 5 runs per item, in the sandbox, one process, itacart 1.3.0.", "Mediana de 5 execuções por item, no ambiente de testes, um processo, itacart 1.3.0.")}</p>
+    </Explore>
+    <Explore lang={lang} id="neighbor" title={w("Neighbor-cell code", "Código de célula vizinha")} about={w("An optional code for vertices that cross into the next level-1 cell.", "Um código opcional para vértices que passam à célula vizinha de nível 1.")}>
+      <PickFacts client:visible name="neighbor" label={set} options={data.neighbors.map(({ id, items: count, gain, gap, crossing }) => ({
+        id,
+        label: setName(id, lang),
+        facts: [
+          [items, count],
+          ...(crossing ? [
+            [w("Vertices crossing a level-1 border", "Vértices que cruzam uma borda de nível 1"), crossing.all] as const,
+            [w("Into a neighboring cell", "Para uma célula vizinha"), crossing.neighbor] as const,
+          ] : []),
+          [w("Bytes saved", "Bytes poupados"), num(gain)],
+          [w("Gap to bit-packed integer differences", "Diferença para inteiros empacotados em bits"), num(gap)],
+        ],
+      }))} />
+      <p class="il-note" style="margin:6px 0 0">{w("An estimate: the code is not part of the format.", "Uma estimativa: o código não faz parte do formato.")}</p>
+    </Explore>
+    <Explore lang={lang} id="position" title={w("Where position matters", "Onde a posição importa")} about={w("The same contour at 28 positions, from Greenwich to 160° W.", "O mesmo contorno em 28 posições, de Greenwich a 160° W.")}>
+      <ByPosition client:visible lang={lang} positions={data.byPosition.positions} />
+      <p class="il-note" style="margin:6px 0 0">{w(`Spacing measured on the grid explains R² = ${data.byPosition.grid} of the bits per vertex at the 28 positions; on the ground, R² = ${data.byPosition.ground}.`, `O espaçamento medido na grade explica R² = ${num(data.byPosition.grid)} dos bits por vértice nas 28 posições; no terreno, R² = ${num(data.byPosition.ground)}.`)}</p>
+    </Explore>
+  </ExploreList>
+
+  <Explain lang={lang} items={[
+    ["read", w("How to read", "Como ler"), w("Each design changes one thing and keeps the rest. The solid line is what the GeometryBlob measured; the dashed one, what the formula predicted before encoding. The facts beside are the validation on real data.", "Cada desenho muda uma coisa e mantém o resto. A linha cheia é o que o GeometryBlob mediu; a tracejada, o que a fórmula previu antes de codificar. Os números ao lado são a validação nos dados reais.")],
+    ["why", w("Why", "Por quê"), w("Knowing the bytes before encoding tells whether a record fits a transaction (requirement 7) without writing it first.", "Saber os bytes antes de codificar diz se um registro cabe numa transação (requisito 7) sem precisar escrevê-lo antes.")],
+    ["scope", w("Scope", "Escopo"), w("The prefix compression gives the size; the grid gives the unit of area and the hierarchy, as the next page shows.", "A compressão por prefixos dá o tamanho; a grade dá a unidade de área e a hierarquia, como mostra a próxima página.")],
+  ]} />
+  <p class="il-note"><b>{w("Sources.", "Fontes.")}</b> {w("Frozen result of the base at 500 m; manifest on the Data and citation page. Points only for synthetic designs; real data only in aggregates by set.", "Resultado congelado da base a 500 m; manifesto na página Dados e citação. Pontos só dos desenhos sintéticos; dados reais só em agregados por conjunto.")}</p>
+</PartPage>

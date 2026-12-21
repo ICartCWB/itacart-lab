@@ -175,7 +175,13 @@
       "reason": "no file name on the pages"
     }
   ],
-  "declared_files": {},
+  "declared_files": {
+    "src/assets/reach-of-the-cell.png": {
+      "sha256": "51d853be1640b205f8392d9aaf0932b422083787d3838e5ec757b9f43bbb1f12",
+      "source": "Drawn from the public table cell-reach-map, with the land outline of Natural Earth 1:110m (public domain, by world-atlas 2.0.2)",
+      "shows": "The reach of the level-13 cell over the whole globe: no item of the base and no private geometry"
+    }
+  },
   "package_files_sha256": {
     "@fontsource/space-grotesk/files/space-grotesk-latin-ext-500-normal.woff2": "ee4949b767abc01ebc2e1b19c3281df19abc07ced34c4e872dff30ae945611ee",
     "@fontsource/space-grotesk/files/space-grotesk-latin-500-normal.woff2": "f674168ce1553b0657a1a6d3719f99448a6160d163628ae780708ec0c0c0e905",

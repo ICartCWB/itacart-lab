@@ -1,0 +1,39 @@
+---
+/** A page of a part: its place, its title, the list of the pages and what comes before and after. The content comes from the page. */
+import Pager from "./Pager.astro";
+import PartNav from "./PartNav.astro";
+import Layout from "../layouts/Page.astro";
+import type { Lang, Page, Part } from "../site/pages";
+
+interface Props {
+  lang: Lang;
+  part: Part;
+  page: Page;
+  /** Still without content: shorter than its list of pages. */
+  short?: boolean;
+}
+const { lang, part, page, short } = Astro.props;
+// In the parts whose groups have a subject, the line over the title names the group too.
+const group = part.groups.find((item) => item.about && item.pages.includes(page));
+const place = [part.name, group?.name, group?.about].filter((name) => name !== undefined).map((name) => name[lang]);
+---
+<Layout lang={lang} page={page}>
+  <main class="il-wrap" id="content">
+    <header class="il-pagehead">
+      <p class="il-eyebrow">{page !== part.overview && <><b>{page.number}</b>{" · "}</>}{place.join(" · ")}</p>
+      <h1 class="il-h1">{page.title[lang]}</h1>
+      <slot name="lede" />
+      {Astro.slots.has("meta") && <div class="il-headmeta"><slot name="meta" /></div>}
+    </header>
+    <div class:list={["pp-layout", { "st-short": short }]}>
+      <PartNav lang={lang} part={part} page={page} />
+      <div class="pp-main">
+        <slot />
+        <Pager lang={lang} part={part} page={page} />
+      </div>
+    </div>
+  </main>
+</Layout>
+<script>
+  import "../kit/stage";
+</script>

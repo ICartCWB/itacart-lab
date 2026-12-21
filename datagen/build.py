@@ -7,6 +7,8 @@ Writes, in src/generated, which is never committed:
     numbers.json          every declared number, by key
     number-sources.csv    the table that links every number to the public file, the row and the column it comes from
     sets.json             the versions panel: date, manifest and software of every frozen set, and the pages that read it
+    reach-map.json        the samples that a touch on the world map reads, in a compact writing
+    coverings.json        the marks of the drawing of cost: every covering and every count, by class of polygon
 
 It also asks the library installed in the build, itacart 1.3.0, for a few values of the package, and stops if they differ:
 the site has a single version of the library, and it has to be the one of the results.
@@ -17,10 +19,11 @@ import io
 import json
 import pathlib
 import sys
+from decimal import ROUND_HALF_EVEN, Decimal
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from derived import DERIVED  # noqa: E402
-from public_package import Package, PackageError  # noqa: E402
+from public_package import Package, PackageError, slug  # noqa: E402
 
 LANGUAGE_FREE_PAGES = ("results", "results/grid", "results/library", "results/other-grids", "results/binary", "results/grid-contribution", "results/on-chain", "data")
 
@@ -63,16 +66,76 @@ def numbers(package, declared):
     return values, rows
 
 
-def sets_panel(package, rows):
-    folders = {}
-    for _key, _value, pages, file, *_rest in rows:
-        folders.setdefault(file.split("/")[0], set()).update(pages.split())
+def set_of(package, number):
+    """The frozen set that a number comes from; the versions of the application come from none."""
+    if number["source"] in ("set", "application"):
+        return number["name"]
+    return package[DERIVED[number["name"]][0] if number["source"] == "derived" else number["name"]].entry["set"]
+
+
+def sets_panel(package, declared):
+    reads = {}
+    for number in declared:
+        reads.setdefault(set_of(package, number), set()).update(number["pages"].split())
     panel = []
     for entry in package.sets.values():
-        read = folders.get(entry["set"], set()) - {"data"}
+        read = reads.get(entry["set"], set()) - {"data"}
         panel.append({**{k: entry[k] for k in ("set", "title", "about", "frozen_on", "files", "manifest_sha256", "versions")},
                       "pages": [p for p in LANGUAGE_FREE_PAGES if p in read]})
     return {"sets": panel, "application": package.application}
+
+
+DIGITS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_"
+EVERY = 2  # one of every two bins in each direction: 2 degrees
+
+
+def small(number):
+    """A whole number in a few characters: five bits in each, the sign in the first bit, and the sixth bit says that more comes."""
+    number, out = 2 * number if number >= 0 else -2 * number - 1, ""
+    while number > 31:
+        out, number = out + DIGITS[number & 31 | 32], number >> 5
+    return out + DIGITS[number]
+
+
+def reach_map(package):
+    """The base angle, in hundredths of a degree, and the reach, in 0.0001 cm, of the cells of the map, row by row from the south. Each one is
+    written as its difference from the cell before it in the row."""
+    table = package["cell-reach-map"]
+    bins = {(Decimal(row["Lon (deg)"]), Decimal(row["Lat (deg)"])): row for row in table.rows}
+    lons, lats = (sorted({place[axis] for place in bins}) for axis in (0, 1))
+    if len(bins) != len(lons) * len(lats):
+        raise PackageError("cell-reach-map: the lattice has holes")
+    steps = {b - a for values in (lons, lats) for a, b in zip(values, values[1:])}
+    if len(steps) != 1:
+        raise PackageError("cell-reach-map: the lattice is not regular")
+    lons, lats, text, trapezoids = lons[::EVERY], lats[::EVERY], [], []
+    for j, lat in enumerate(lats):
+        reach = angle = 0
+        for i, lon in enumerate(lons):
+            row = bins[lon, lat]
+            here = [int((Decimal(row[column]) * times).to_integral_value(ROUND_HALF_EVEN)) for column, times in (("Reach (cm)", 10000), ("Base angle (deg)", 100))]
+            text += small(here[0] - reach), small(here[1] - angle)
+            reach, angle = here
+            if row["Family"] == "trapezoid":
+                trapezoids.append([j, i])
+    return {"west": float(lons[0]), "south": float(lats[0]), "step": float(steps.pop() * EVERY), "columns": len(lons), "rows": len(lats), "samples": "".join(text), "trapezoids": trapezoids}
+
+
+GRIDS = ("ITACaRT, count", "H3", "S2", "rHEALPix")
+
+
+def coverings(package):
+    """For each class of polygon, every covering and every count that was measured: the grid, the time in seconds, the size of the error in ppm, or the
+    floor of the reference where the error is under it, whether it is at the floor, and, for a count, whether a covering has cells of about its size."""
+    paired = {(row["Polygon"], row["ITACaRT resolution"]) for row in package["same-size-pairs"].rows}
+    number, marks = lambda text: abs(float(text.replace(",", ""))), {}
+    for row in package["coverings"].rows:
+        if row["Area error (ppm)"] in ("refused", "-", ""):
+            continue
+        error, floor = number(row["Area error (ppm)"]), number(row["Floor (ppm)"]) if row["Floor (ppm)"] not in ("-", "") else 0.0
+        grid = GRIDS.index(row["Grid"])
+        marks.setdefault(slug(row["Class"]), []).append([grid, number(row["Time (s)"]), max(error, floor), error < floor, grid > 0 or (row["Polygon"], row["Resolution"]) in paired])
+    return marks
 
 
 def check_library(package):
@@ -106,7 +169,9 @@ def main():
     args.out.mkdir(parents=True, exist_ok=True)
     write = lambda name, text: (args.out / name).write_bytes(text.encode("utf-8"))
     write("numbers.json", json.dumps(values, ensure_ascii=False, indent=0) + "\n")
-    write("sets.json", json.dumps(sets_panel(package, rows), ensure_ascii=False, indent=1) + "\n")
+    write("sets.json", json.dumps(sets_panel(package, declared), ensure_ascii=False, indent=1) + "\n")
+    write("reach-map.json", json.dumps(reach_map(package)) + "\n")
+    write("coverings.json", json.dumps(coverings(package)) + "\n")
     buffer = io.StringIO(newline="")
     writer = csv.writer(buffer, lineterminator="\n")
     writer.writerow(["key", "value", "pages", "file", "row", "column", "how"])

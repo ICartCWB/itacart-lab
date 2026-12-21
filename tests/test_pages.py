@@ -1,6 +1,8 @@
-"""The pages of the site: 24 in each language, each one with its pair, its navigation and its credits."""
+"""The pages of the site: 24 in each language, each one with its pair, its navigation and its credits. The numbers come from the tables."""
+import json
 import re
 import unittest
+from collections import Counter
 from html.parser import HTMLParser
 
 from helpers import ROOT, Copy
@@ -32,11 +34,38 @@ PAIRS = {
     "/data": "/pt/dados",
 }
 
+# The pages that already have their content, by the address in English, and the numbers on each one that no table has as they are written there:
+# names of things, values of the axes and of the formulas, and table numbers in another unit or without their power of ten, such as 20,800,558 of
+# gas as 20.8 M, and 3.85e-01 as 0.385.
+READY = {
+    "/results": "20.8 24,576 30.0 4,000 40.2",
+    "/results/grid": "0.05 0.385 160 35",
+    "/results/library": "0.010 19170",
+    "/results/other-grids": "1,200 32,488 75.1 8,467,129 83 930",
+    "/results/binary": "10,000 12.5 160 2.107 35 4242 72",
+    "/results/grid-contribution": "",
+    "/results/on-chain": "72 160 240 4,000 4,095 1023 1024 4095 4096",
+    "/data": "0006 0009 1043 2025 4168",
+}
+# In the code: the bounds of a group of blobs, the largest code of a contract, the name of a lot, and the ends of an axis and of a scale.
+NAMES = {"1,000", "1,023", "1,024", "4,095", "4,096", "24,576", "1,200", "3.5"}
+# The only image of the site: the reach of the cell, drawn from the grid itself.
+IMAGES = {"/results/grid": ["reach-of-the-cell"]}
+
+NUMBER = re.compile(r"\d[\d.,]*\d|\d")
+# Dates, versions and addresses of documents are written in the same way in the two languages, and are not results.
+FIXED = re.compile(r"\d{4}-\d\d-\d\d|(?<![\d.])\d{1,2}\.\d{1,2}\.\d{1,2}(?!\d|\.\d)|\b10\.\d{4,5}/[\w./-]+|Python \d\.\d+|CC BY 4\.0")
+
+
+def swapped(text):
+    """8.034 and 3,0, as Portuguese writes them, in the writing of the tables."""
+    return re.sub(r"[.,]", lambda mark: "," if mark[0] == "." else ".", text)
+
 
 class Reader(HTMLParser):
     def __init__(self, text):
         super().__init__()
-        self.elements, self.inside, self.text = [], [], {}
+        self.elements, self.inside, self.text, self.pieces = [], [], {}, []
         self.feed(text)
 
     def handle_starttag(self, tag, attributes):
@@ -52,6 +81,8 @@ class Reader(HTMLParser):
     def handle_data(self, data):
         for i in self.inside:
             self.text[i] = self.text.get(i, "") + data
+        if data.strip():
+            self.pieces.append(([self.elements[i][0] for i in self.inside], data))
 
     def all(self, tag, **attributes):
         return [(a, self.text.get(i, "").strip()) for i, (t, a) in enumerate(self.elements)
@@ -68,6 +99,16 @@ class Pages(unittest.TestCase):
         assert code == 0, said
         cls.dist = cls.copy.root / "dist"
         cls.pages = {address: Reader(cls.file(address).read_text(encoding="utf-8")) for pair in PAIRS.items() for address in pair}
+
+        cls.ready = [address for english in READY for address in (english, PAIRS[english])]
+        cls.tables = {found for value in json.loads((cls.copy.root / "src/generated/numbers.json").read_text(encoding="utf-8")).values() for found in NUMBER.findall(value)}
+
+    @classmethod
+    def numbers(cls, address):
+        """The numbers that a reader sees, one by one."""
+        texts = [FIXED.sub("", text) for tags, text in cls.pages[address].pieces if "main" in tags and tags[-1] not in ("script", "style")]
+        found = Counter(number for text in texts for number in NUMBER.findall(text))
+        return Counter({swapped(number): times for number, times in found.items()}) if address.startswith("/pt") else found
 
     @classmethod
     def file(cls, address):
@@ -104,8 +145,9 @@ class Pages(unittest.TestCase):
                 titles.add((page.all("html")[0][0]["lang"], page.all("title")[0][1]))
                 self.assertEqual(page.all("meta", name="robots")[0][0]["content"], "noindex")
                 self.assertEqual(page.all("a", href="https://github.com/ICartCWB")[0][1], "Israel Nunes")
-                self.assertEqual(len(page.all("div", role="note")), 1, "the mark of a page under construction")
-                self.assertEqual(page.all("img"), [], "no image, and no logo of an institution")
+                self.assertEqual(len(page.all("div", role="note")), 0 if address in self.ready else 1, "the mark of a page under construction")
+                images = IMAGES.get(next(english for english, portuguese in PAIRS.items() if address in (english, portuguese)), [])
+                self.assertEqual([a["src"].split("/")[-1].split(".")[0] for a, _ in page.all("img")], images, "no other image, and no logo of an institution")
         self.assertEqual(len(titles), len(self.pages), "two pages of a language with the same title")
 
     def test_the_navigation_says_where_the_reader_is(self):
@@ -113,6 +155,8 @@ class Pages(unittest.TestCase):
             here = [a["href"] for a, _ in page.all("a") if a.get("aria-current") == "page"]
             part = next((p for p in ("/why", "/proposal", "/results", "/pt/por-que", "/pt/proposta", "/pt/resultados") if (address + "/").startswith(p + "/")), None)
             expected = [] if address in ("/", "/pt") else [part] * 2 + [address] * 2 if part else [address] * 2
+            if address in ("/results", "/pt/resultados"):
+                expected = [part] * 2  # an opening has the pages of the part in its text, and not in a list beside it
             self.assertEqual(here, expected, address)
 
     def test_the_last_page_of_a_part_leads_on(self):
@@ -121,9 +165,52 @@ class Pages(unittest.TestCase):
                                          "/pt/resultados/registro-on-chain": ("/pt/dados", "Dados →Dados e citação"), "/results/grid": ("/results/library", "02 →Reference implementation")}.items():
             self.assertEqual([(a["href"], text) for a, text in self.pages[address].all("a", class_="next")], [(target, words)], address)
 
-    def test_nothing_of_the_numbers_is_on_the_pages_yet(self):
+    def test_a_page_under_construction_has_no_number(self):
         for address, page in self.pages.items():
-            self.assertNotRegex(" ".join(page.text.values()), r"\d%|\bgas\b|\bppm\b", address)
+            if address not in self.ready:
+                self.assertNotRegex(" ".join(page.text.values()), r"\d%|\bgas\b|\bppm\b", address)
+
+    def test_every_number_of_a_page_is_in_a_table(self):
+        for address in self.ready:
+            others = READY[address] if address in READY else READY[next(english for english, portuguese in PAIRS.items() if portuguese == address)]
+            self.assertEqual({number for number in self.numbers(address) if number not in self.tables}, set(others.split()), address)
+
+    def test_the_two_languages_have_the_same_numbers(self):
+        for english in READY:
+            self.assertEqual(self.numbers(english), self.numbers(PAIRS[english]), english)
+
+    def test_no_number_of_a_table_is_written_in_the_code(self):
+        written = re.compile(r"(?<![\w.#-])(?:\d{1,3}(?:,\d{3})+|\d{1,3}(?:\.\d{3})+|\d+\.\d+%|\d+,\d+%)(?![\w])")
+        for folder in ("src/results", "src/kit"):
+            for file in (self.copy.root / folder).rglob("*.*"):
+                found = {number.rstrip("%") for number in written.findall(file.read_text(encoding="utf-8"))}
+                self.assertEqual({number for number in found if not {number, swapped(number)} & NAMES}, set(), file.name)
+
+    def test_the_scripts_do_not_carry_the_tables(self):
+        long = {number for number in self.tables if len(re.sub(r"\D", "", number)) >= 4} - NAMES
+        for script in (self.dist / "_astro").glob("*.js"):
+            self.assertEqual({number for number in NUMBER.findall(script.read_text(encoding="utf-8")) if number in long and "," in number}, set(), script.name)
+
+    def test_what_is_closed_is_already_in_the_page(self):
+        """On paper and without scripts, a page has all its content; with them, the script of a section comes when it opens."""
+        for address in self.ready:
+            text = self.file(address).read_text(encoding="utf-8")
+            bodies = [part.split('<div class="ex-more"')[0] for part in re.split(r'class="ex-more-body"[^>]*hidden[^>]*>', text)[1:]]
+            self.assertEqual(len(bodies), len(self.pages[address].all("div", class_="ex-more")), address)
+            for body in bodies:
+                self.assertGreater(len(re.sub(r"<[^>]*>|\s+", "", body)), 80, address)
+                self.assertNotIn('client="load"', body, address)
+            self.assertEqual({a.get("media") for a, _ in self.pages[address].all("link", href="/open.css")}, {"print", None}, address)
+
+    def test_an_opening_has_a_figure_for_each_step(self):
+        """Its story moves with the scroll. On paper and without scripts, each step has a figure of its own, and all its words."""
+        for address in ("/results", "/pt/resultados"):
+            page = self.pages[address]
+            steps = [a["id"] for a, _ in page.all("section") if a.get("id", "").startswith("step-")]
+            self.assertEqual(steps, [f"step-{k}" for k in range(9)], address)
+            self.assertEqual(len(page.all("div", class_="st-still")), len(steps), address)
+            self.assertEqual([a["id"] for a, text in page.all("p", class_="st-about") if len(text) > 100], [f"requirement-{k}" for k in range(1, 8)], address)
+            self.assertEqual({a.get("media", "")[:5] for a, _ in page.all("link", href="/still.css")}, {"print", ""}, address)
 
 
 if __name__ == "__main__":

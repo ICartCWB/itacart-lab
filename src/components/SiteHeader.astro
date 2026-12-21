@@ -1,24 +1,27 @@
 ---
 import { about, data, home, href, parts, partOf, type Lang, type Page } from "../site/pages";
 import { LANGUAGE_TAG, text } from "../site/text";
-import Icon from "./Icon.astro";
+import { Icon } from "../kit/Icon";
 
 interface Props {
   lang: Lang;
   page?: Page | undefined;
+  /** In the opening of a part. The step and the progress come from kit/story.ts. */
+  story?: boolean | undefined;
 }
-const { lang, page } = Astro.props;
+const { lang, page, story } = Astro.props;
 const t = text[lang];
 const part = page && partOf(page);
 const other = page ?? home;
 const languages: Lang[] = ["en", "pt"];
 ---
-<header class="il-header il-rh st-rh">
+<header class:list={["il-header il-rh st-rh", story && "has-prog st-story"]}>
   <div class="il-wrap il-header-inner">
     <a class="il-brand" href={href(home, lang)} aria-label={t.home}>
       <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#172540"/><path d="M14 46 L26 18 H50 L38 46 Z" fill="#087F75"/><path d="M26 18 L38 46 M20 32 H44" stroke="#172540" stroke-width="3"/><circle cx="35" cy="27" r="4.5" fill="#E8692D"/></svg>
       <span class="il-brand-name">{t.site}</span>
     </a>
+    {story && <p class="il-rh-where"><span class="sec">{part?.name[lang]}</span><span class="k" data-count></span><b data-step-name>{page?.title[lang]}</b></p>}
     <nav class="st-nav" aria-label={t.main}>
       <ul class="il-nav">
         {parts.map((item) => <li><a href={href(item.overview, lang)} aria-current={item === part ? "page" : undefined}>{item.name[lang]}</a></li>)}
@@ -36,6 +39,7 @@ const languages: Lang[] = ["en", "pt"];
       <button class="il-iconbtn il-menu-btn" type="button" aria-expanded="false" aria-controls="menu" data-menu-button><Icon name="menu" />{t.menu}</button>
     </div>
   </div>
+  {story && <div class="il-rh-prog" aria-hidden="true"><i></i></div>}
 </header>
 <nav class="il-mobile-menu" id="menu" aria-label={t.main} hidden>
   {parts.map((item, i) => <a href={href(item.overview, lang)} aria-current={item === part ? "page" : undefined}><span class="n">{`0${i + 1}`}</span>{item.name[lang]}</a>)}
@@ -63,6 +67,16 @@ const languages: Lang[] = ["en", "pt"];
   });
   matchMedia("(prefers-color-scheme: dark)").addEventListener("change", label);
   label();
+
+  // Paper has the light theme, whatever the choice on the screen.
+  let onScreen: string | undefined;
+  addEventListener("beforeprint", () => {
+    onScreen = root.dataset.theme;
+    if (onScreen) root.dataset.theme = "light";
+  });
+  addEventListener("afterprint", () => {
+    if (onScreen) root.dataset.theme = onScreen;
+  });
 
   const open = (value: boolean) => {
     menu.hidden = !value;

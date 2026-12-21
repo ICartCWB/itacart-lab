@@ -1,0 +1,67 @@
+---
+/** Contribution of the grid: what a record gets from the grid itself, and what from the canonical form and the compression. */
+import PartPage from "../../components/PartPage.astro";
+import Explain from "../../kit/Explain.astro";
+import Explore from "../../kit/Explore.astro";
+import ExploreList from "../../kit/ExploreList.astro";
+import PickFacts from "../../kit/PickFacts";
+import { FrozenBadge, Term } from "../../kit/pieces";
+import Requirements from "../../kit/Requirements";
+import { answered } from "../../kit/requirement-list";
+import { num, words } from "../../site/format";
+import type { Lang, Page, Part } from "../../site/pages";
+import { setName } from "../names";
+import * as data from "./data";
+import Properties from "./Properties";
+
+interface Props {
+  lang: Lang;
+  part: Part;
+  page: Page;
+}
+const { lang, part, page } = Astro.props;
+const w = words(lang);
+const set = w("Set", "Conjunto");
+---
+<PartPage lang={lang} part={part} page={page}>
+  <p class="il-lede" slot="lede">{w("Over the same canonical vertex sequence, compression gives the size and ", "Sobre a mesma sequência canônica de vértices, a compressão dá o tamanho e a ")}<Term id="canonicalization" lang={lang}>{w("canonicalization", "canonização")}</Term>{w(" the single spelling, with integer coordinates or with cells; what only the grid gives is the unit of area and the hierarchy.", " dá a grafia única, com coordenadas inteiras ou com células; o que só a grade dá é a unidade de área e a hierarquia.")}</p>
+  <Fragment slot="meta">
+    <FrozenBadge>{w("Frozen result", "Resultado congelado")}</FrozenBadge>
+    <Requirements client:load lang={lang} requirements={answered(page, lang)} />
+  </Fragment>
+
+  <Properties client:load lang={lang} title={page.title[lang]} numbers={data.properties} />
+
+  <ExploreList lang={lang}>
+    <Explore lang={lang} id="sets" title={w("By set", "Por conjunto")} about={w("The cost of the cells over integers, per kind of geometry.", "O custo das células em relação aos inteiros, por tipo de geometria.")}>
+      <PickFacts client:visible name="set" label={set} options={data.sets.map(({ id, items, bits, twkb }) => ({
+        id,
+        label: setName(id, lang),
+        facts: [
+          [w("Items", "Itens"), items],
+          [w("GeometryBlob vs bit-packed differences", "GeometryBlob contra diferenças empacotadas em bits"), num(bits, lang)],
+          [w("GeometryBlob vs TWKB style", "GeometryBlob contra o estilo TWKB"), num(twkb, lang)],
+        ],
+      }))} />
+      <p class="il-note" style="margin:6px 0 0">{w("Positive: the ", "Positivo: o ")}<Term id="geometryBlob" lang={lang}>GeometryBlob</Term>{w(" is larger.", " é maior.")}</p>
+    </Explore>
+    <Explore lang={lang} id="gap" title={w("Closing part of the gap", "Fechar parte da diferença")} about={w("A shorter code for neighboring cells, estimated.", "Um código mais curto para células vizinhas, estimado.")}>
+      <PickFacts client:visible name="gap" label={set} options={data.gaps.map(({ id, gain, gap }) => ({
+        id,
+        label: setName(id, lang),
+        facts: [
+          [w("Bytes a neighbor code would save", "Bytes que um código de vizinhança pouparia"), num(gain, lang)],
+          [w("Gap to bit-packed integer differences", "Diferença para inteiros empacotados em bits"), num(gap, lang)],
+        ],
+      }))} />
+      <p class="il-note" style="margin:6px 0 0">{w("An estimate, not part of the format (Binary representation › Neighbor-cell code).", "Uma estimativa, fora do formato (Representação binária › Código de célula vizinha).")}</p>
+    </Explore>
+  </ExploreList>
+
+  <Explain lang={lang} items={[
+    ["read", w("How to read", "Como ler"), w("Integers and cells encode the same vertices; each property shows what both reach and which layer is responsible. The table below the exploration keeps all five in view.", "Inteiros e células codificam os mesmos vértices; cada propriedade mostra o que os dois alcançam e qual camada responde por isso. A tabela abaixo da exploração mantém as cinco à vista.")],
+    ["why", w("Why", "Por quê"), w("The proposal rests on three layers; claiming for the grid what compression or canonicalization does would misstate the contribution.", "A proposta se apoia em três camadas; atribuir à grade o que a compressão ou a canonização fazem deturparia a contribuição.")],
+    ["scope", w("Scope", "Escopo"), w("Real polygons of the base and synthetic circles; the unit of area in 10 m squares from 0° to 60° S.", "Polígonos reais da base e círculos sintéticos; a unidade de área em quadrados de 10 m, de 0° a 60° S.")],
+  ]} />
+  <p class="il-note"><b>{w("Sources.", "Fontes.")}</b> {w("Frozen result of the base at 500 m; manifest on the Data and citation page. Restricted items only inside the totals of the real data.", "Resultado congelado da base a 500 m; manifesto na página Dados e citação. Itens restritos só dentro dos totais dos dados reais.")}</p>
+</PartPage>

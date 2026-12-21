@@ -421,6 +421,10 @@
         "vertices": {
           "value": "1,000",
           "text": "1,000 vertices on the centers of cells of resolution 13 near 47° W, 22° S"
+        },
+        "radius": {
+          "value": "15,000",
+          "text": "with a radius of 15,000 cells"
         }
       }
     },
@@ -1403,6 +1407,76 @@
         }
       ],
       "note": "The refinement fields cost 7 bits per decade of cell side (2 + 5), that is 2.107 bits per doubling; the slopes measured stay close to it. Spacing in the grid: the length of (dX + dY, dY) on the sinusoidal plane, mirrored to the quadrant, between the centers of consecutive cells. Circles: 126, with 8 to 512 vertices and spacing from 2 cm to 1 km. R2 per delta is lower because the bits of each delta depend on where the pair falls relative to the borders of the cells."
+    },
+    {
+      "table": "size-regression",
+      "set": "base-500m",
+      "file": "base-500m/size-regression.csv",
+      "title": "Bytes of the real data against the number of vertices, alone and with their spacing.",
+      "row": "the real data",
+      "grain": "group",
+      "key": [
+        "Scope"
+      ],
+      "columns": [
+        {
+          "name": "Scope",
+          "kind": "text"
+        },
+        {
+          "name": "n",
+          "kind": "number"
+        },
+        {
+          "name": "R2 (N only)",
+          "kind": "number"
+        },
+        {
+          "name": "CV MAPE (N only)",
+          "kind": "number"
+        },
+        {
+          "name": "c0 (B)",
+          "kind": "number"
+        },
+        {
+          "name": "c1 (B/vertex)",
+          "kind": "number"
+        },
+        {
+          "name": "c2 (B per log2 unit)",
+          "kind": "number"
+        },
+        {
+          "name": "R2 (N + S)",
+          "kind": "number"
+        },
+        {
+          "name": "RMSE (B)",
+          "kind": "number"
+        },
+        {
+          "name": "CV MAPE (N + S)",
+          "kind": "number"
+        },
+        {
+          "name": "CV p95 APE (N + S)",
+          "kind": "number"
+        },
+        {
+          "name": "R2 (N + S_grid)",
+          "kind": "number"
+        },
+        {
+          "name": "CV MAPE (N + S_grid)",
+          "kind": "number"
+        }
+      ],
+      "note": "Least squares over the 377 real polygons: bytes = c0 + c1·N, and bytes = c0 + c1·N + c2·S, with N the number of vertices and S the sum of log2(dᵢ / 1 cm) over the spacings between consecutive vertices, on the ground or, in S_grid, in the grid. CV: cross-validation in five parts, with a fixed seed. MAPE: mean absolute percentage error. The coefficients are of N + S.",
+      "groups": {
+        "column": "Scope",
+        "count": "n"
+      }
     },
     {
       "table": "size-position-fit",
@@ -3174,6 +3248,54 @@
           "text": "with cells at most 41% apart in size"
         }
       }
+    },
+    {
+      "table": "same-size-pairs",
+      "set": "same-size-pairs-times",
+      "file": "same-size-pairs-times/same-size-pairs.csv",
+      "title": "Which coverings and counts have cells of about the same size.",
+      "row": "one pair: a covering of a grid and the count of ITACaRT on the same polygon",
+      "grain": "polygon",
+      "key": [
+        "Polygon",
+        "Grid",
+        "Resolution"
+      ],
+      "columns": [
+        {
+          "name": "Polygon",
+          "kind": "text"
+        },
+        {
+          "name": "Class",
+          "kind": "text"
+        },
+        {
+          "name": "Grid",
+          "kind": "text"
+        },
+        {
+          "name": "Resolution",
+          "kind": "number"
+        },
+        {
+          "name": "Mean cell (m²)",
+          "kind": "number"
+        },
+        {
+          "name": "ITACaRT resolution",
+          "kind": "number"
+        },
+        {
+          "name": "ITACaRT cell (m²)",
+          "kind": "number"
+        },
+        {
+          "name": "Size difference (%)",
+          "kind": "number"
+        }
+      ],
+      "note": "Each covering is paired with the count whose cell is closest in size, when the two are at most 41% apart. The pairs are the blocks of the experiment at exactly the same cell size, where the errors and the times are (tables blocked-error-by-block and times-same-cell-size)."
     },
     {
       "table": "blocked-error-by-block",

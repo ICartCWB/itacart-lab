@@ -4,8 +4,14 @@ import subprocess
 import sys
 import unittest
 import zipfile
+from collections import Counter
 
-from helpers import Copy
+from helpers import ROOT, Copy
+
+sys.path.insert(0, str(ROOT / "tools"))
+from guards import repository_files  # noqa: E402
+
+MODULES = {".js", ".jsx", ".mjs", ".ts", ".tsx"}
 
 
 class Transport(unittest.TestCase):
@@ -82,6 +88,14 @@ class Transport(unittest.TestCase):
                 self.assertNotEqual(self.run_it("verify", self.zip).returncode, 0)
                 self.assertNotEqual(self.run_it("apply", self.zip, "--yes").returncode, 0)
         self.assertFalse((self.copy.folder.parent / "outside.txt").exists())
+
+    def test_windows_can_tell_the_files_apart(self):
+        """There, a name in capitals is the same name, and an import without its extension takes the first file that has it."""
+        files = [pathlib.PurePosixPath(path) for path in repository_files(ROOT)]
+        for names in ([str(f) for f in files], [str(f.with_suffix("")) for f in files if f.suffix in MODULES]):
+            times = Counter(name.lower() for name in names)
+            self.assertEqual([name for name in names if times[name.lower()] > 1], [])
+        self.assertEqual([str(f) for f in files if set(str(f)) & set('<>:"|?*\\') or any(part[-1] in ". " for part in f.parts)], [])
 
     def test_the_guards_come_before_the_package(self):
         (self.copy.root / "src" / "area.geojson").write_text("{}", encoding="utf-8")

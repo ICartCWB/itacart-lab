@@ -21,7 +21,7 @@ const next = after
     ? { label: `${t.part} ${parts.indexOf(following) + 1}`, name: following.name[lang], to: following.overview }
     : { label: data.name[lang], name: data.title[lang], to: data };
 ---
-<nav class="pp-pager" aria-label={t.pagesOf.replace("{part}", part.name[lang])}>
+<nav class="pp-pager" aria-label={t.pagesOf[part.id]}>
   {before && <a href={href(before, lang)}><span>{`← ${before.number}`}</span>{before.name[lang]}</a>}
   <a class="next" href={href(next.to, lang)}><span>{`${next.label} →`}</span>{next.name}</a>
 </nav>

@@ -1,0 +1,62 @@
+---
+/** Geometric properties of the grid: every cell has the same area, and its shape changes with the place. */
+import PartPage from "../../components/PartPage.astro";
+import map from "../../assets/reach-of-the-cell.png";
+import Explain from "../../kit/Explain.astro";
+import Explore from "../../kit/Explore.astro";
+import ExploreList from "../../kit/ExploreList.astro";
+import PickFacts from "../../kit/PickFacts";
+import { FrozenBadge } from "../../kit/pieces";
+import Requirements from "../../kit/Requirements";
+import { answered } from "../../kit/requirement-list";
+import SeeAlso from "../../kit/SeeAlso.astro";
+import { num as write, words } from "../../site/format";
+import type { Lang, Page, Part } from "../../site/pages";
+import { Angles, Areas } from "./ByLevel";
+import * as data from "./data";
+import Reach from "./Reach";
+
+interface Props {
+  lang: Lang;
+  part: Part;
+  page: Page;
+}
+const { lang, part, page } = Astro.props;
+const w = words(lang);
+const ofNominal = (range: string) => w(`${range} of nominal`, `${write(range, lang)} da nominal`);
+const [area, where] = [w("Area", "Área"), w("Where", "Onde")];
+---
+<PartPage lang={lang} part={part} page={page}>
+  <p class="il-lede" slot="lede">{w("Measured on the ellipsoid, every cell keeps its nominal area; its shape changes with position, and with it the reach from the center to the farthest corner.", "Medida no elipsoide, toda célula mantém a área nominal; a forma muda com a posição e, com ela, o alcance do centro ao canto mais distante.")}</p>
+  <Fragment slot="meta">
+    <FrozenBadge>{w("Frozen result", "Resultado congelado")}</FrozenBadge>
+    <Requirements client:load lang={lang} requirements={answered(page, lang)} />
+  </Fragment>
+
+  <Reach client:load lang={lang} title={page.title[lang]} numbers={data.reach} map={map.src} />
+  <SeeAlso lang={lang} to="results/other-grids" kicker={w("Beside other grids", "Ao lado de outras grades")} text={w("How close the area of each grid comes to the area of a polygon: ITACaRT beside H3, S2 and rHEALPix", "Quanto a área de cada grade se aproxima da área de um polígono: o ITACaRT ao lado de H3, S2 e rHEALPix")} />
+
+  <ExploreList lang={lang}>
+    <Explore lang={lang} id="area" title={w("Equal area, two independent measurements", "Área igual, duas medidas independentes")} about={w("Each level against GeographicLib and a Lambert azimuthal projection.", "Cada nível diante da GeographicLib e de uma projeção azimutal de Lambert.")}>
+      <Areas client:visible lang={lang} areas={data.areas} />
+    </Explore>
+    <Explore lang={lang} id="angle" title={w("One formula in four quadrants", "Uma fórmula em quatro quadrantes")} about={w("The base angle follows cot θ = 1 − |λ · sin φ|.", "O ângulo da base segue cot θ = 1 − |λ · sen φ|.")}>
+      <Angles client:visible lang={lang} angles={data.angles} />
+    </Explore>
+    <Explore lang={lang} id="border" title={w("Borders and poles", "Bordas e polos")} about={w("Where the cells are not equal by design.", "Onde as células não são iguais, por desenho.")}>
+      <PickFacts client:visible name="border" label={w("Kind of cell", "Tipo de célula")} options={[
+        { id: "trapezoids", label: w("Antimeridian trapezoids", "Trapézios do antimeridiano"), facts: [[area, ofNominal(data.borders.trapezoids)], [where, w("along the antimeridian, closing each row", "ao longo do antimeridiano, fechando cada linha")]] },
+        { id: "polar", label: w("Polar cells", "Células dos polos"), facts: [[area, ofNominal(data.borders.polar)], [where, w("around each pole", "em volta de cada polo")]] },
+        { id: "ordinary", label: w("Ordinary cells", "Células comuns"), facts: [[area, "nominal"], [where, w("everywhere else: parallelograms, and triangles on the Greenwich meridian", "em todo o resto: paralelogramos, e triângulos no meridiano de Greenwich")]] },
+      ]} />
+      <p class="il-note" style="margin:6px 0 0">{w("The independent measurement confirms the area the library reports. How the borders are built: Proposal › The ITACaRT grid.", "A medida independente confirma a área que a biblioteca informa. Como as bordas são construídas: Proposta › A grade ITACaRT.")}</p>
+    </Explore>
+  </ExploreList>
+
+  <Explain lang={lang} items={[
+    ["read", w("How to read", "Como ler"), w("Choose a position: the cell drawn on the right is the level-13 cell there, with its base angle and its reach. The positions come from the frozen table; nothing is computed in the page.", "Escolha uma posição: a célula desenhada à direita é a de nível 13 naquele lugar, com o ângulo da base e o alcance. As posições vêm da tabela congelada; nada é calculado na página.")],
+    ["why", w("Why", "Por quê"), w("Equal area makes one cell a fixed unit of area for the tokens (requirement 2). The reach bounds how far a vertex written as a cell can be from its position, a representation uncertainty of the order of a centimeter (requirement 1).", "A área igual faz de uma célula uma unidade fixa de área para os tokens (requisito 2). O alcance limita a distância entre um vértice escrito como célula e a sua posição, uma incerteza de representação da ordem de um centímetro (requisito 1).")],
+    ["scope", w("Scope", "Escopo"), w("They describe the grid, not a survey: the accuracy of the coordinates, their reference frame and epoch are declared with the data.", "Descrevem a grade, e não um levantamento: a acurácia das coordenadas, o referencial e a época são declarados com os dados.")],
+  ]} />
+  <p class="il-note"><b>{w("Sources.", "Fontes.")}</b> {w("Frozen result of the grid, conformance and geodesics; manifest on the Data and citation page. Grid cells only; no item of the base. Code, API and installation: ", "Resultado congelado da grade, da conformidade e das geodésicas; manifesto na página Dados e citação. Só células da grade; nenhum item da base. Código, API e instalação: ")}<a href="https://itacart.github.io/itacart/">{w("itacart documentation", "documentação da itacart")}</a>.</p>
+</PartPage>

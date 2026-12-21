@@ -1,6 +1,6 @@
 ---
 import type { Lang } from "../site/pages";
-import { AUTHOR, LIBRARY, LINKS, PAPER, text } from "../site/text";
+import { AUTHOR, LIBRARY, LICENSE, LINKS, PAPER, text } from "../site/text";
 
 interface Props {
   lang: Lang;
@@ -34,6 +34,6 @@ const links = [
         <ul>{links.map(([url, name]) => <li><a href={url}>{name}</a></li>)}</ul>
       </div>
     </div>
-    <div class="il-fine">{t.fine[0]} <span class="il-ph">{t.license}</span>{t.fine[1]}</div>
+    <div class="il-fine">{t.fine[0]}<a href={LICENSE.url} rel="license">{LICENSE.name}</a>{t.fine[1]}</div>
   </div>
 </footer>

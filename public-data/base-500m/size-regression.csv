@@ -1,0 +1,2 @@
+Scope,n,R2 (N only),CV MAPE (N only),c0 (B),c1 (B/vertex),c2 (B per log2 unit),R2 (N + S),RMSE (B),CV MAPE (N + S),CV p95 APE (N + S),R2 (N + S_grid),CV MAPE (N + S_grid)
+Real data (all),377,0.9820,29.0%,21.27,1.099,0.2763,0.99994,5.1,1.9%,5.2%,0.99995,1.8%

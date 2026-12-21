@@ -2,6 +2,7 @@
   "name": "itacart-lab",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "description": "ITACaRT Web Lab: why, proposal and results of registering cadastral geometries on an immutable ledger with an equal-area grid.",
   "author": "Israel Nunes (https://github.com/ICartCWB)",
@@ -16,7 +17,7 @@
     "build": "node tools/run.mjs guards data pages screens",
     "preview": "astro preview",
     "check": "astro check",
-    "test": "node tools/run.mjs types test"
+    "test": "node tools/run.mjs data types test"
   },
   "dependencies": {
     "@astrojs/preact": "6.1.7",

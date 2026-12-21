@@ -1,0 +1,23 @@
+---
+/** Short explanations, closed at first, and one button for all of them. */
+import { words } from "../site/format";
+import type { Lang } from "../site/pages";
+import { Icon } from "./Icon";
+
+interface Props {
+  lang: Lang;
+  /** Name in the address, name on the page, text. */
+  items: readonly (readonly [string, string, string])[];
+}
+const { lang, items } = Astro.props;
+const w = words(lang);
+---
+<div style="margin-top:28px">
+  <div class="il-disc-tools" data-fold-all data-open={w("Expand all", "Abrir tudo")} data-close={w("Collapse all", "Fechar tudo")}><span class="ttl" role="heading" aria-level="2">{w("Explain", "Explicar")}</span><button class="il-linkbtn" type="button">{w("Expand all", "Abrir tudo")}</button></div>
+  {items.map(([id, kind, text]) => (
+    <details class="il-disc" data-fold={id}><summary><span class="kind">{kind}</span><Icon name="down" class="chev" /></summary><div class="body">{text}</div></details>
+  ))}
+</div>
+<script>
+  import "./fold";
+</script>

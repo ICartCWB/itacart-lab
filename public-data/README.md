@@ -8,7 +8,7 @@ Resolution (Res) is the level of the grid, from 1 (10 km) to 13 (1 cm). A dash m
 
 Visibility: land parcels of restricted visibility appear only in aggregates, never as a row, a point or a map. Rows by item are only of public aerodromes, public protection plans and synthetic items. In some tables the total holds one item that is in no set shown: there, the sums and the extremes of the sets read “withheld”, whatever their values, so that nothing about that item can be worked out.
 
-License: to be defined before publication.
+License: Creative Commons Attribution 4.0 International (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/.
 
 ## Sets
 
@@ -285,6 +285,14 @@ Columns: Design; Item; Visibility; Vertices; Perimeter (km); Median spacing (m);
 The refinement fields cost 7 bits per decade of cell side (2 + 5), that is 2.107 bits per doubling; the slopes measured stay close to it. Spacing in the grid: the length of (dX + dY, dY) on the sinusoidal plane, mirrored to the quadrant, between the centers of consecutive cells. Circles: 126, with 8 to 512 vertices and spacing from 2 cm to 1 km. R2 per delta is lower because the bits of each delta depend on where the pair falls relative to the borders of the cells.
 
 Columns: Fit; Data; a (bits); b (bits per doubling of d); R2.
+
+### size-regression
+
+**Bytes of the real data against the number of vertices, alone and with their spacing.** One row: the real data.
+
+Least squares over the 377 real polygons: bytes = c0 + c1·N, and bytes = c0 + c1·N + c2·S, with N the number of vertices and S the sum of log2(dᵢ / 1 cm) over the spacings between consecutive vertices, on the ground or, in S_grid, in the grid. CV: cross-validation in five parts, with a fixed seed. MAPE: mean absolute percentage error. The coefficients are of N + S.
+
+Columns: Scope; n; R2 (N only); CV MAPE (N only); c0 (B); c1 (B/vertex); c2 (B per log2 unit); R2 (N + S); RMSE (B); CV MAPE (N + S); CV p95 APE (N + S); R2 (N + S_grid); CV MAPE (N + S_grid).
 
 ### size-position-fit
 
@@ -573,6 +581,14 @@ Which coverings of the other grids have cells close in size to those of ITACaRT,
 Each pair: a covering of the grid and the count of ITACaRT on the same polygon, with cells at most 41% apart in size. The errors and times of the pairs were replaced by the experiment at exactly the same cell size (tables blocked-error-summary and times-same-cell-size-summary).
 
 Columns: Grid; Coverings; Pairs; Polygons; Left out; Size difference, median (max) (%).
+
+### same-size-pairs
+
+**Which coverings and counts have cells of about the same size.** One row: one pair: a covering of a grid and the count of ITACaRT on the same polygon.
+
+Each covering is paired with the count whose cell is closest in size, when the two are at most 41% apart. The pairs are the blocks of the experiment at exactly the same cell size, where the errors and the times are (tables blocked-error-by-block and times-same-cell-size).
+
+Columns: Polygon; Class; Grid; Resolution; Mean cell (m²); ITACaRT resolution; ITACaRT cell (m²); Size difference (%).
 
 ## Blocked experiment at the same cell size
 

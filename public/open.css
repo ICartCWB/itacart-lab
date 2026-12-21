@@ -1,0 +1,38 @@
+/* Everything open: on paper, and where there are no scripts to open it. The content is always in the page. */
+.ex-more-body[hidden] { display: block !important; }
+details::details-content { content-visibility: visible; block-size: auto; }
+
+/* The panel of “Go deeper” becomes a part of the page, with its tabs one after the other. */
+.il-stage .st-deeper.il-drawer { display: block !important; position: static; grid-column: 1 / -1; width: auto; max-height: none; border: 0; border-top: 1px solid var(--line); border-radius: 0; box-shadow: none; }
+.st-deeper .il-panel-body[hidden] { display: block; }
+.st-deeper .il-panel-body { padding-top: 0; }
+.st-deeper .il-panel-body::before { content: attr(data-name); display: block; font-weight: 600; color: var(--ink); }
+
+/* The explanation of the figure, under it. On paper the Design System leaves it out. */
+.il-stage .vis > .il-pop[hidden] { display: block; position: static; width: auto; margin-top: 10px; padding: 10px 0 0; border: 0; border-top: 1px solid var(--line); border-radius: 0; box-shadow: none; }
+
+/* What “More” adds to a step of a story stays in the step. */
+.pg .il-step-card > .il-pop[hidden] { display: block !important; position: static; width: auto; max-width: 60ch; margin: 8px 0 0; padding: 0; border: 0; background: none; box-shadow: none; }
+.il-step-go { margin-left: 0; }
+
+/* What only opens and closes has nothing to do here. */
+.st-deeper .grab, .st-deeper .il-tabs, .st-deeper .il-tipbtn, .il-deeper, .stage-tip, .il-pop .x, .il-linkbtn, .rs-copy, .ex-more-head .chev, .il-disc .chev { display: none !important; }
+
+/* The figure does not follow the page. */
+.pg .il-stage .vis { position: relative; top: auto !important; }
+
+@media print {
+  /* The explanation of a term comes after it, in the sentence. */
+  .rs-term { display: contents; }
+  .rs-term .tip { display: inline !important; position: static; padding: 0; background: none; box-shadow: none; font-size: 0.85em; line-height: inherit; color: var(--ink-3); }
+  .rs-term .tip::before { content: " ["; }
+  .rs-term .tip::after { content: "]"; }
+
+  /* A figure, a bar with its number and a row of a table are not split between two sheets, and a title stays with what it names. */
+  .vis, .rs-fig, .rs-bars li, .rs-stk li, .il-facts, .il-takeaway, .il-table tr, .rs-card { break-inside: avoid; }
+  .ex-more-head, .rs-sub, h1, h2, h3 { break-after: avoid; }
+
+  /* What leads to other pages, or changes this one, has nothing to do on paper. */
+  .il-header .il-tools, .il-header nav, .pp-side, .il-chips, .pp-pager { display: none !important; }
+  .pg .pp-layout { display: block; }
+}

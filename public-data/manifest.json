@@ -5,8 +5,8 @@
   "files": [
     {
       "path": "README.md",
-      "sha256": "2c04d02ec6ab9b15910426a5fd0c2db2c2c03f538fb18f2a5fdf7bffe930826c",
-      "bytes": 44304
+      "sha256": "fcdd8ca89cbdaca19bd63a0cea59f92cb87a0028b87e895c273e14d95e8f20c1",
+      "bytes": 45649
     },
     {
       "path": "area-comparison-other-grids/area-error-by-class.csv",
@@ -261,6 +261,13 @@
       "source_sha256": "7a122630f3367db2058e0acc2aec16c34399e5ab7a2459071109cb3e3d36f80c"
     },
     {
+      "path": "base-500m/size-regression.csv",
+      "sha256": "b9b94fe5e6382316e3d93394b87e858165abdf6e2c2e19b85328e080687c6a07",
+      "bytes": 258,
+      "rows": 1,
+      "source_sha256": "4cf2a9346da894ae24be96c473a56fa4727fc2bffcc3ac63b8056a78f7ce2599"
+    },
+    {
       "path": "base-500m/staged-registration.csv",
       "sha256": "14a724d9e465b72e8af4a171c4b0cf8e935be59ca3de8f07068a3459b3395da9",
       "bytes": 912,
@@ -353,8 +360,8 @@
     },
     {
       "path": "dictionary.json",
-      "sha256": "93cdfee1b2ad892d22849c397ce18d4b1de25cf989ba1ea99eea5ac944a7477b",
-      "bytes": 103178
+      "sha256": "a3d34837f04f3bbc773f6be9be6f2461f9ddb94e4483e6bcd0974d86bde7e57f",
+      "bytes": 106550
     },
     {
       "path": "grid-conformance-geodesics/cell-angle-relation.csv",
@@ -467,6 +474,13 @@
       "bytes": 151,
       "rows": 3,
       "source_sha256": "4bd69c3d5de185418f1eac86ed65751293405ac4efb8a0b94fea225af9a7bf76"
+    },
+    {
+      "path": "same-size-pairs-times/same-size-pairs.csv",
+      "sha256": "da0266e8b8ec186df069e334d99777be8c859f47d842b364c926ca98816cefd1",
+      "bytes": 5066,
+      "rows": 83,
+      "source_sha256": "017c4fc58310e5fefefe5051fb4711d53739de489b579b2feca5b05ee72f79a2"
     },
     {
       "path": "sets.json",

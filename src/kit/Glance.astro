@@ -1,0 +1,17 @@
+---
+/** The main results of a page, before its figure: a number, what it says, and the section with its evidence one press away. */
+import { words } from "../site/format";
+import type { Lang } from "../site/pages";
+
+interface Props {
+  lang: Lang;
+  results: readonly { number: string; text: string; section: string }[];
+}
+const { lang, results } = Astro.props;
+const w = words(lang);
+---
+<section class="rs-glance" aria-label={w("Results at a glance", "Resultados em resumo")}>
+  {results.map(({ number, text, section }) => (
+    <button type="button" class="rs-gl" data-section={section}><span class="big">{number}</span><span class="tx">{text}</span><span class="go">{w("See how ›", "Ver como ›")}</span></button>
+  ))}
+</section>

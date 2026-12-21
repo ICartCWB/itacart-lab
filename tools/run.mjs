@@ -4,7 +4,7 @@
  *   node tools/run.mjs setup                        the Python of the build, in .venv
  *   node tools/run.mjs guards data pages screens    the build: npm run build
  *   node tools/run.mjs guards data dev              npm run dev
- *   node tools/run.mjs types test                   npm test
+ *   node tools/run.mjs data types test              npm test
  *
  * The guards come first: no data are read, and no page is built, while one of them fails. They come last too, over the pages: when
  * they fail there, the pages are deleted, so that nothing refused can be published by mistake.

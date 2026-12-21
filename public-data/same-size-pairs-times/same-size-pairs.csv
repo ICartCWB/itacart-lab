@@ -1,0 +1,84 @@
+Polygon,Class,Grid,Resolution,Mean cell (m²),ITACaRT resolution,ITACaRT cell (m²),Size difference (%)
+Brazil,Large countries,S2,10,"75,119,399",1,"100,000,000",33
+India,Large countries,S2,10,"93,554,778",1,"100,000,000",7
+India,Large countries,S2,11,"23,387,904",2,"25,000,000",7
+India,Large countries,rHEALPix,7,"17,773,675",2,"25,000,000",41
+Argentina,Large countries,H3,6,"29,517,686",2,"25,000,000",18
+Argentina,Large countries,S2,10,"79,380,217",1,"100,000,000",26
+Argentina,Large countries,S2,11,"19,844,424",2,"25,000,000",26
+Kazakhstan,Large countries,S2,10,"73,297,794",1,"100,000,000",36
+Kazakhstan,Large countries,S2,11,"18,324,893",2,"25,000,000",36
+South Africa,Large countries,S2,10,"88,042,434",1,"100,000,000",14
+South Africa,Large countries,S2,11,"22,006,582",2,"25,000,000",14
+South Africa,Large countries,rHEALPix,7,"17,773,675",2,"25,000,000",41
+France,Medium countries,H3,6,"34,494,867",2,"25,000,000",38
+Ukraine,Medium countries,H3,6,"34,697,386",2,"25,000,000",39
+Ukraine,Medium countries,S2,10,"81,330,067",1,"100,000,000",23
+Ukraine,Medium countries,S2,11,"20,332,588",2,"25,000,000",23
+Madagascar,Medium countries,rHEALPix,7,"17,773,675",2,"25,000,000",41
+Sweden,Medium countries,H3,6,"25,742,167",2,"25,000,000",3
+Sweden,Medium countries,S2,10,"90,025,664",1,"100,000,000",11
+Sweden,Medium countries,S2,11,"22,504,697",2,"25,000,000",11
+Kenya,Medium countries,rHEALPix,7,"17,773,675",2,"25,000,000",41
+Uruguay,Medium countries,H3,6,"27,281,085",2,"25,000,000",9
+Uruguay,Medium countries,S2,10,"73,781,982",1,"100,000,000",36
+Uruguay,Medium countries,S2,11,"18,446,481",2,"25,000,000",36
+Uruguay,Medium countries,S2,13,"1,152,888",3,"1,000,000",15
+Uruguay,Medium countries,rHEALPix,7,"17,773,675",2,"25,000,000",41
+Sri Lanka,Small countries,H3,8,"796,385",3,"1,000,000",26
+Sri Lanka,Small countries,S2,11,"23,296,559",2,"25,000,000",7
+Sri Lanka,Small countries,rHEALPix,7,"17,773,675",2,"25,000,000",41
+Sri Lanka,Small countries,rHEALPix,9,"219,428",4,"250,000",14
+Jamaica,Small countries,rHEALPix,9,"219,428",4,"250,000",14
+Austria,Small countries,H3,8,"728,697",3,"1,000,000",37
+Austria,Small countries,S2,13,"1,066,924",3,"1,000,000",7
+Austria,Small countries,S2,14,"266,732",4,"250,000",7
+Austria,Small countries,rHEALPix,7,"17,773,675",2,"25,000,000",41
+Estonia,Small countries,H3,6,"28,399,654",2,"25,000,000",14
+Estonia,Small countries,S2,11,"23,311,461",2,"25,000,000",7
+Estonia,Small countries,rHEALPix,7,"17,773,675",2,"25,000,000",41
+Faroe Islands,Small countries,H3,10,"11,733",5,"10,000",17
+Faroe Islands,Small countries,S2,13,"1,299,266",3,"1,000,000",30
+Faroe Islands,Small countries,S2,14,"324,813",4,"250,000",30
+Lesotho,Small countries,H3,8,"785,684",3,"1,000,000",27
+Lesotho,Small countries,S2,11,"21,408,265",2,"25,000,000",17
+Lesotho,Small countries,S2,13,"1,338,023",3,"1,000,000",34
+Lesotho,Small countries,S2,14,"334,507",4,"250,000",34
+Lesotho,Small countries,rHEALPix,7,"17,773,675",2,"25,000,000",41
+Lesotho,Small countries,rHEALPix,9,"219,428",4,"250,000",14
+Falkland Islands,Small countries,S2,13,"1,346,446",3,"1,000,000",35
+Falkland Islands,Small countries,S2,14,"336,618",4,"250,000",35
+Singapore,Microstates and islands,H3,11,"2,442",6,"2,500",2
+Singapore,Microstates and islands,S2,14,"335,879",4,"250,000",34
+Singapore,Microstates and islands,rHEALPix,9,"219,428",4,"250,000",14
+Singapore,Microstates and islands,rHEALPix,11,"2,709",6,"2,500",8
+Malta,Microstates and islands,H3,11,"2,462",6,"2,500",2
+Malta,Microstates and islands,S2,14,"310,877",4,"250,000",24
+Malta,Microstates and islands,rHEALPix,9,"219,428",4,"250,000",14
+Malta,Microstates and islands,rHEALPix,11,"2,709",6,"2,500",8
+Monaco,Microstates and islands,H3,11,"2,153",6,"2,500",16
+Monaco,Microstates and islands,rHEALPix,11,"2,709",6,"2,500",8
+Isle of Man,Microstates and islands,H3,10,"13,580",5,"10,000",36
+Isle of Man,Microstates and islands,H3,11,"1,940",6,"2,500",29
+Isle of Man,Microstates and islands,S2,14,"275,940",4,"250,000",10
+Isle of Man,Microstates and islands,rHEALPix,9,"219,428",4,"250,000",14
+Nauru,Microstates and islands,H3,10,"12,018",5,"10,000",20
+Nauru,Microstates and islands,rHEALPix,11,"2,709",6,"2,500",8
+Norfolk Island,Microstates and islands,H3,11,"2,403",6,"2,500",4
+Norfolk Island,Microstates and islands,rHEALPix,11,"2,709",6,"2,500",8
+Heard Island and McDonald Islands,Microstates and islands,H3,11,"2,251",6,"2,500",11
+Heard Island and McDonald Islands,Microstates and islands,S2,14,"312,828",4,"250,000",25
+Heard Island and McDonald Islands,Microstates and islands,rHEALPix,9,"219,428",4,"250,000",14
+Lot 12 m2,Lots,S2,30,0.0000717,13,0.000100,39
+"Lot 1,200 m2",Lots,H3,15,0.994,9,1.00,1
+Lot 1.2 ha,Lots,H3,15,0.974,9,1.00,3
+Lot 1.2 ha,Lots,S2,23,1.25,9,1.00,25
+Lot 1.2 ha,Lots,S2,24,0.313,10,0.250,25
+Lot 12 ha,Lots,H3,15,0.855,9,1.00,17
+Lot 12 ha,Lots,S2,20,71.8,7,100,39
+Lot 12 ha,Lots,S2,21,17.9,8,25.0,39
+Lot 12 ha,Lots,S2,23,1.12,9,1.00,12
+Lot 12 ha,Lots,rHEALPix,13,33.4,8,25.0,34
+Lot 0.9 km2,Lots,H3,13,33.9,8,25.0,36
+Lot 0.9 km2,Lots,S2,20,89.4,7,100,12
+Lot 0.9 km2,Lots,S2,21,22.3,8,25.0,12

@@ -1,0 +1,17 @@
+---
+/** A button that copies the text of an element of the page: see copy.ts. */
+import { words } from "../site/format";
+import type { Lang } from "../site/pages";
+
+interface Props {
+  lang: Lang;
+  /** The id of the element with the text. */
+  from: string;
+  /** What is copied, for who does not see the text beside the button. */
+  what: string;
+}
+const { lang, from, what } = Astro.props;
+const w = words(lang);
+const [before, after] = [w("Copy", "Copiar"), w("Copied", "Copiado")];
+---
+<button class="rs-copy" type="button" aria-pressed="false" aria-label={`${before} ${what}`} data-copy={from} data-before={before} data-after={after} data-what={what}>{before}</button>

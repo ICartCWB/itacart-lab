@@ -1,0 +1,69 @@
+---
+/** On-chain registration and network limits: what a record costs, and how large it can be. */
+import PartPage from "../../components/PartPage.astro";
+import Explain from "../../kit/Explain.astro";
+import Explore from "../../kit/Explore.astro";
+import ExploreList from "../../kit/ExploreList.astro";
+import { FrozenBadge, Term } from "../../kit/pieces";
+import Requirements from "../../kit/Requirements";
+import { answered } from "../../kit/requirement-list";
+import { words } from "../../site/format";
+import type { Lang, Page, Part } from "../../site/pages";
+import * as data from "./data";
+import GasModel from "./GasModel";
+import GasParts from "./GasParts";
+import Heights from "./Heights";
+import Identity from "./Identity";
+import Limits from "./Limits";
+import OnFuji from "./OnFuji";
+import Staged from "./Staged";
+import Storage from "./Storage";
+
+interface Props {
+  lang: Lang;
+  part: Part;
+  page: Page;
+}
+const { lang, part, page } = Astro.props;
+const w = words(lang);
+---
+<PartPage lang={lang} part={part} page={page}>
+  <p class="il-lede" slot="lede">{w(`Each of the ${data.parcels} land-parcel records fits in one transaction under the gas limit read on `, `Cada um dos ${data.parcels} registros de terrenos cabe numa transação sob o limite de gas lido no `)}<Term id="fuji" lang={lang}>Fuji</Term>{w("; a larger record goes in stages, with the same identifier. Gas follows bytes and vertices, and the whole public base is on Fuji, audited from the network.", "; um registro maior vai em etapas, com o mesmo identificador. O gas segue os bytes e os vértices, e a base pública inteira está no Fuji, auditada a partir da rede.")}</p>
+  <Fragment slot="meta">
+    <FrozenBadge>{w("Frozen result", "Resultado congelado")}</FrozenBadge>
+    <Requirements client:load lang={lang} requirements={answered(page, lang)} />
+  </Fragment>
+
+  <Limits client:load lang={lang} title={page.title[lang]} limits={data.limits} ladder={data.ladder} network={data.network} parcels={data.parcels} />
+
+  <ExploreList lang={lang}>
+    <Explore lang={lang} id="stages" title={w("In stages, beyond the requirement", "Em etapas, além do requisito")} about={w("What happens when a record does not fit in one transaction.", "O que acontece quando um registro não cabe numa transação.")}>
+      <Staged client:visible lang={lang} contours={data.staged} onFuji={data.stagedOnFuji} />
+    </Explore>
+    <Explore lang={lang} id="model" title={w("Gas model", "Modelo de gas")} about={w("How well bytes and vertices predict the gas.", "Quão bem bytes e vértices preveem o gas.")}>
+      <GasModel client:visible lang={lang} models={data.models} registrations={data.modeled} />
+    </Explore>
+    <Explore lang={lang} id="parts" title={w("Where the gas goes", "Para onde vai o gas")} about={w("Validation grows with the size of the blob.", "A validação cresce com o tamanho do blob.")}>
+      <GasParts client:visible lang={lang} bySize={data.bySize} byPath={data.byPath} />
+    </Explore>
+    <Explore lang={lang} id="storage" title={w("Inline or SSTORE2", "Inline ou SSTORE2")} about={w("Two numbers with different roles.", "Dois números com papéis diferentes.")}>
+      <Storage client:visible lang={lang} paths={data.storage} crossing={data.crossing} />
+    </Explore>
+    <Explore lang={lang} id="heights" title={w("What heights cost", "Quanto custam as alturas")} about={w("Vertical data added to a record.", "O dado vertical somado a um registro.")}>
+      <Heights client:visible lang={lang} groups={data.heights} />
+    </Explore>
+    <Explore lang={lang} id="identity" title={w("One record per identity", "Um registro por identidade")} about={w("The whole base on a local chain.", "A base inteira numa rede local.")}>
+      <Identity client:visible lang={lang} base={data.base} />
+    </Explore>
+    <Explore lang={lang} id="fuji" title={w("On Fuji", "No Fuji")} about={w("The public base on the test network, audited from it.", "A base pública na rede de testes, auditada a partir dela.")}>
+      <OnFuji client:visible lang={lang} fuji={data.fuji} />
+    </Explore>
+  </ExploreList>
+
+  <Explain lang={lang} items={[
+    ["read", w("How to read", "Como ler"), w("The solid line is the limit read on the test network, with its date; dashed lines are sensitivity scenarios. The curve is the same contour with more and more vertices; each record of the base is checked on its own.", "A linha cheia é o limite lido na rede de testes, com a data; as tracejadas são cenários de sensibilidade. A curva é o mesmo contorno com cada vez mais vértices; cada registro da base é conferido sozinho.")],
+    ["why", w("Why", "Por quê"), w("Requirement 7 asks that a record be written in one transaction, within the gas of a block and the byte cap; stages are a result beyond it. A record must come back as written (requirements 3 and 5).", "O requisito 7 pede que um registro seja gravado numa transação, dentro do gas de um bloco e do teto de bytes; as etapas são um resultado além dele. O registro precisa voltar como foi gravado (requisitos 3 e 5).")],
+    ["scope", w("Scope", "Escopo"), w("Nothing here is the mainnet, and no cost is given in AVAX. Fuji holds public and synthetic items only; restricted items stay on a local chain.", "Nada aqui é a mainnet, e nenhum custo está em AVAX. O Fuji tem só itens públicos e sintéticos; os restritos ficam numa rede local.")],
+  ]} />
+  <p class="il-note"><b>{w("Sources.", "Fontes.")}</b> {w("Frozen result of the base at 500 m; manifest on the Data and citation page. Public and synthetic items only on Fuji; restricted items only in aggregates.", "Resultado congelado da base a 500 m; manifesto na página Dados e citação. Só itens públicos e sintéticos no Fuji; itens restritos só em agregados.")}</p>
+</PartPage>

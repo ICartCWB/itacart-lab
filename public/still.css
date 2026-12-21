@@ -1,0 +1,19 @@
+/* A story without its movement: each step with a figure of its own, one after the other. On paper, where there are no scripts, and in a window too
+   low for the figure and the steps, as a phone on its side. */
+.il-story-stage { display: none; }
+.st-still, .st-about { display: block; }
+.pg .il-story .il-step { min-height: 0; padding-block: 24px; border-bottom: 1px solid var(--line); }
+.pg .il-story .il-step-card { position: relative; top: auto; padding: 0 16px 14px; border: 0; background: transparent; }
+.st-still { margin: 0 16px; }
+
+@media (min-width: 1081px) {
+  .il-story.il-story .il-story-steps { grid-column: 1 / -1; }
+  .pg .il-story .il-step { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; align-items: center; }
+  .pg .il-story .il-step-card { padding: 0; }
+  .st-still { margin: 0; }
+}
+
+@media print {
+  .pg .il-story .il-step { break-inside: avoid; }
+  .op-strip, .il-story-cue, .il-step-acts, .op-pager { display: none; }
+}

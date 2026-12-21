@@ -17,8 +17,10 @@ interface Props {
   /** Without a page (the one of an address that does not exist), a title is given. */
   page?: Page;
   title?: string;
+  /** The opening of a part: the header stays, shrinks and says the step of the story. */
+  story?: boolean;
 }
-const { lang, page, title } = Astro.props;
+const { lang, page, title, story } = Astro.props;
 const t = text[lang];
 const part = page && partOf(page);
 const names = page?.id === "home" ? [t.site] : [title ?? page?.title[lang], part?.name[lang], t.site];
@@ -41,12 +43,14 @@ const sheets = [fontsCss, tokensCss, componentsCss, ...(ofPart[part?.id ?? page?
     {page && languages.map((code) => <link rel="alternate" hreflang={LANGUAGE_TAG[code]} href={href(page, code)} />)}
     {sheets.map((url) => <link rel="stylesheet" href={url} />)}
     <script is:inline src="/theme.js"></script>
-    <noscript><link rel="stylesheet" href="/noscript.css" /></noscript>
+    <link rel="stylesheet" href="/open.css" media="print" />
+    {story && <link rel="stylesheet" href="/still.css" media="print, (max-width: 1080px) and (max-height: 540px), (min-width: 1081px) and (max-height: 580px)" />}
+    <noscript><link rel="stylesheet" href="/open.css" />{story && <link rel="stylesheet" href="/still.css" />}<link rel="stylesheet" href="/noscript.css" /></noscript>
   </head>
   <body>
     <div class="pg">
       <a class="st-skip" href="#content">{t.skip}</a>
-      <SiteHeader lang={lang} page={page} />
+      <SiteHeader lang={lang} page={page} story={story} />
       <slot />
       <SiteFooter lang={lang} />
     </div>

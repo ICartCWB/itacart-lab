@@ -49,6 +49,17 @@ class Build(unittest.TestCase):
         self.assertIn("stopped at “screens”", said)
         self.assertFalse(self.page.exists(), "refused pages are still there")
 
+    def test_a_number_that_no_table_has_stops_the_build(self):
+        page = self.copy.root / "src" / "results" / "on-chain" / "data.ts"
+        code = page.read_text(encoding="utf-8")
+        self.assertIn('n("catalog-registrations/stated/registered")', code)
+        page.write_text(code.replace('n("catalog-registrations/stated/registered")', 'n("catalog-registrations/stated/unregistered" as never)'), encoding="utf-8")
+        code, said = self.copy.node(*BUILD)
+        self.assertNotEqual(code, 0, said)
+        self.assertIn("There is no number “catalog-registrations/stated/unregistered”", said)
+        self.assertIn("stopped at “pages”", said)
+        self.assertFalse(self.page.exists(), "half of the pages are there")
+
 
 class Commit(unittest.TestCase):
     def setUp(self):
