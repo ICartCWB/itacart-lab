@@ -1,0 +1,67 @@
+---
+/** GeometryBlob and TreeBlob: how the canonical sequence of cells is written in bits, and the tree that comes from it. */
+import PartPage from "../../components/PartPage.astro";
+import example from "../../generated/example/geometryblob.json";
+import commitment from "../../generated/example/geometryblob-commitment.json";
+import index from "../../generated/example/geometryblob-index.json";
+import Explain from "../../kit/Explain.astro";
+import Explore from "../../kit/Explore.astro";
+import ExploreList from "../../kit/ExploreList.astro";
+import { Badge, Term } from "../../kit/pieces";
+import Requirements from "../../kit/Requirements";
+import { answered } from "../../kit/requirement-list";
+import { words } from "../../site/format";
+import type { Lang, Page, Part } from "../../site/pages";
+import { LIBRARY, LINKS } from "../../site/text";
+import Commitment from "./Commitment";
+import { size } from "./data";
+import { HeaderBytes, HeaderTable } from "./Header";
+import Index from "./Index";
+import Ring from "./Ring";
+import Rings from "./Rings";
+
+interface Props {
+  lang: Lang;
+  part: Part;
+  page: Page;
+}
+const { lang, part, page } = Astro.props;
+const w = words(lang);
+const library = `itacart ${LIBRARY.version}`;
+const { bytes, hex } = example;
+const header = hex.length / 2;
+---
+<PartPage lang={lang} part={part} page={page}>
+  <p class="il-lede" slot="lede">{w("The ", "O ")}<Term id="geometryBlob" lang={lang}>GeometryBlob</Term>{w(
+    ` writes the sequence in bits: a ${header}-byte header, the structure of the ring, and each vertex as the levels it does not share with the one before.`,
+    ` escreve a sequência em bits: um cabeçalho de ${header} bytes, a estrutura do anel e cada vértice como os níveis que ele não tem em comum com o anterior.`,
+  )}</p>
+  <Fragment slot="meta">
+    <Badge kind="example">{w("Illustrative example", "Exemplo ilustrativo")} · {library}</Badge>
+    <Requirements client:load lang={lang} requirements={answered(page, lang)} />
+  </Fragment>
+
+  <Ring client:load lang={lang} title={page.title[lang]} size={size} />
+
+  <ExploreList lang={lang}>
+    <Explore lang={lang} id="set" columns title={w("A set, not a sequence", "Um conjunto, não uma sequência")} about={w("The TreeBlob keeps the cells, not their order.", "O TreeBlob guarda as células, não a ordem.")}>
+      <Rings client:visible lang={lang} />
+    </Explore>
+    <Explore lang={lang} id="commitment" title={w(`The ${commitment.bytes}-byte commitment`, `O compromisso de ${commitment.bytes} bytes`)} about={w("Three bytes and a hash of the sorted cells.", "Três bytes e um hash das células ordenadas.")}>
+      <Commitment client:visible lang={lang} />
+    </Explore>
+    <Explore lang={lang} id="index" title={w("From the paper’s string to bytes", "Da string do artigo aos bytes")} about={w(`${index.characters} characters for a set; ${bytes} bytes for the ring.`, `${index.characters} caracteres para um conjunto; ${bytes} bytes para o anel.`)}>
+      <Index client:visible lang={lang} />
+    </Explore>
+  </ExploreList>
+
+  <Explain lang={lang} items={[
+    ["read", w("How to read", "Como ler"), w(`The bar shows the ${bytes} bytes by section, to scale. The table shows the codes of the seven vertices, one row per vertex and one column per level: a filled code is written, an outlined one repeats the vertex above and is not written. Choosing a vertex outlines its row in orange, dashes the row it shares with, and zooms it in below, field by field, with its code and its bits, to scale. Vertices follow the canonical order of Cells as vertices, from V2.`, `A barra mostra os ${bytes} bytes por seção, em escala. A tabela mostra os códigos dos sete vértices, uma linha por vértice e uma coluna por nível: um código preenchido é escrito; um contornado repete o vértice de cima e não é escrito. Escolher um vértice contorna a sua linha em laranja, traceja a linha com que ele compartilha e o amplia embaixo, campo a campo, com o seu código e os seus bits, em escala. Os vértices seguem a ordem canônica de Células como vértices, a partir do V2.`), w("Sections, fields and levels", "Seções, campos e níveis")],
+    ["header", w("Header", "Cabeçalho"), "", w("What the blob declares", "O que o blob declara")],
+    ["integers", w("Why", "Por quê"), w("The blob holds only integers: quadrant, column, row and refinement codes, with the profile in the header. Writing and reading it involve no floating point, so the same cells give the same bytes everywhere (Results › Binary representation).", "O blob guarda só inteiros: quadrante, coluna, linha e códigos de refinamento, com o perfil no cabeçalho. Escrevê-lo e lê-lo não envolve ponto flutuante, então as mesmas células dão os mesmos bytes em qualquer lugar (Resultados › Representação binária)."), w("Integers on every platform", "Inteiros em qualquer plataforma")],
+    ["scope", w("Scope", "Escopo"), w("The shared prefix makes the blob compact; the grid does not. Integer coordinates written as differences reach the same order of size, as the Results show. The grid gives the unit of area and the hierarchy.", "O prefixo compartilhado torna o blob compacto; a grade, não. Coordenadas inteiras escritas como diferenças chegam à mesma ordem de tamanho, como mostram os Resultados. A grade dá a unidade de área e a hierarquia."), w("Compactness is the compression’s", "A compacidade é da compressão")],
+  ]}>
+    <Fragment slot="header"><HeaderTable lang={lang} /><HeaderBytes lang={lang} /></Fragment>
+  </Explain>
+  <p class="il-note"><b>{w("Sources.", "Fontes.")}</b> {w(`Example: Central Park Zoo, vertex cells from Silva, Dietzsch and Shiguemori (2025), Fig. 7b, CC BY 4.0; geometry © OpenStreetMap contributors (ODbL); coordinates from Silva, Shiguemori and Dietzsch (2025), Fig. 8; values computed with ${library}. Blob, TreeBlob and commitment computed at build. Code, API and installation: `, `Exemplo: Zoológico do Central Park, células dos vértices de Silva, Dietzsch e Shiguemori (2025), Fig. 7b, CC BY 4.0; geometria © OpenStreetMap contributors (ODbL); coordenadas de Silva, Shiguemori e Dietzsch (2025), Fig. 8; valores calculados com a ${library}. Blob, TreeBlob e compromisso calculados na construção do site. Código, API e instalação: `)}<a href={LINKS.documentation}>{w("itacart documentation", "documentação da itacart")}</a>.</p>
+</PartPage>

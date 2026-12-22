@@ -10,13 +10,15 @@ interface Props {
   title: string;
   about: string;
   lang: Lang;
+  /** The demonstration has columns of its own, such as a drawing beside its controls. */
+  columns?: boolean;
 }
-const { id, title, about, lang } = Astro.props;
+const { id, title, about, lang, columns } = Astro.props;
 const w = words(lang);
 ---
 <div class="ex-more" id={`m-${id}`} data-fold={id}>
   <div role="heading" aria-level="3">
     <button class="ex-more-head" type="button" aria-expanded="false" aria-controls={`m-${id}-body`}><span class="kind">{w("Explore", "Explorar")}</span><span class="tx"><span class="t">{title}</span><span class="d">{about}</span></span><Icon name="down" size={20} class="chev" /></button>
   </div>
-  <div class="ex-more-body" id={`m-${id}-body`} hidden><div class="ex-mini"><div class="side" style="grid-column:1/-1"><slot /></div></div></div>
+  <div class="ex-more-body" id={`m-${id}-body`} hidden>{columns ? <slot /> : <div class="ex-mini"><div class="side" style="grid-column:1/-1"><slot /></div></div>}</div>
 </div>

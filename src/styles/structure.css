@@ -207,3 +207,78 @@
 @media (max-width: 1080px) {
   .pg .rs-term .tip { max-width: none; }
 }
+
+/* The home on the computer: the rules of the Design System for a wide frame, for a window of the same width. */
+@media (min-width: 1081px) {
+  .pg .st-h1 { font-size: 46px; line-height: 50px; letter-spacing: -1px; margin-bottom: 18px; max-width: 13ch; }
+  .pg .st-lede { font-size: 19px; line-height: 30px; }
+  .pg .il-step-acts { margin-top: 24px; }
+  .pg .zs-vis { --map-x: 84px; --map-y: 40px; --map-size: 480px; --th-x: 20px; --th-y: 20px; --th-s: 0.3; --pan-top: 536px; --pan-l: 44px; --pan-r: 72px; --sc-top: 184px; --sc-l: 44px; --sc-r: 76px; --sc-b: 64px; }
+  .pg .zs-svg text { font-size: 15px; }
+  .pg .zs-svg .zs-name { font-size: 17px; }
+  .pg .zs-cap { font-size: 12px; }
+  .pg .zs-coords { font-size: 14px; line-height: 22px; column-gap: 28px; }
+  .pg .zs-spell { gap: 10px; }
+  .pg .zs-spell .l { font-size: 13px; line-height: 18px; }
+  .pg .zs-spell code, .pg .zs-spell .h { font-size: 13px; line-height: 20px; }
+  .pg .zs-levels span { font-size: 12px; }
+  .pg .zs-here { font-size: 13px; }
+  .pg .zs-ladder li { grid-template-columns: 52px 72px 40px minmax(0, 1fr); font-size: 14px; line-height: 26px; }
+  .pg .zs-ladder li svg { width: 52px; height: 26px; }
+  .pg .zs-ladder .lv { font-size: 12px; }
+  .pg .zs-id13 { font-size: 14px; line-height: 22px; }
+  .pg .zs-shared { font-size: 16px; line-height: 24px; }
+  .pg .zs-ids { font-size: 14px; line-height: 24px; }
+  .pg .zs-row { height: 46px; margin-bottom: 14px; }
+  .pg .zs-chip { width: 52px; height: 40px; font-size: 14px; transform: translateX(calc(var(--i) * 60px)); }
+  .pg .zs.s6 .zs-chip, .zs.zs.s6 .zs-chip { transform: translateX(calc(var(--c) * 60px)); }
+  .pg .zs-same { font-size: 15px; line-height: 22px; }
+  .pg .zs-bytes { grid-template-columns: repeat(7, 54px); gap: 6px; }
+  .pg .zs-bytes li { height: 36px; font-size: 13px; }
+  .pg .zs-key { font-size: 13px; line-height: 20px; }
+  .pg .zs-blk { width: 92px; height: 92px; font-size: 13px; }
+  .pg .zs-link { width: 26px; }
+  .pg .zs-hash { font-size: 14px; line-height: 22px; }
+  .pg .op-slot { inset: 40px 80px 72px 40px; }
+  .pg .op-state b { font-size: 96px; }
+  .pg .op-state span { font-size: 14px; line-height: 22px; }
+  .pg .op-pages { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+
+}
+/* The space under two titles of the home changes with the width. */
+#rules-title { margin-bottom: 28px; }
+#res-title { margin-bottom: 24px; }
+@media (max-width: 1080px) {
+  .pg #rules-title { margin-bottom: 24px; }
+  .pg #res-title { margin-bottom: 20px; }
+}
+/* The still figure of a step of the home, on paper and without scripts: the map and the panel of the step. */
+.st-still .zs-box { position: relative; height: 440px; border-radius: var(--radius-lg); background: var(--map); color: var(--map-text); overflow: hidden; print-color-adjust: exact; }
+@media (min-width: 1081px) { .pg .st-still .zs-box { height: 800px; } }
+/* The map of the home gets smaller in a window lower than the one of the frame, so that the panels keep their room above the badge: the frame
+   has 440 px of figure on the phone, where the story gives 52svh, and 804 px on the computer. From step 4 on, the panel starts under the map,
+   which is then small in a corner, and not at a fixed height. Where the figure is as tall as in the frame, every value is the one of the frame.
+   The cq units are those of the figure. */
+.zs-vis { --map-size: min(240px, 100cqh - 198px); --map-x: calc((100cqw - var(--map-size)) / 2); --pan-top: calc(var(--map-y) + var(--map-size) + 10px);
+  --sc-top: calc(var(--th-y) + var(--map-size) * var(--th-s) + 13.6px); }
+@media (min-width: 1081px) {
+  .pg .zs-vis { --map-size: min(480px, 100cqh - 320px); --map-x: 84px; --pan-top: calc(var(--map-y) + var(--map-size) + 16px);
+    --sc-top: calc(var(--th-y) + var(--map-size) * var(--th-s) + 20px); }
+}
+@media (max-width: 1080px) {
+  .st-still .zs-box { margin: 0 -16px; border-radius: 0; }
+  /* The 49 bytes fit beside the dots of the steps in a window narrower than the frame, and in a lower one their rows get shorter. */
+  .zs-bytes { grid-template-columns: repeat(7, minmax(0, 36px)); }
+  @container figure (max-height: 379px) { .zs-bytes { gap: 3px; } .zs-bytes li { height: 20px; } }
+}
+/* Narrower than the frame, each coordinate of step 1 takes two lines, and the panels need more room under the map, above the badge. */
+@media (max-width: 389px) { .zs-vis { --map-size: min(240px, 100cqh - 240px); } }
+/* The box of a vertex has the width of the frame, 320 px on the computer and 216 px on the phone, and keeps it when the map gets smaller in a
+   lower window: narrower, it would get taller than the room under the point. The other boxes of a story are wider. */
+.il-story .zs-map > .il-hs-pop { width: min(320px, max(216px, 100% - 24px)); }
+/* At step 3 the lattice of the map runs under the panel of the levels: its words have the color of the map behind them, as the names of a
+   map have, which cuts the lines that pass under them. */
+.zs-p3 :is(.zs-cap, .zs-here) { align-self: flex-start; background: var(--map); box-shadow: 0 0 0 3px var(--map); }
+.zs-p3 .zs-levels span { background: var(--map); box-shadow: 0 0 0 2px var(--map); }
+/* So has the length of the scale bar, which the lattice crosses from step 3 on. */
+.zs-svg .zs-scale text { paint-order: stroke; stroke: var(--map); stroke-width: 6px; stroke-linejoin: round; }

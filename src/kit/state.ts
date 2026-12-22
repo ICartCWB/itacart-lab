@@ -21,9 +21,14 @@ if (inBrowser) {
 
 export const read = (name: string): string | null => view.get(name);
 
+let wroteAt = Number.NEGATIVE_INFINITY;
+/** When the reader last changed a choice. The choices of a link are read, not written: a figure that moves with the reader stays still for them. */
+export const writtenAt = (): number => wroteAt;
+
 /** A choice that goes back to its first value leaves the address. */
 export function write(name: string, choice: string | null): void {
   if (view.get(name) === choice) return;
+  wroteAt = performance.now();
   if (choice === null) view.delete(name);
   else view.set(name, choice);
   const query = view.toString();
@@ -53,6 +58,13 @@ export function useText(name: string): [string | null, (text: string | null) => 
     return follow(update);
   }, []);
   return [text, (next) => write(name, next)];
+}
+
+/** A whole number between two ends, such as the one of a slider. What is not one of them counts as no choice. */
+export function useWhole(name: string, low: number, high: number, first: number): [number, (value: number) => void] {
+  const [text, write] = useText(name);
+  const read = text !== null && /^\d{1,6}$/.test(text) ? Number(text) : first;
+  return [read >= low && read <= high ? read : first, (value) => write(value === first ? null : String(value))];
 }
 
 /** One option of a few. What the address says and the page does not have counts as no choice. */

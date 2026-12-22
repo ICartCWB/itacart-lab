@@ -2,3 +2,32 @@
 @media (max-width: 1080px) {
   .pg .il-facts.ex-facts4 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+
+/* The figures that zoom: how long a step of the zoom takes, and how it eases, when it starts and when the reader changes its way during it.
+   A zoom of ten times needs more time than a panel that opens, and starts slowly, so that the eye follows it. The script reads them here, so
+   that whatever stops the transitions, as the reduced motion of the reader, stops the zoom too. Nothing in the drawing changes them. */
+.il-stage .ex-map > svg.m-svg {
+  transition: opacity calc(var(--motion-slow) * 1.5) cubic-bezier(0.45, 0, 0.25, 1), transform calc(var(--motion-slow) * 1.5) var(--motion-ease);
+}
+
+/* The vertices of the polygon, which a figure shows when it flies over the map from one vertex to another. */
+.ex-ground .ex-node { fill: var(--map-steel); stroke: var(--map); stroke-width: 1.5; }
+/* Its names and the one of the scale bar stay legible when an edge of the polygon passes under them. */
+.ex-ruler text, .ex-ground text { paint-order: stroke; stroke: var(--map); stroke-width: 4px; stroke-linejoin: round; }
+
+/* The polygon in the note of a figure, as a line of its dashes. */
+.vis .ex-note .ks { display:inline-block;width:16px;margin:0 5px 0 0;border-top:1.5px dashed var(--map-steel);vertical-align:middle }
+
+/* A chart of a section, with points that the reader chooses, as wide as the chart of the frame. */
+.il-chart .rs-fig { max-width:none }
+/* With only the hash on chain, the note of the figure of page 07 opens the meters, in their column, so that it does not cover the title of the
+   first one; the thumbnail of the polygon and the button of the figure stay beside it. */
+.vis .ex-meters > .ex-note { position: static; align-self: flex-start; max-width: calc(100% - 96px); margin: -6px 0 -4px; }
+/* A number of the panel that is longer than a third of it, as the gas of 1,000 vertices in GeoJSON on the phone, widens its column instead of
+   going out of its box. Where every number fits, the three columns stay equal, as in the frame. A list of five, on page 06, keeps its two. */
+.pg .il-stage .panel > .il-facts:not(.ex-facts4) { grid-template-columns: repeat(3, minmax(min-content, 1fr)); }
+/* The facts of the long edges of page 06 have numbers of up to eleven digits: two in a row where the column is narrow, as the facts with long
+   names, and beside the figure the column of a longer number widens. */
+@media (min-width: 1301px) { .pg .side .il-facts.st-two:not(.ex-facts4) { grid-template-columns: repeat(3, minmax(min-content, 1fr)); } }
+/* The labels of the drawing of the long edges have the color of the map around their letters, as the names of a map: the chords cross them. */
+.ae-par ~ text.m-lbl { paint-order: stroke; stroke: var(--map); stroke-width: 4px; stroke-linejoin: round; }

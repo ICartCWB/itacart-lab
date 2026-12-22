@@ -1,4 +1,5 @@
-"""The pages of the site: 24 in each language, each one with its pair, its navigation and its credits. The numbers come from the tables."""
+"""The pages of the site: 24 in each language, each one with its pair, its navigation and its credits. The numbers come from the tables, and
+those of the illustrative example, from its generator."""
 import json
 import re
 import unittest
@@ -34,10 +35,26 @@ PAIRS = {
     "/data": "/pt/dados",
 }
 
-# The pages that already have their content, by the address in English, and the numbers on each one that no table has as they are written there:
+# The pages, by the address in English, and the numbers on each one that no table has as they are written there:
 # names of things, values of the axes and of the formulas, and table numbers in another unit or without their power of ten, such as 20,800,558 of
-# gas as 20.8 M, and 3.85e-01 as 0.385.
+# gas as 20.8 M, and 3.85e-01 as 0.385. In Why and Proposal, also the values of the standards and the figures of the papers.
 READY = {
+    "/why/spatial-references": "0 0.01 0.44 0.895 0.93 01 6 7 8 9 13 15 18 21 25 30 32 35 77 83 84 2000 2011 2025 4326 7946 19111 19112 19157 19170 32618",
+    "/why/inside-a-cell": "02 13 2025 77",
+    "/why/quantization": "03 0.0 0.5 0.50 1.0 40 41 60 80 85 2025 7946 17047 19157",
+    "/why/cell-indexed-geometries": "04 25 64 84 2025",
+    "/why/geometric-equivalence": "128 256 2011 2016 2025 7946",
+    "/why/implicit-choices": "4 6 7 8 06 18 84 2013 2025",
+    "/why/ledger-limits": "07 24 170 176 256 2016 2022 2025 2026",
+    "/proposal/grid": "0 01 14 45 77 84 135 180 1000 2004 2007 2009 2025",
+    "/proposal/canonicalization": "02 12 13 27 45 84 2000 2025 4326 4674 7946",
+    "/proposal/registry": "4 13 170 176 256 721 2025",
+    "/proposal/vertical": "05 128 256",
+    "/proposal/geometryblob": "03 24 256 377 443863 1.97 2.184 2025 8.89",
+    "/proposal": "2025",
+    "/why": "176 256 0.50 3.00 2025 17047",
+    "/": "",
+    "/about": "2025",
     "/results": "20.8 24,576 30.0 4,000 40.2",
     "/results/grid": "0.05 0.385 160 35",
     "/results/library": "0.010 19170",
@@ -54,7 +71,18 @@ IMAGES = {"/results/grid": ["reach-of-the-cell"]}
 
 NUMBER = re.compile(r"\d[\d.,]*\d|\d")
 # Dates, versions and addresses of documents are written in the same way in the two languages, and are not results.
-FIXED = re.compile(r"\d{4}-\d\d-\d\d|(?<![\d.])\d{1,2}\.\d{1,2}\.\d{1,2}(?!\d|\.\d)|\b10\.\d{4,5}/[\w./-]+|Python \d\.\d+|CC BY 4\.0")
+FIXED = re.compile(r"\d{4}-\d\d-\d\d|(?<![\d.])\d{1,2}\.\d{1,2}\.\d{1,2}(?!\d|\.\d)|\b10\.\d{4,5}/[\w./-]+|(?:Python|GeographicLib) \d\.\d+|CC BY 4\.0|Open Font License 1\.1|ODbL 1\.0")
+
+
+def texts(value):
+    """The texts of a file of the example, and its whole numbers that have a name. What only places the marks of a drawing is not there."""
+    if isinstance(value, dict):
+        yield from (str(part) for part in value.values() if type(part) is int)
+    if isinstance(value, (dict, list)):
+        for part in value.values() if isinstance(value, dict) else value:
+            yield from texts(part)
+    elif isinstance(value, str) and not value.startswith("M"):
+        yield value
 
 
 def swapped(text):
@@ -100,15 +128,22 @@ class Pages(unittest.TestCase):
         cls.dist = cls.copy.root / "dist"
         cls.pages = {address: Reader(cls.file(address).read_text(encoding="utf-8")) for pair in PAIRS.items() for address in pair}
 
-        cls.ready = [address for english in READY for address in (english, PAIRS[english])]
-        cls.tables = {found for value in json.loads((cls.copy.root / "src/generated/numbers.json").read_text(encoding="utf-8")).values() for found in NUMBER.findall(value)}
+        cls.ready = [address for english in PAIRS for address in (english, PAIRS[english])]
+        generated = cls.copy.root / "src" / "generated"
+        cls.tables = {found for value in json.loads((generated / "numbers.json").read_text(encoding="utf-8")).values() for found in NUMBER.findall(value)}
+        # The numbers of the example, page by page: a page of Results reads none of them.
+        cls.example = {}
+        for file in (generated / "example").glob("*.json"):
+            page = cls.example.setdefault(file.stem.split("-")[0], set())
+            page |= {found for text in texts(json.loads(file.read_text(encoding="utf-8"))) for found in NUMBER.findall(text)}
 
     @classmethod
     def numbers(cls, address):
-        """The numbers that a reader sees, one by one."""
-        texts = [FIXED.sub("", text) for tags, text in cls.pages[address].pieces if "main" in tags and tags[-1] not in ("script", "style")]
-        found = Counter(number for text in texts for number in NUMBER.findall(text))
-        return Counter({swapped(number): times for number, times in found.items()}) if address.startswith("/pt") else found
+        """The numbers that a reader sees, one by one, but for those of the pages in the lists that lead to them."""
+        said = [(FIXED.sub("", text), "pre" in tags or "code" in tags) for tags, text in cls.pages[address].pieces if "main" in tags and "nav" not in tags and tags[-1] not in ("script", "style")]
+        # Code, as the spelling of a geometry, is written in the same way in the two languages.
+        found = Counter(number if code or not address.startswith("/pt") else swapped(number) for text, code in said for number in NUMBER.findall(text))
+        return found
 
     @classmethod
     def file(cls, address):
@@ -144,8 +179,9 @@ class Pages(unittest.TestCase):
                 self.assertEqual(len(page.all("h1")), 1)
                 titles.add((page.all("html")[0][0]["lang"], page.all("title")[0][1]))
                 self.assertEqual(page.all("meta", name="robots")[0][0]["content"], "noindex")
-                self.assertEqual(page.all("a", href="https://github.com/ICartCWB")[0][1], "Israel Nunes")
-                self.assertEqual(len(page.all("div", role="note")), 0 if address in self.ready else 1, "the mark of a page under construction")
+                # The credit of the author, in the footer; the page About has his profile before it.
+                self.assertIn("Israel Nunes", [text for _, text in page.all("a", href="https://github.com/ICartCWB")])
+                self.assertEqual(len(page.all("div", role="note")), 0, "a page says that it is not finished")
                 images = IMAGES.get(next(english for english, portuguese in PAIRS.items() if address in (english, portuguese)), [])
                 self.assertEqual([a["src"].split("/")[-1].split(".")[0] for a, _ in page.all("img")], images, "no other image, and no logo of an institution")
         self.assertEqual(len(titles), len(self.pages), "two pages of a language with the same title")
@@ -155,7 +191,7 @@ class Pages(unittest.TestCase):
             here = [a["href"] for a, _ in page.all("a") if a.get("aria-current") == "page"]
             part = next((p for p in ("/why", "/proposal", "/results", "/pt/por-que", "/pt/proposta", "/pt/resultados") if (address + "/").startswith(p + "/")), None)
             expected = [] if address in ("/", "/pt") else [part] * 2 + [address] * 2 if part else [address] * 2
-            if address in ("/results", "/pt/resultados"):
+            if address in ("/results", "/pt/resultados", "/why", "/pt/por-que", "/proposal", "/pt/proposta"):
                 expected = [part] * 2  # an opening has the pages of the part in its text, and not in a list beside it
             self.assertEqual(here, expected, address)
 
@@ -165,29 +201,40 @@ class Pages(unittest.TestCase):
                                          "/pt/resultados/registro-on-chain": ("/pt/dados", "Dados →Dados e citação"), "/results/grid": ("/results/library", "02 →Reference implementation")}.items():
             self.assertEqual([(a["href"], text) for a, text in self.pages[address].all("a", class_="next")], [(target, words)], address)
 
-    def test_a_page_under_construction_has_no_number(self):
-        for address, page in self.pages.items():
-            if address not in self.ready:
-                self.assertNotRegex(" ".join(page.text.values()), r"\d%|\bgas\b|\bppm\b", address)
+    def test_every_page_has_its_content(self):
+        self.assertEqual(set(READY), set(PAIRS))
 
     def test_every_number_of_a_page_is_in_a_table(self):
         for address in self.ready:
-            others = READY[address] if address in READY else READY[next(english for english, portuguese in PAIRS.items() if portuguese == address)]
-            self.assertEqual({number for number in self.numbers(address) if number not in self.tables}, set(others.split()), address)
+            english = address if address in READY else next(english for english, portuguese in PAIRS.items() if portuguese == address)
+            # A page of the example knows its own numbers and the ones of the map of the polygon, which all of them may draw. The opening of a part
+            # tells the story of its pages, and knows the numbers of each.
+            if english in ("/why", "/proposal"):
+                known = set().union(*self.example.values())
+            elif english == "/":
+                # The home tells the example of the zoo and reads three numbers of the results.
+                known = self.tables | self.example.get("home", set()) | self.example.get("polygon", set())
+            elif english.startswith(("/why", "/proposal")):
+                known = self.example.get(english.split("/")[-1].split("-")[0], set()) | self.example.get("polygon", set())
+            else:
+                known = self.tables
+            self.assertEqual({number for number in self.numbers(address) if number not in known}, set(READY[english].split()), address)
 
     def test_the_two_languages_have_the_same_numbers(self):
         for english in READY:
             self.assertEqual(self.numbers(english), self.numbers(PAIRS[english]), english)
 
     def test_no_number_of_a_table_is_written_in_the_code(self):
-        written = re.compile(r"(?<![\w.#-])(?:\d{1,3}(?:,\d{3})+|\d{1,3}(?:\.\d{3})+|\d+\.\d+%|\d+,\d+%)(?![\w])")
-        for folder in ("src/results", "src/kit"):
+        # A number in groups of three digits, in either language, or a percentage. A group of thousands never starts at 0: 0.895 m² is a decimal.
+        written = re.compile(r"(?<![\w.#-])(?:[1-9]\d{0,2}(?:,\d{3})+|[1-9]\d{0,2}(?:\.\d{3})+|\d+\.\d+%|\d+,\d+%)(?![\w])")
+        for folder in ("src/results", "src/why", "src/proposal", "src/kit", "src/home", "src/about"):
             for file in (self.copy.root / folder).rglob("*.*"):
                 found = {number.rstrip("%") for number in written.findall(file.read_text(encoding="utf-8"))}
                 self.assertEqual({number for number in found if not {number, swapped(number)} & NAMES}, set(), file.name)
 
     def test_the_scripts_do_not_carry_the_tables(self):
-        long = {number for number in self.tables if len(re.sub(r"\D", "", number)) >= 4} - NAMES
+        # A number of the example that is also in a table, as the 2,500 m² of a cell of level 6, comes with the figure that draws it.
+        long = {number for number in self.tables if len(re.sub(r"\D", "", number)) >= 4} - NAMES - set().union(*self.example.values())
         for script in (self.dist / "_astro").glob("*.js"):
             self.assertEqual({number for number in NUMBER.findall(script.read_text(encoding="utf-8")) if number in long and "," in number}, set(), script.name)
 

@@ -1,0 +1,7 @@
+---
+/** The codes of an odd level, from the first to the last. */
+import example from "../../generated/example/grid.json";
+
+const [first, last] = example.levels[2]!.codes.map((code) => code.replace("(", ""));
+---
+<span data-code>{first}</span>–<span data-code>{last}</span>

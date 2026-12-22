@@ -1,4 +1,4 @@
-"""Generate the data of the pages from the public package.
+"""Generate the data of the pages: the results, from the public package, and the illustrative example, from the library.
 
     python -I datagen/build.py [--package public-data] [--out src/generated] [--no-library]
 
@@ -9,6 +9,7 @@ Writes, in src/generated, which is never committed:
     sets.json             the versions panel: date, manifest and software of every frozen set, and the pages that read it
     reach-map.json        the samples that a touch on the world map reads, in a compact writing
     coverings.json        the marks of the drawing of cost: every covering and every count, by class of polygon
+    example/              what Why and Proposal show of the illustrative example: see the folder example, beside this file
 
 It also asks the library installed in the build, itacart 1.3.0, for a few values of the package, and stops if they differ:
 the site has a single version of the library, and it has to be the one of the results.
@@ -25,7 +26,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from derived import DERIVED  # noqa: E402
 from public_package import Package, PackageError, slug  # noqa: E402
 
-LANGUAGE_FREE_PAGES = ("results", "results/grid", "results/library", "results/other-grids", "results/binary", "results/grid-contribution", "results/on-chain", "data")
+LANGUAGE_FREE_PAGES = ("home", "results", "results/grid", "results/library", "results/other-grids", "results/binary", "results/grid-contribution", "results/on-chain", "data")
 
 
 def resolve(package, number):
@@ -156,7 +157,7 @@ def check_library(package):
 def main():
     for stream in (sys.stdout, sys.stderr):
         stream.reconfigure(encoding="utf-8")  # the console of Windows has another one
-    parser = argparse.ArgumentParser(description="Generate the data of the pages from the public package.")
+    parser = argparse.ArgumentParser(description="Generate the data of the pages: the results and the illustrative example.")
     root = pathlib.Path(__file__).resolve().parent.parent
     parser.add_argument("--package", type=pathlib.Path, default=root / "public-data")
     parser.add_argument("--numbers", type=pathlib.Path, default=root / "datagen" / "numbers.csv")
@@ -177,7 +178,10 @@ def main():
     writer.writerow(["key", "value", "pages", "file", "row", "column", "how"])
     writer.writerows(rows)
     write("number-sources.csv", buffer.getvalue())
-    checked = "" if args.no_library else f"; {check_library(package)} values equal in the library of the build"
+    checked = ""
+    if not args.no_library:
+        import example
+        checked = f"; {check_library(package)} values equal in the library of the build; {example.write(args.out / 'example')} figures of the example"
     print(f"data: {len(values)} numbers from {len({r[3] for r in rows})} files{checked}")
 
 

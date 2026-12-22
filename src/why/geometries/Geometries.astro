@@ -1,0 +1,69 @@
+---
+/** Cell-indexed geometries: the polygon of the zoo as coordinates, as the cells of its vertices and as the cells that cover it. */
+import PartPage from "../../components/PartPage.astro";
+import Documentation from "../../kit/Documentation.astro";
+import Explain from "../../kit/Explain.astro";
+import Explore from "../../kit/Explore.astro";
+import ExploreList from "../../kit/ExploreList.astro";
+import { Badge } from "../../kit/pieces";
+import Requirements from "../../kit/Requirements";
+import { answered } from "../../kit/requirement-list";
+import { words } from "../../site/format";
+import type { Lang, Page, Part } from "../../site/pages";
+import { LIBRARY } from "../../site/text";
+import Count from "./Count";
+import Models from "./Models";
+
+interface Props {
+  lang: Lang;
+  part: Part;
+  page: Page;
+}
+const { lang, part, page } = Astro.props;
+const w = words(lang);
+const library = `itacart ${LIBRARY.version}`;
+const models = [
+  [w("Stores", "Guarda"), w("a sequence of positions", "uma sequência de posições"), w("a sequence of cell identifiers", "uma sequência de identificadores de células"), w("a set of cells", "um conjunto de células")],
+  [w("Finer level costs", "Um nível mais fino custa"), w("more decimals", "mais casas decimais"), w("one code per level", "um código por nível"), w("many more cells", "muito mais células")],
+  [w("Edges", "Arestas"), w("as the software assumes", "como o software supõe"), w("declared with the data", "declaradas com os dados"), w("the cell boundaries", "os limites das células")],
+  [w("Suited to", "Serve para"), w("survey, editing", "levantamento, edição"), w("registries, keys, joins", "registros, chaves, junções"), w("aggregation, overlay", "agregação, sobreposição")],
+];
+---
+<PartPage lang={lang} part={part} page={page}>
+  <p class="il-lede" slot="lede">{w("One polygon, three data models: coordinates, vertex cells and surface coverage.", "Um polígono, três modelos de dados: coordenadas, células dos vértices e cobertura da superfície.")}</p>
+  <Fragment slot="meta">
+    <Badge kind="example">{w("Illustrative example", "Exemplo ilustrativo")} · {library}</Badge>
+    <Requirements client:load lang={lang} requirements={answered(page, lang)} />
+  </Fragment>
+
+  <Models client:load lang={lang} title={page.title[lang]} />
+
+  <ExploreList lang={lang}>
+    <Explore lang={lang} id="count" title={w("Cells per level", "Células por nível")} about={w("Vertex cells against coverage, level by level.", "Células dos vértices contra a cobertura, nível por nível.")}>
+      <Count client:visible lang={lang} />
+    </Explore>
+  </ExploreList>
+
+  <Explain lang={lang} items={[
+    ["data", w("Data", "Dados"), "", w("Three data models", "Três modelos de dados")],
+    ["help", w("Why", "Por quê"), "", w("Where vertex cells help", "Onde as células dos vértices ajudam")],
+    ["limits", w("Why", "Por quê"), "", w("Where they do not", "Onde não ajudam")],
+  ]}>
+    <div class="il-table-wrap" slot="data" tabindex="0">
+      <table class="il-table">
+        <thead><tr><th scope="col"><span class="il-sr">{w("Property", "Propriedade")}</span></th><th scope="col">{w("Coordinates", "Coordenadas")}</th><th scope="col">{w("Vertex cells", "Células dos vértices")}</th><th scope="col">{w("Coverage", "Cobertura")}</th></tr></thead>
+        <tbody>{models.map((row) => <tr>{row.map((cell) => <td>{cell}</td>)}</tr>)}</tbody>
+      </table>
+    </div>
+    <Fragment slot="help">{w(
+      <Fragment><b>Grouping and joining:</b> truncate identifiers to any coarser level to group vertices, without geometry. <b>Declared quantization:</b> the level fixes the cell, its area and its reach. <b>Ordered keys:</b> a level-13 cell is one 64-bit integer that sorts and compares. <b>Comparable units:</b> equal-area cells make counts comparable anywhere.</Fragment>,
+      <Fragment><b>Agrupar e juntar:</b> cortar os identificadores em qualquer nível mais grosso agrupa os vértices, sem geometria. <b>Quantização declarada:</b> o nível fixa a célula, a sua área e o seu alcance. <b>Chaves ordenadas:</b> uma célula de nível 13 é um inteiro de 64 bits que se ordena e se compara. <b>Unidades comparáveis:</b> células de áreas iguais tornam as contagens comparáveis em qualquer lugar.</Fragment>,
+    )}</Fragment>
+    <Fragment slot="limits">{w(
+      <Fragment><b>Accuracy:</b> indexing never improves a survey. <b>Coincident points:</b> the same corner surveyed twice can fall in adjacent cells. <b>Edges:</b> what lies between two vertices follows the edge model, not the cells. <b>Coverage size:</b> filling a surface explodes at fine levels.</Fragment>,
+      <Fragment><b>Acurácia:</b> indexar nunca melhora um levantamento. <b>Pontos coincidentes:</b> o mesmo canto levantado duas vezes pode cair em células adjacentes. <b>Arestas:</b> o que fica entre dois vértices segue o modelo de aresta, não as células. <b>Tamanho da cobertura:</b> preencher uma superfície explode nos níveis finos.</Fragment>,
+    )}</Fragment>
+  </Explain>
+  <p class="il-note"><b>{w("Example.", "Exemplo.")}</b> {w(`Central Park Zoo, New York; geometry © OpenStreetMap contributors (ODbL); vertex cells from Silva, Dietzsch and Shiguemori (2025), Fig. 7b (CC BY 4.0); computed with ${library}. Coordinates: the OpenStreetMap vertices printed in Silva, Shiguemori and Dietzsch (2025), Fig. 8. Areas are geodesic, on WGS 84.`, `Zoológico do Central Park, Nova York; geometria © OpenStreetMap contributors (ODbL); células dos vértices de Silva, Dietzsch e Shiguemori (2025), Fig. 7b (CC BY 4.0); calculado com a ${library}. Coordenadas: os vértices do OpenStreetMap impressos em Silva, Shiguemori e Dietzsch (2025), Fig. 8. As áreas são geodésicas, no WGS 84.`)}</p>
+  <Documentation lang={lang} />
+</PartPage>

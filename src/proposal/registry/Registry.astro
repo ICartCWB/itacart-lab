@@ -1,0 +1,55 @@
+---
+/** Registration: the record of a geometry on the ledger, its identity, where its bytes go and what its tokens stand for. */
+import PartPage from "../../components/PartPage.astro";
+import Explain from "../../kit/Explain.astro";
+import Explore from "../../kit/Explore.astro";
+import ExploreList from "../../kit/ExploreList.astro";
+import { Badge, Term } from "../../kit/pieces";
+import Requirements from "../../kit/Requirements";
+import { answered } from "../../kit/requirement-list";
+import { words } from "../../site/format";
+import type { Lang, Page, Part } from "../../site/pages";
+import { LIBRARY, LINKS } from "../../site/text";
+import Counting from "./Counting";
+import Fractions from "./Fractions";
+import Register from "./Register";
+import Storage from "./Storage";
+
+interface Props {
+  lang: Lang;
+  part: Part;
+  page: Page;
+}
+const { lang, part, page } = Astro.props;
+const w = words(lang);
+const library = `itacart ${LIBRARY.version}`;
+---
+<PartPage lang={lang} part={part} page={page}>
+  <p class="il-lede" slot="lede">{w("The contract keeps the ", "O contrato guarda o ")}<Term id="geometryBlob" lang={lang}>GeometryBlob</Term>{w(" under a record identity made of the geometry, its type and subtype and, when present, its heights; 1 cm² tokens follow from the canonical geometry.", " sob uma identidade de registro feita da geometria, do seu tipo e subtipo e, quando existem, das suas alturas; os tokens de 1 cm² decorrem da geometria canônica.")}</p>
+  <Fragment slot="meta">
+    <Badge kind="example">{w("Illustrative example · not registered", "Exemplo ilustrativo · não registrado")}</Badge>
+    <Requirements client:load lang={lang} requirements={answered(page, lang)} />
+  </Fragment>
+
+  <Register client:load lang={lang} title={page.title[lang]} />
+
+  <ExploreList lang={lang}>
+    <Explore lang={lang} id="storage" columns title={w("Where the bytes go", "Para onde vão os bytes")} about={w("Inline storage, or contract code with SSTORE2.", "O próprio registro, ou código de contrato com SSTORE2.")}>
+      <Storage client:visible lang={lang} />
+    </Explore>
+    <Explore lang={lang} id="tokens" title={w("1 cm² tokens, counted off chain", "Tokens de 1 cm², contados fora da rede")} about={w("Each cell whose test point falls inside is one token.", "Cada célula cujo ponto de teste cai dentro é um token.")}>
+      <Counting client:visible lang={lang} />
+    </Explore>
+    <Explore lang={lang} id="fractions" title={w("Fractionalization", "Fracionamento")} about={w("An ERC-20 in cm², with the record frozen.", "Um ERC-20 em cm², com o registro congelado.")}>
+      <Fractions client:visible lang={lang} />
+    </Explore>
+  </ExploreList>
+
+  <Explain lang={lang} items={[
+    ["identity", w("Identity", "Identidade"), w("The identity is the geometry hash with the type and the subtype and, when there are heights, their hash: keccak256(abi.encode(geometryHash, polygonType, subtypeId[, verticalHash])). The same blob may be a property and a zoning; the same identity is refused.", "A identidade é o hash da geometria com o tipo e o subtipo e, quando há alturas, o hash delas: keccak256(abi.encode(geometryHash, polygonType, subtypeId[, verticalHash])). O mesmo blob pode ser uma propriedade e um zoneamento; a mesma identidade é recusada."), w("One record per identity, not per geometry", "Um registro por identidade, e não por geometria")],
+    ["token", "Token", w("The token represents the on-chain record. Any legal effect depends on land law, not on the token standard.", "O token representa o registro na rede. Qualquer efeito jurídico depende do direito fundiário, e não do padrão do token."), w("What the ERC-721 represents", "O que o ERC-721 representa")],
+    ["counting", w("Counting", "Contagem"), w("Area tokens are counted off chain from the blob with the declared itacart version, in whole numbers, so any party reaches the same number without trusting who registered the property.", "Os tokens de área são contados fora da rede a partir do blob, com a versão declarada da itacart, em números inteiros, e por isso qualquer parte chega ao mesmo número sem precisar confiar em quem registrou a propriedade."), w("Tokens anyone can recompute", "Tokens que qualquer pessoa pode recontar")],
+    ["heights", w("Heights", "Alturas"), w("A VerticalBlob can travel with zoning and infrastructure and then enters the identity: Proposal › Vertical information.", "Um VerticalBlob pode acompanhar zoneamento e infraestrutura, e então entra na identidade: Proposta › Informação vertical."), w("Zoning and infrastructure", "Zoneamento e infraestrutura")],
+  ]} />
+  <p class="il-note"><b>{w("Sources.", "Fontes.")}</b> {w(`Example: Central Park Zoo, vertex cells from Silva, Dietzsch and Shiguemori (2025), Fig. 7b, CC BY 4.0; geometry © OpenStreetMap contributors (ODbL); coordinates from Silva, Shiguemori and Dietzsch (2025), Fig. 8; values computed with ${library}. recordId, storage and token values are computed as an example, without registration on any network; subtypes as in the application. Code, API and installation: `, `Exemplo: Zoológico do Central Park, células dos vértices de Silva, Dietzsch e Shiguemori (2025), Fig. 7b, CC BY 4.0; geometria © OpenStreetMap contributors (ODbL); coordenadas de Silva, Shiguemori e Dietzsch (2025), Fig. 8; valores calculados com a ${library}. Os valores de recordId, gravação e tokens são calculados como exemplo, sem registro em nenhuma rede; subtipos como na aplicação. Código, API e instalação: `)}<a href={LINKS.documentation}>{w("itacart documentation", "documentação da itacart")}</a>.</p>
+</PartPage>

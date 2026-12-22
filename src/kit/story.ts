@@ -31,7 +31,7 @@ export function tell(story: HTMLElement, draw: (step: number) => void): void {
     });
     header.style.setProperty("--p", (step / rail.length).toFixed(3));
     count.textContent = steps[step]!.dataset.count ?? "";
-    name.textContent = steps[step]!.querySelector("h1, h2")!.textContent;
+    name.textContent = steps[step]!.dataset.name ?? steps[step]!.querySelector("h1, h2")!.textContent;
     draw(step);
   };
 
@@ -42,7 +42,10 @@ export function tell(story: HTMLElement, draw: (step: number) => void): void {
     if (step !== at) show(step);
     header.classList.toggle("is-compact", scrollY > 8);
 
-    const place = places[reached(places)]!;
+    // A section after the story is named when it reaches the top of the window, under the header, where its link brings it; a short one
+    // would reach the line of reading of the story too soon, and the address would name the next one.
+    const top = header.getBoundingClientRect().bottom + 32;
+    const place = places.findLast((element) => element.getBoundingClientRect().top <= (element.classList.contains("il-step") ? line : top)) ?? places[0]!;
     const hash = place === steps[0] ? "" : `#${place.id}`;
     if (hash === location.hash) return;
     try {

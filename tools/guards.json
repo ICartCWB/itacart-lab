@@ -138,6 +138,12 @@
     "vertex-fidelity-by-position",
     "area-unit-by-latitude"
   ],
+  "example": {
+    "reason": "Why, Proposal and the home explain with one illustrative example, the Central Park Zoo, in New York, a public place of OpenStreetMap. Its spellings, its cells and its hashes are accepted on the pages only as the generator of the example writes them, and only while they are of the declared vertices",
+    "source": "datagen/example/zoo.csv",
+    "generated": "src/generated/example",
+    "base_cell": "NW(0625/0451"
+  },
   "largest_file_bytes": 5000000,
   "lock_files": [
     "package-lock.json",
@@ -176,6 +182,16 @@
     }
   ],
   "declared_files": {
+    "datagen/example/zoo.csv": {
+      "sha256": "43029f243d54b97b7b15aaed5788ee9c4303ee1d8eca9a9763309452f3f1865a",
+      "source": "© OpenStreetMap contributors (ODbL), as printed in Silva, Shiguemori and Dietzsch (2025), Proceedings of the Brazilian Symposium on GeoInformatics, Fig. 8",
+      "shows": "The seven vertices of the Central Park Zoo, in New York, a public place: the only polygon of the example, and no item of the base"
+    },
+    "datagen/example/land.csv": {
+      "sha256": "f65ee10143a448a84166b086ca68dc7d22476bee46ea1f5ea374ed0e402c570e",
+      "source": "Natural Earth 1:50m land (public domain, by world-atlas 2.0.2), clipped to five windows and simplified to 0.02 degree",
+      "shows": "Coastlines under the maps of Proposal, The ITACaRT grid, which redraw Figs. 5 and 8 of Silva, Dietzsch and Shiguemori (2025) on a base of known license: whole countries and seas, and no item of the base"
+    },
     "src/assets/reach-of-the-cell.png": {
       "sha256": "51d853be1640b205f8392d9aaf0932b422083787d3838e5ec757b9f43bbb1f12",
       "source": "Drawn from the public table cell-reach-map, with the land outline of Natural Earth 1:110m (public domain, by world-atlas 2.0.2)",

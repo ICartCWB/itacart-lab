@@ -1,0 +1,98 @@
+---
+/** About: who made the site, the work that it presents, the paper, the library, the first explainer and the credits. */
+import { Icon } from "../kit/Icon";
+import Layout from "../layouts/Page.astro";
+import { words } from "../site/format";
+import type { Lang, Page } from "../site/pages";
+import { AUTHOR, LIBRARY, LICENSE } from "../site/text";
+
+interface Props {
+  lang: Lang;
+  page: Page;
+}
+const { lang, page } = Astro.props;
+const w = words(lang);
+const paper = [
+  [w("Title", "Título"), "ITACaRT: An Equal-Area Parallelogram Discrete Global Grid System for Terrestrial Cadastral Mapping—Designed for Usability and Blockchain Integration"],
+  [w("Authors", "Autores"), w("Israel Nunes da Silva, Gabriel Dietzsch and Elcio Hideiti Shiguemori", "Israel Nunes da Silva, Gabriel Dietzsch e Elcio Hideiti Shiguemori")],
+] as const;
+const credits = [
+  [w("Text and design", "Texto e design"), AUTHOR.name],
+  [w("Fonts", "Fontes"), "Inter, Space Grotesk, JetBrains Mono (SIL Open Font License 1.1)"],
+  [w("Icons", "Ícones"), "Lucide (ISC)"],
+  [w("Paper figures", "Figuras do artigo"), w("CC BY 4.0, credited where used", "CC BY 4.0, com crédito onde são usadas")],
+] as const;
+const github = AUTHOR.url.replace("https://", "");
+---
+<Layout lang={lang} page={page}>
+  <main class="il-wrap" id="content">
+    <header class="il-pagehead">
+      <p class="il-eyebrow">{page.name[lang]}</p>
+      <h1 class="il-h1">{page.title[lang]}</h1>
+      <p class="il-lede">{w("Who made it, what it accompanies, and where the paper and the library live.", "Quem fez, o que acompanha e onde estão o artigo e a biblioteca.")}</p>
+    </header>
+    <div class="ab-layout">
+      <div class="ab-person">
+        <div class="ab-avatar" aria-hidden="true">IN</div>
+        <h2 class="il-h3" style="margin:0">{AUTHOR.name}</h2>
+        <p style="margin:0;color:var(--ink-2)">{w("Author of this site and of the Beyond Coordinates.", "Autor deste site e do Beyond Coordinates.")}</p>
+        <p style="margin:0"><a href={AUTHOR.url}>{github}</a></p>
+      </div>
+      <div class="ab-main">
+        <section aria-labelledby="a1">
+          <h2 class="il-h2" id="a1">{w("This work", "Este trabalho")}</h2>
+          <p>{w(
+            "The site presents research carried out at the Aeronautics Institute of Technology (ITA), in São José dos Campos, Brazil: a discrete global grid system applied to aeronautical properties, infrastructure and zoning, and the direct registration of their geometries on an immutable ledger.",
+            "O site apresenta uma pesquisa feita no Instituto Tecnológico de Aeronáutica (ITA), em São José dos Campos: um sistema de grade global discreta aplicado a imóveis, infraestruturas e zoneamentos aeronáuticos, e o registro direto das geometrias deles numa rede imutável.",
+          )}</p>
+        </section>
+        <section aria-labelledby="a2">
+          <h2 class="il-h2" id="a2">{w("The paper", "O artigo")}</h2>
+          <dl class="ab-kv">
+            {paper.map(([term, text]) => <Fragment><dt>{term}</dt><dd>{text}</dd></Fragment>)}
+            <dt>{w("Journal", "Revista")}</dt>
+            <dd><i>Revista Brasileira de Cartografia</i>, v. 77, 2025</dd>
+            <dt>DOI</dt>
+            <dd><a href="https://doi.org/10.14393/rbcv77n0a-79281">10.14393/rbcv77n0a-79281</a></dd>
+            <dt>{w("License", "Licença")}</dt>
+            <dd>{w("CC BY 4.0: figures reused here carry this credit", "CC BY 4.0: as figuras reutilizadas aqui levam este crédito")}</dd>
+          </dl>
+        </section>
+        <section aria-labelledby="a3">
+          <h2 class="il-h2" id="a3">{w("The library", "A biblioteca")}</h2>
+          <p>{w(
+            <Fragment><code>itacart</code> is the Python implementation of ITACaRT (BSD 3-Clause). This site computes its examples with <code>itacart=={LIBRARY.version}</code> directly, without reimplementing the library.</Fragment>,
+            <Fragment>A <code>itacart</code> é a implementação em Python do ITACaRT (BSD 3-Clause). Este site calcula seus exemplos diretamente com a <code>itacart=={LIBRARY.version}</code>, sem reimplementar a biblioteca.</Fragment>,
+          )}</p>
+          <p style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+            <a class="il-btn" href="https://itacart.github.io/itacart/">{w("Documentation", "Documentação")}<Icon name="external" size={16} /></a>
+            <a class="il-btn" href="https://pypi.org/project/itacart/">PyPI<Icon name="external" size={16} /></a>
+            <a class="il-btn" href="https://github.com/itacart/itacart">{w("Source code", "Código-fonte")}<Icon name="external" size={16} /></a>
+          </p>
+        </section>
+        <section aria-labelledby="a4">
+          <h2 class="il-h2" id="a4">Beyond Coordinates</h2>
+          <p>{w(
+            <Fragment>The first interactive explainer stays online, unchanged, at <a href="https://beyond-coordinates.vercel.app/">beyond-coordinates.vercel.app</a>. The Why part retells it with a new example, the Central Park Zoo polygon of the paper.</Fragment>,
+            <Fragment>A primeira explicação interativa continua no ar, sem mudanças, em <a href="https://beyond-coordinates.vercel.app/pt">beyond-coordinates.vercel.app</a>. A parte Por quê a reconta com um exemplo novo, o polígono do Central Park Zoo do artigo.</Fragment>,
+          )}</p>
+        </section>
+        <details class="il-disc" data-fold="credits">
+          <summary><span class="kind">{w("Credits", "Créditos")}</span>{w("Credits and licenses", "Créditos e licenças")}<Icon name="down" class="chev" /></summary>
+          <div class="body">
+            <dl class="ab-kv">
+              {credits.map(([term, text]) => <Fragment><dt>{term}</dt><dd>{text}</dd></Fragment>)}
+              <dt>{w("Example geometry", "Geometria do exemplo")}</dt>
+              <dd>Central Park Zoo: © <a href="https://www.openstreetmap.org/copyright">{w("OpenStreetMap contributors", "contribuidores do OpenStreetMap")}</a> (ODbL 1.0)</dd>
+              <dt>{w("Site content", "Conteúdo do site")}</dt>
+              <dd>{w("Texts, figures and data: ", "Textos, figuras e dados: ")}<a href={LICENSE.url} rel="license">{LICENSE.name}</a>{w("; code: MIT", "; código: MIT")}</dd>
+            </dl>
+          </div>
+        </details>
+      </div>
+    </div>
+  </main>
+</Layout>
+<script>
+  import "../kit/fold";
+</script>

@@ -7,15 +7,19 @@ import { glossary } from "./glossary";
 import { Icon } from "./Icon";
 import { opened } from "./state";
 
-/** Where the numbers of a page come from. */
-export function FrozenBadge({ children }: { children: ComponentChildren }) {
+const badges = { result: "lock", example: "info", ref: "book" } as const;
+
+/** Where the numbers of a page come from: a frozen result, an example computed in the build, or values that others published. */
+export function Badge({ kind, children }: { kind: keyof typeof badges; children: ComponentChildren }) {
   return (
-    <span class="il-badge result">
-      <Icon name="lock" size={14} />
+    <span class={`il-badge ${kind}`}>
+      <Icon name={badges[kind]} size={14} />
       {children}
     </span>
   );
 }
+
+export const FrozenBadge = ({ children }: { children: ComponentChildren }) => <Badge kind="result">{children}</Badge>;
 
 const marks = { ok: "M20 6 9 17l-5-5", no: "M18 6 6 18M6 6l12 12", part: "M5 12h14" };
 
@@ -195,3 +199,19 @@ export function FoldedTable({ id, lang, title = words(lang)("Table", "Tabela"), 
 
 /** A number in the writing of the language. */
 export const numberIn = (lang: Lang) => (text: string) => num(text, lang);
+
+/** A table that scrolls sideways takes the focus, so that the keyboard can scroll it; where it fits, as when it stacks on the phone, it does not
+ * stop the keyboard. The page comes with the focus, for a reader without scripts. */
+export function useFocusWhenItScrolls() {
+  const box = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const table = box.current;
+    if (!table) return;
+    const look = () => (table.scrollWidth > table.clientWidth + 1 ? table.setAttribute("tabindex", "0") : table.removeAttribute("tabindex"));
+    look();
+    const watch = new ResizeObserver(look);
+    watch.observe(table);
+    return () => watch.disconnect();
+  }, []);
+  return box;
+}

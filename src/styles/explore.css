@@ -74,6 +74,11 @@
 .wide .st-lede { font-size: 19px; line-height: 30px; }
 .st-src { margin: 12px 0 0; font-size: 12px; line-height: 18px; color: var(--ink-3); }
 .wide .il-step-acts { margin-top: 24px; }
+@media (min-width: 1081px) {
+  .pg .st-h1 { font-size: 46px; line-height: 50px; letter-spacing: -1px; margin-bottom: 18px; max-width: 13ch; }
+  .pg .st-lede { font-size: 19px; line-height: 30px; }
+  .pg .il-step-acts { margin-top: 24px; }
+}
 .zs-vis { --map-x: 75px; --map-y: 30px; --map-size: 240px; --th-x: 12px; --th-y: 12px; --th-s: 0.36; --pan-top: 280px; --pan-l: 16px; --pan-r: 46px; --sc-top: 112px; --sc-l: 16px; --sc-r: 48px; --sc-b: 50px; }
 .wide .zs-vis { --map-x: 84px; --map-y: 40px; --map-size: 480px; --th-x: 20px; --th-y: 20px; --th-s: 0.3; --pan-top: 536px; --pan-l: 44px; --pan-r: 72px; --sc-top: 184px; --sc-l: 44px; --sc-r: 76px; --sc-b: 64px; }
 .zs-map { position: absolute; left: var(--map-x); top: var(--map-y); width: var(--map-size); height: var(--map-size); transform-origin: 0 0; transition: transform var(--motion-slow) var(--motion-ease); }
@@ -206,10 +211,40 @@
 .op-pages .t { font-weight: 600; }
 .op-pages .d { font-size: 14px; line-height: 22px; color: var(--ink-2); }
 .wide .op-pages { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+@media (min-width: 1081px) {
+  .pg .op-pages { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+}
 .op-pager { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
 .ex-mini .vis { position:relative;background:var(--map);border-radius:var(--radius-lg);overflow:hidden }
 .wy-stage { position:absolute;inset:0;container-type:size;display:grid;place-items:center }
 .wy-sq { position:relative;width:min(100cqw,100cqh);height:min(100cqw,100cqh) }
+@media (min-width: 1081px) {
+  /* Beside the steps, in a window lower than the one of the frame, the square leaves the band of the badge free at the bottom, and the same at the top. */
+  .pg .il-story-stage .wy-sq { width:min(100cqw,100cqh - 84px);height:min(100cqw,100cqh - 84px) }
+}
+@media (max-width: 1080px) {
+  /* On the phone the same, with the margins of the frame: in a lower window the figure gets smaller rather than going under the badge. At
+     the height of the frame, 52svh or 438.875 px at 844, the square is the one of the frame, 390 px, and in a lower one the requirements
+     at its foot stay above the badge. */
+  .pg .il-story-stage .wy-sq { width:min(100cqw,100cqh - 48.875px);height:min(100cqw,100cqh - 48.875px) }
+  .pg .il-story-stage .wy-rr { bottom:max(1.5%, 5.8px) }
+}
+/* The map of the requirements is made of words: in a figure lower than the one of the frame it takes the room of the whole stage, between the
+   buttons of the figure and the badge, and it gets denser. The cq units are those of the stage; the percentages, those of the square. */
+@container (max-height: 699px) and (min-width: 500px) {
+  .pg .wy-l6 { left:calc(12px - (100cqw - 100%) / 2); right:calc(52px - (100cqw - 100%) / 2); top:calc(44px - (100cqh - 100%) / 2); bottom:calc(12px - (100cqh - 100%) / 2); padding:0 }
+}
+@container (max-height: 438px) {
+  .pg .wy-l6 { top:calc(6px - (100cqh - 100%) / 2); bottom:calc(6px - (100cqh - 100%) / 2) }
+}
+@container (max-height: 699px) {
+  .pg .wy-l6 .il-rmap { gap:5px }
+  .pg .wy-l6 .il-rmap .hd { font-size:9.5px;line-height:12px }
+  .pg .wy-l6 .il-rmap section { gap:3px 5px }
+  .pg .wy-l6 .il-rmap h3 { padding:3px 7px;font-size:11px;line-height:14px }
+  .pg .wy-l6 .il-rmap section > button { min-height:28px;padding:3px 6px;font-size:10.5px;line-height:13px }
+  .pg .wy-l6 .il-rmap .ghost { min-height:28px }
+}
 .wy-l { position:absolute;inset:0;opacity:0;visibility:hidden;transform:scale(.96);transition:opacity var(--motion-base) var(--motion-ease),transform var(--motion-slow) var(--motion-ease),visibility 0s linear var(--motion-base) }
 .wy-l svg { position:absolute;inset:0;width:100%;height:100% }
 .il-story.wy.at-0 .wy-l0, .il-story.wy.at-1 .wy-l1, .il-story.wy.at-2 .wy-l2, .il-story.wy.at-3 .wy-l3, .il-story.wy.at-4 .wy-l4, .il-story.wy.at-5 .wy-l5, .il-story.wy.at-1 .wy-l0p, .il-story.wy.at-2 .wy-l0p { opacity:1;visibility:visible;transform:none;transition:opacity var(--motion-base) var(--motion-ease),transform var(--motion-slow) var(--motion-ease),visibility 0s }
@@ -339,6 +374,30 @@
 @media (max-width: 1080px) {
   .pg .wy-rr span { width:18px;height:18px;font-size:10px }
 }
+/* The box of a button of the figure opens beside it, to its right. The button is in the square of the figure, which the stage measures: the side
+   of the square is the smaller of the two of the stage, and the square is in its middle. */
+.il-story.wy .il-story-stage { container-type:size }
+.il-story.wy .il-story-stage > .wy-pop { --s:min(100cqw,100cqh); left:calc((100cqw - var(--s)) / 2 + var(--x) * var(--s) + 22px); right:auto; top:calc((100cqh - var(--s)) / 2 + var(--y) * var(--s)); transform:translateY(-50%); width:min(260px, calc(100cqw - (100cqw - var(--s)) / 2 - var(--x) * var(--s) - 34px)) }
+/* A button low in the figure opens its box upward, so that the box stays in the figure. */
+.il-story.wy .il-story-stage > .wy-pop.up { top:auto; bottom:calc(100cqh - (100cqh - var(--s)) / 2 - var(--y) * var(--s) - 30px); transform:none }
+@media (min-width: 1081px) {
+  .il-story.wy .il-story-stage > .wy-pop { --s:min(100cqw,100cqh - 84px) }
+}
+@media (max-width: 1080px) {
+  .il-story.wy .il-story-stage > .wy-pop { --s:min(100cqw,100cqh - 49px) }
+}
+/* The box of a requirement opens over the bottom of the figure beside the steps, and as the other boxes on the phone. */
+.il-story.wy .il-story-stage > .wy-req-pop { top:auto; right:auto; bottom:64px; left:50%; transform:translateX(-50%); width:min(440px, calc(100% - 24px)) }
+@media (max-width: 1080px) {
+  .il-story.wy .il-story-stage > .wy-req-pop { top:64px; bottom:auto; right:58px; left:auto; transform:none; width:min(376px, calc(100% - 68px)) }
+}
+/* At the last step the figure is the map of the requirements, which is no example. */
+.il-story.wy.at-6 .wy-badges > .example { display:none }
+/* The still figure of a step, on paper and without scripts: the layer of its step, and the requirements met up to it. */
+.wy-l.on { opacity:1;visibility:visible;transform:none }
+.wy-rr.on { opacity:1 }
+.wy-rr .lit { background:var(--map-teal);color:#0c1526;box-shadow:none }
+.st-still .wy-box { position:relative;aspect-ratio:1;max-width:560px;border-radius:var(--radius-lg);background:var(--map);color:var(--map-text);overflow:hidden;print-color-adjust:exact }
 .wy-badges { display:flex;flex-wrap:wrap;gap:6px }
 .wy-refb { display:none!important }
 .il-story.wy.at-2 .wy-refb, .il-story.wy.at-5 .wy-refb { display:inline-flex!important }

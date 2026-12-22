@@ -1,0 +1,55 @@
+---
+/** Cells as vertices: from any spelling of a ring to one sequence of cells, and what is declared on the way. */
+import PartPage from "../../components/PartPage.astro";
+import Explain from "../../kit/Explain.astro";
+import Explore from "../../kit/Explore.astro";
+import ExploreList from "../../kit/ExploreList.astro";
+import { Badge, Term } from "../../kit/pieces";
+import Requirements from "../../kit/Requirements";
+import { answered } from "../../kit/requirement-list";
+import { words } from "../../site/format";
+import type { Lang, Page, Part } from "../../site/pages";
+import { LIBRARY, LINKS } from "../../site/text";
+import LongEdges from "./LongEdges";
+import Position from "./Position";
+import Steps from "./Steps";
+import Types from "./Types";
+
+interface Props {
+  lang: Lang;
+  part: Part;
+  page: Page;
+}
+const { lang, part, page } = Astro.props;
+const w = words(lang);
+const library = `itacart ${LIBRARY.version}`;
+---
+<PartPage lang={lang} part={part} page={page}>
+  <p class="il-lede" slot="lede">{w("Ingestion fixes the direction, edges longer than the declared step are densified, each vertex becomes the ", "A ingestão fixa o sentido, as arestas maiores que o passo declarado são densificadas, cada vértice vira a célula de ")}<Term id="level13" lang={lang}>{w("level-13", "nível 13")}</Term>{w(" cell that contains it, and ", " que o contém, e a ")}<Term id="canonicalization" lang={lang}>{w("canonicalization", "canonização")}</Term>{w(" fixes the start: spellings that differ only in start, direction, part order or writer give one sequence.", " fixa o início: grafias que diferem só no início, no sentido, na ordem das partes ou no programa que as escreveu dão uma só sequência.")}</p>
+  <Fragment slot="meta">
+    <Badge kind="example">{w("Illustrative example", "Exemplo ilustrativo")} · {library}</Badge>
+    <Requirements client:load lang={lang} requirements={answered(page, lang)} />
+  </Fragment>
+
+  <Steps client:load lang={lang} title={page.title[lang]} />
+
+  <ExploreList lang={lang}>
+    <Explore lang={lang} id="position" columns title={w("Where the vertex sits", "Onde fica o vértice")} about={w("The anchor names the cell; the centroid is the vertex.", "A âncora nomeia a célula; o centroide é o vértice.")}>
+      <Position client:visible lang={lang} />
+    </Explore>
+    <Explore lang={lang} id="edges" columns title={w("Long edges, declared", "Arestas longas, declaradas")} about={w("Densify along the geodesic, then declare it.", "Densificar ao longo da geodésica e declarar isso.")}>
+      <LongEdges client:visible lang={lang} />
+    </Explore>
+    <Explore lang={lang} id="types" title={w("Points, lines, rings and parts", "Pontos, linhas, anéis e partes")} about={w("What is fixed for each geometry type, and what is not.", "O que é fixado em cada tipo de geometria, e o que não é.")}>
+      <Types client:visible lang={lang} />
+    </Explore>
+  </ExploreList>
+
+  <Explain lang={lang} items={[
+    ["read", w("How to read", "Como ler"), w("Follow the six steps from the ring as it was written: they show what ingestion, densification and canonicalization do to it; the chips are the vertices in the order of the current step, and at the last step the order the GeometryBlob stores. Then change how the ring is written, where it starts, which way it turns and how many decimals it keeps, and step through again.", "Siga as seis etapas a partir do anel como foi escrito: elas mostram o que a ingestão, a densificação e a canonização fazem com ele; as etiquetas são os vértices na ordem da etapa atual e, na última, a ordem que o GeometryBlob guarda. Depois mude como o anel é escrito, onde ele começa, para que lado gira e quantas casas decimais mantém, e percorra as etapas de novo."), w("From a spelling to a sequence", "De uma grafia a uma sequência")],
+    ["why", w("Why", "Por quê"), w("A ledger names data by the hash of its bytes. If the same ring could be stored from any vertex or in either direction, one parcel would have many identities. Canonicalization makes the order part of the definition.", "Uma rede imutável nomeia os dados pelo hash dos seus bytes. Se o mesmo anel pudesse ser gravado a partir de qualquer vértice ou em qualquer sentido, um terreno teria muitas identidades. A canonização torna a ordem parte da definição."), w("One spelling per shape", "Uma grafia por forma")],
+    ["scope", w("Scope", "Escopo"), w("It does not decide whether two different lists of vertices describe the same region: an extra collinear vertex, another densification step or vertices in other cells give another sequence, and so another identity. The same rules would apply to integer coordinates: the grid does not make the spelling canonical.", "Ela não decide se duas listas diferentes de vértices descrevem a mesma região: um vértice colinear a mais, outro passo de densificação ou vértices em outras células dão outra sequência e, assim, outra identidade. As mesmas regras valeriam para coordenadas inteiras: não é a grade que torna a grafia canônica."), w("What canonicalization does not do", "O que a canonização não faz")],
+    ["uncertainty", w("Uncertainty", "Incerteza"), w("Moving a vertex to the centroid of its level-13 cell is a representation uncertainty of the order of a centimeter. The cell has 1 cm² of area; how far it reaches depends on its shape (Why › Quantization and uncertainty). It is not the accuracy of the survey.", "Levar um vértice ao centroide da sua célula de nível 13 é uma incerteza de representação da ordem de um centímetro. A célula tem 1 cm² de área; o seu alcance depende da forma (Por quê › Quantização e incerteza). Não é a acurácia do levantamento."), w("A representation of centimeter order", "Uma representação da ordem do centímetro")],
+  ]} />
+  <p class="il-note"><b>{w("Sources.", "Fontes.")}</b> {w(`Example: Central Park Zoo, vertex cells from Silva, Dietzsch and Shiguemori (2025), Fig. 7b, CC BY 4.0; geometry © OpenStreetMap contributors (ODbL); coordinates from Silva, Shiguemori and Dietzsch (2025), Fig. 8; values computed with ${library}. The six decimals case rounds them half to even. Code, API and installation: `, `Exemplo: Zoológico do Central Park, células dos vértices de Silva, Dietzsch e Shiguemori (2025), Fig. 7b, CC BY 4.0; geometria © OpenStreetMap contributors (ODbL); coordenadas de Silva, Shiguemori e Dietzsch (2025), Fig. 8; valores calculados com a ${library}. O caso de seis casas decimais as arredonda para o par mais próximo. Código, API e instalação: `)}<a href={LINKS.documentation}>{w("itacart documentation", "documentação da itacart")}</a>.</p>
+</PartPage>

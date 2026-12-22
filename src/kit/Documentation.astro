@@ -1,0 +1,12 @@
+---
+/** The way to the documentation of the library, at the end of a page that shows what it computes. */
+import { words } from "../site/format";
+import type { Lang } from "../site/pages";
+import { LINKS } from "../site/text";
+import { Icon } from "./Icon";
+
+interface Props {
+  lang: Lang;
+}
+---
+<p><a class="ex-doc" href={LINKS.documentation}><Icon name="external" size={16} />{words(Astro.props.lang)("Code, API and installation: itacart documentation", "Código, API e instalação: documentação da itacart")}</a></p>

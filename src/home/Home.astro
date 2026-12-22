@@ -1,0 +1,139 @@
+---
+/** The home: the story of one polygon, the three parts, the ground rules, three numbers of the results and the resources. */
+import { Icon } from "../kit/Icon";
+import Layout from "../layouts/Page.astro";
+import { network, observed } from "../results/on-chain/data";
+import { num, words } from "../site/format";
+import { n, outOf } from "../site/numbers";
+import { data, href, pagesOf, parts, type Lang, type Page } from "../site/pages";
+import { LIBRARY } from "../site/text";
+import { Story } from "./Story";
+
+interface Props {
+  lang: Lang;
+  page: Page;
+}
+const { lang, page } = Astro.props;
+const w = words(lang);
+const start = w("Start", "Início");
+const [, , results] = parts;
+const about = [
+  w("Why coordinates are not enough on a ledger: spatial reference, record identity and network limits.", "Por que coordenadas não bastam numa rede imutável: referência espacial, identidade do registro e limites da rede."),
+  w("The grid, the canonicalization and the compression of the GeometryBlob, and the registry on a ledger.", "A grade, a canonização e a compressão do GeometryBlob, e o registro numa rede imutável."),
+  w("The experiments, from the frozen results: the grid, the library, other grids, the binary representation and the registry.", "Os experimentos, a partir dos resultados congelados: a grade, a biblioteca, outras grades, a representação binária e o registro."),
+];
+const rules = [
+  [w("Not more precise, better described", "Não mais preciso, mais bem descrito"), w("A cell identifier does not improve the survey. It attaches a declared spatial unit to the vertex: level, area, geometry and hierarchy.", "Um identificador de célula não melhora o levantamento. Ele associa ao vértice uma unidade espacial declarada: nível, área, geometria e hierarquia.")],
+  [w("Identifier plus specification", "Identificador mais especificação"), w("Like coordinates and their reference system, an identifier becomes geometry only with the grid specification.", "Como as coordenadas e seu sistema de referência, um identificador só vira geometria com a especificação da grade.")],
+  [w("Examples are illustrative, results are frozen", "Exemplos ilustram; resultados são congelados"), w(`The explorations compute one example with itacart ${LIBRARY.version}. Every result comes from frozen experiments, with its manifest; restricted items appear only in aggregate.`, `As explorações calculam um exemplo com a itacart ${LIBRARY.version}. Todo resultado vem de experimentos congelados, com o manifesto; itens restritos aparecem só agregados.`)],
+] as const;
+// The three numbers of the results, read in the public package by their keys, with the manifest of their set.
+const ofOut = (text: string) => { const [part, whole] = outOf(text); return w(`${part} of ${whole}`, `${part} de ${whole}`); };
+const short = (manifest: string) => `${manifest.slice(0, 8)}…${manifest.slice(-4)}`;
+const base = w("base at 500 m", "base a 500 m");
+const highlights = [
+  {
+    value: ofOut(n("token-recount-1-3-0/counts-equal-on-the-two-platforms/linux")),
+    key: w("Token counts equal on Linux and Windows, the two platforms tested", "Contagens de tokens iguais no Linux e no Windows, as duas plataformas testadas"),
+    from: `${w(`reproduction with version ${LIBRARY.version}`, `reprodução com a versão ${LIBRARY.version}`)}, ${w("manifest", "manifesto")} ${short(n("reproduction-1-3-0/set/manifest-sha256"))}`,
+  },
+  {
+    value: ofOut(n("block-gas-limits/32000000-fuji/land-parcels-that-fit")),
+    key: w(`Land-parcel records that each fit in one transaction, under the ${observed.name} block gas limit read on Fuji on `, `Registros de terrenos que cabem, cada um, numa transação, sob o limite de gas do bloco de ${observed.name} lido no Fuji em `),
+    on: network.readOn,
+    from: `${base}, ${w("manifest", "manifesto")} ${short(n("base-500m/set/manifest-sha256"))}`,
+  },
+  {
+    value: num(n("size-prediction-error/grid-spacing-calibrated-synthetic/real-data-all/mape"), lang),
+    key: w(`Mean error of the blob size predicted before encoding, on ${n("size-prediction-error/grid-spacing-calibrated-synthetic/real-data-all/n")} real polygons`, `Erro médio do tamanho do blob previsto antes da codificação, em ${n("size-prediction-error/grid-spacing-calibrated-synthetic/real-data-all/n")} polígonos reais`),
+    from: `${base}, ${w("manifest", "manifesto")} ${short(n("base-500m/set/manifest-sha256"))}`,
+  },
+];
+// On the phone, two of the resources say less: the frame of the phone leaves out the address of the paper and of the code.
+const resources = [
+  [w("The paper", "O artigo"), "https://doi.org/10.14393/rbcv77n0a-79281", "Revista Brasileira de Cartografia, 2025", " · doi:10.14393/rbcv77n0a-79281"],
+  [w("Documentation", "Documentação"), "https://itacart.github.io/itacart/", w("The itacart library: specification and API", "A biblioteca itacart: especificação e API"), ""],
+  [w("Python package", "Pacote Python"), "https://pypi.org/project/itacart/", `pip install itacart==${LIBRARY.version}`, ""],
+  [w("Source code", "Código-fonte"), "https://github.com/itacart/itacart", "BSD 3-Clause", "github.com/itacart/itacart · "],
+  ["Beyond Coordinates", w("https://beyond-coordinates.vercel.app/", "https://beyond-coordinates.vercel.app/pt"), w("The first explainer, still online", "A primeira explicação interativa, ainda no ar"), ""],
+  [w("Data and citation", "Dados e citação"), href(data, lang), w("Public package, versions and how to cite", "Pacote público, versões e como citar"), ""],
+] as const;
+---
+<Layout lang={lang} page={page} story start={start} where={w("From coordinates to a ledger", "Das coordenadas à rede imutável")}>
+  <main id="content">
+    <Story lang={lang} start={start} />
+    <section class="il-section" id="after-story" aria-labelledby="parts-title" data-place>
+      <div class="il-wrap">
+        <div class="hp-sec-head">
+          <div>
+            <p class="il-eyebrow">{w("Three parts", "Três partes")}</p>
+            <h2 class="il-h2" id="parts-title">{w("Read in order, or go straight to the results", "Leia em ordem ou vá direto aos resultados")}</h2>
+          </div>
+        </div>
+        <div class="il-grid-3">
+          {parts.map((part, i) => (
+            <a class="il-entry" href={href(part.overview, lang)}>
+              <span class="n">{`0${i + 1}`}</span>
+              <span class="t">{part.name[lang]}</span>
+              <span class="d">{about[i]}</span>
+              <ul>{pagesOf(part).slice(1).map((item) => <li>{item.name[lang]}</li>)}</ul>
+              <span class="go">{w(`Open ${part.name.en}`, `Abrir ${part.name.pt}`)}<Icon name="arrowRight" size={16} /></span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+    <section class="il-section alt" aria-labelledby="rules-title">
+      <div class="il-wrap">
+        <h2 class="il-h2" id="rules-title">{w("Ground rules", "Premissas")}</h2>
+        <div class="hp-rules tips">
+          {rules.map(([title, text], i) => (
+            <div class="hp-rule tip">
+              <h3 class="il-h3">{title}</h3>
+              <button class="il-tipbtn" type="button" aria-label={w(`Explain: ${title}`, `Explicar: ${title}`)} aria-expanded="false" data-box={`rule-${i + 1}`}><Icon name="info" size={14} /></button>
+              <div class="il-pop" role="status" id={`rule-${i + 1}`} hidden><button class="x" type="button" aria-label={w("Close", "Fechar")}><Icon name="close" /></button>{text}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+    <section class="il-section" aria-labelledby="hl-title">
+      <div class="il-wrap">
+        <div class="hp-sec-head">
+          <div>
+            <p class="il-eyebrow">{w("From the results", "Dos resultados")}</p>
+            <h2 class="il-h2" id="hl-title">{w("Three numbers to start with", "Três números para começar")}</h2>
+          </div>
+          <a class="il-btn" href={href(results!.overview, lang)}>{w("All results", "Todos os resultados")}<Icon name="arrowRight" size={16} /></a>
+        </div>
+        <div class="il-grid-3">
+          {highlights.map(({ value, key, on, from }) => (
+            <div class="il-stat">
+              <span class="il-badge result" style="align-self:flex-start">{w("Frozen result", "Resultado congelado")}</span>
+              <span class="v">{value}</span>
+              <span class="k">{key}{on && <span style="white-space:nowrap">{on}</span>}</span>
+              <p class="il-note">{w("Source", "Fonte")}: {from}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+    <section class="il-section alt" aria-labelledby="res-title">
+      <div class="il-wrap">
+        <h2 class="il-h2" id="res-title">{w("Resources", "Recursos")}</h2>
+        <ul class="hp-res">
+          {resources.map(([name, address, said, wide]) => (
+            <li>
+              <a href={address}>{name}{wide ? (
+                <Fragment><span class="only-wide">{wide.endsWith(" · ") ? wide + said : said + wide}</span><span class="only-narrow">{said}</span></Fragment>
+              ) : <span>{said}</span>}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  </main>
+</Layout>
+<script>
+  import "./scroll";
+</script>

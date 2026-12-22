@@ -1,8 +1,12 @@
 """The guards refuse what they have to refuse. Each test breaks one thing in a copy of the repository, and seals the package again."""
+import csv
 import hashlib
+import html
+import json
+import struct
 import unittest
 
-from helpers import ANONYMOUS, WITHHELD, Copy
+from helpers import ANONYMOUS, ROOT, WITHHELD, Copy
 
 ITEMS = "reproduction-1-3-0/count-times.csv"
 SETS = "base-500m/neighbor-code-savings.csv"
@@ -208,6 +212,117 @@ class Guards(unittest.TestCase):
 
     def test_no_page_at_all(self):
         self.refused("integrity", "screens", seal=False)
+
+    # ------------------------------------------------------------ the illustrative example
+
+    PAGE = '<!doctype html><html lang="en"><body><p>{}</p></body></html>'
+    CELL = "N" + "W(0625/0451(1(E1(3)))"
+
+    def spellings(self, move=lambda x, y: (x, y)):
+        """The example in the ways that a page may write it, or another geometry, with the vertices moved."""
+        with (ROOT / "datagen" / "example" / "zoo.csv").open(encoding="utf-8", newline="") as file:
+            ring = [move(row["longitude"], row["latitude"]) for row in csv.DictReader(file)]
+        ring.append(ring[0])
+        places = b"".join(struct.pack("<dd", float(x), float(y)) for x, y in ring)
+        return {
+            "WKT": "POLY" + "GON ((" + ", ".join(f"{x} {y}" for x, y in ring) + "))",
+            "GeoJSON": json.dumps({"type": "Poly" + "gon", "coord" + "inates": [[[float(x), float(y)] for x, y in ring]]}, separators=(",", ":")),
+            "WKB": (struct.pack("<BIII", 1, 3, 1, len(ring)) + places).hex(),
+            "coordinates": "[" + ",".join(f"[{x},{y}]" for x, y in ring) + "]",
+        }
+
+    def generate(self, *texts):
+        """What the generator of the example leaves for the pages."""
+        self.put("src/generated/example/test.json", json.dumps({"texts": texts}, ensure_ascii=False))
+
+    def shown(self, text):
+        self.put("dist/index.html", self.PAGE.format(html.escape(text)))
+        self.put("dist/_astro/page.js", "const shown=" + json.dumps(text) + ";")
+
+    def test_the_example_as_its_generator_writes_it(self):
+        spellings = self.spellings()
+        texts = [*spellings.values(), self.CELL, hashlib.sha256(spellings["WKT"].encode()).hexdigest()]
+        self.generate(*texts)
+        for text in texts:
+            with self.subTest(text[:20]):
+                self.put("dist/index.html", self.PAGE.format(html.escape(text)))
+                self.assertEqual(self.copy.guards("screens"), (0, ""))
+
+    def test_the_example_as_a_bundler_and_a_page_write_it(self):
+        """In a script, inside a string of JSON inside a string of the script; and a hash with 0x before it, in a page."""
+        spellings = self.spellings()
+        digest = hashlib.sha256(spellings["WKT"].encode()).hexdigest()
+        self.generate(*spellings.values(), digest)
+        page = self.PAGE.format(f"<code>0x{digest}</code>")
+        bundle = lambda text: json.dumps({"text": text}, separators=(",", ":")).replace("\\", "\\\\").replace("'", "\\'")  # as JSON.parse('…') of a bundler
+        self.put("dist/index.html", page)
+        self.put("dist/_astro/page.js", f"const shown=JSON.parse('{bundle(spellings['GeoJSON'])}'),other=" + json.dumps(spellings["GeoJSON"]) + ";")
+        self.assertEqual(self.copy.guards("screens"), (0, ""))
+        moved = self.spellings(lambda x, y: (x[:-1] + str((int(x[-1]) + 1) % 10), y))
+        for name, (check, file, text) in {
+            "another hash with 0x": ("secrets", "dist/index.html", self.PAGE.format(f"<code>0x{hashlib.sha256(b'another').hexdigest()}</code>")),
+            "another geometry in a script": ("geometries", "dist/_astro/page.js", f"const shown=JSON.parse('{bundle(moved['GeoJSON'])}');"),
+            "another geometry in a string": ("geometries", "dist/_astro/page.js", "const shown=" + json.dumps(moved["GeoJSON"]) + ";"),
+        }.items():
+            with self.subTest(name):
+                self.put("dist/index.html", page)
+                self.put("dist/_astro/page.js", "const shown=1;")
+                self.put(file, text)
+                self.refused(check, "screens", seal=False)
+
+    def test_what_the_generator_did_not_write(self):
+        """Another geometry, another cell and another hash, beside the ones of the example."""
+        spellings, moved = self.spellings(), self.spellings(lambda x, y: (x[:-1] + str((int(x[-1]) + 1) % 10), y))
+        digest = hashlib.sha256(b"the example").hexdigest()
+        self.generate(*spellings.values(), self.CELL, digest)
+        others = {**{name: ("secrets" if name == "WKB" else "geometries", text) for name, text in moved.items()},
+                  "a cell beside": ("geometries", self.CELL.replace("(3)", "(4)")), "a cell inside": ("geometries", self.CELL.replace("(3)", "(3(C3))")),
+                  "a cell elsewhere": ("geometries", "S" + "W(0520/0261(3(B2)))"), "a hash": ("secrets", hashlib.sha256(b"another").hexdigest())}
+        for name, (check, text) in others.items():
+            with self.subTest(name):
+                self.shown(text)
+                self.refused(check, "screens", seal=False)
+
+    def test_a_generator_that_writes_another_place(self):
+        """What the generator wrote is looked at too: it has to be of the declared vertices."""
+        moved = self.spellings(lambda x, y: (x, y[:-1] + str((int(y[-1]) + 1) % 10)))
+        self.put("dist/index.html", self.PAGE.format("The example."))
+        for text in (*moved.values(), "S" + "W(0520/0261(3(B2)))"):
+            with self.subTest(text[:20]):
+                self.generate(text)
+                self.refused("geometries", "screens", seal=False)
+
+    def test_the_vertices_of_the_example_are_the_declared_ones(self):
+        path = "datagen/example/zoo.csv"
+        text = (self.copy.root / path).read_text(encoding="utf-8")
+        self.put(path, text.replace("V1,", "V0,"))
+        self.put("dist/index.html", self.PAGE.format("The example."))
+        for what in ("repo", "screens"):
+            self.refused("geometries", what, seal=False)
+
+    def test_the_land_of_the_maps_is_the_declared_one(self):
+        """The coastlines under the maps are of Natural Earth. A point more, which could be of a parcel, is another file."""
+        path = "datagen/example/land.csv"
+        text = (self.copy.root / path).read_text(encoding="utf-8")
+        self.assertEqual(self.copy.guards("repo"), (0, ""))
+        self.put(path, text + "italy,99,12.50,41.90\n")
+        self.refused("geometries", "repo", seal=False)
+
+    def test_the_codes_of_the_levels(self):
+        code = "A" + "2"
+        marked = (f'<b data-code="true">{code}</b> <i data-code>C3 2 {code} 1</i> <span data-code="true">…{code}</span> <span data-code>…3({code}(2</span> '
+                  f'<button data-code="" aria-label="Level 9: {code}">{code}</button> <button aria-label="Nível 9: {code}" data-code>{code}</button>')
+        self.put("dist/index.html", self.PAGE.format(marked))
+        self.assertEqual(self.copy.guards("screens"), (0, ""))
+        for text in (f"<b>{code}</b>", f"<b data-code>A{7}</b>", f"<b data-code>C3</b> of {code}", f'<button aria-label="Level 9: {code}">x</button>',
+                     f'<button data-code aria-label="Phase {code}">C3</button>', f'<button data-code aria-label="Level 9: {code} done">C3</button>'):
+            with self.subTest(text):
+                self.put("dist/index.html", self.PAGE.format(text))
+                self.refused("codes", "screens", seal=False)
+
+    def test_a_table_of_positions_that_is_not_declared(self):
+        self.put("src/data/places.csv", "Name,Longitude,Latitude\nHere,-45.1,-22.9\n")
+        self.refused("geometries", "repo", seal=False)
 
 
 if __name__ == "__main__":

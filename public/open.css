@@ -11,12 +11,22 @@ details::details-content { content-visibility: visible; block-size: auto; }
 /* The explanation of the figure, under it. On paper the Design System leaves it out. */
 .il-stage .vis > .il-pop[hidden] { display: block; position: static; width: auto; margin-top: 10px; padding: 10px 0 0; border: 0; border-top: 1px solid var(--line); border-radius: 0; box-shadow: none; }
 
+/* So is what a button beside a control explains. */
+.il-stage .panel .il-note[hidden] { display: block; }
+
 /* What “More” adds to a step of a story stays in the step. */
 .pg .il-step-card > .il-pop[hidden] { display: block !important; position: static; width: auto; max-width: 60ch; margin: 8px 0 0; padding: 0; border: 0; background: none; box-shadow: none; }
 .il-step-go { margin-left: 0; }
 
+/* The ground rules of the home: what each one explains goes under its title. */
+.hp-rule > .il-pop[hidden] { display: block !important; position: static; width: auto; margin: 8px 0 0; padding: 0; border: 0; background: none; box-shadow: none; transform: none; }
+.hp-rule > .il-tipbtn { display: none !important; }
+
+/* The table of what each reference carries shows its three columns on the phone too: there is nothing to pick one. */
+@media (max-width: 1080px) { .pg .ex-mx td { display: block !important; } .pg .ex-mx-seg { display: none !important; } }
+
 /* What only opens and closes has nothing to do here. */
-.st-deeper .grab, .st-deeper .il-tabs, .st-deeper .il-tipbtn, .il-deeper, .stage-tip, .il-pop .x, .il-linkbtn, .rs-copy, .ex-more-head .chev, .il-disc .chev { display: none !important; }
+.st-deeper .grab, .st-deeper .il-tabs, .st-deeper .il-tipbtn, .il-deeper, .stage-tip, .panel .il-tipbtn, .il-pop .x, .il-linkbtn, .rs-copy, .ex-more-head .chev, .il-disc .chev { display: none !important; }
 
 /* The figure does not follow the page. */
 .pg .il-stage .vis { position: relative; top: auto !important; }

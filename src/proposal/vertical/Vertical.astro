@@ -1,0 +1,47 @@
+---
+/** Vertical information: the heights that go beside a two-dimensional geometry, in a blob of their own, for zoning and infrastructure. */
+import PartPage from "../../components/PartPage.astro";
+import Explain from "../../kit/Explain.astro";
+import Explore from "../../kit/Explore.astro";
+import ExploreList from "../../kit/ExploreList.astro";
+import { Badge, Term } from "../../kit/pieces";
+import { words } from "../../site/format";
+import type { Lang, Page, Part } from "../../site/pages";
+import { LINKS } from "../../site/text";
+import Admissible from "./Admissible";
+import Heights from "./Heights";
+import Order from "./Order";
+
+interface Props {
+  lang: Lang;
+  part: Part;
+  page: Page;
+}
+const { lang, part, page } = Astro.props;
+const w = words(lang);
+---
+<PartPage lang={lang} part={part} page={page}>
+  <p class="il-lede" slot="lede">{w("The grid stays two-dimensional: heights travel in a ", "A grade continua bidimensional: as alturas vão num ")}<Term id="verticalBlob" lang={lang}>VerticalBlob</Term>{w(" beside the shape, and they enter the record's identity.", " ao lado da forma e entram na identidade do registro.")}</p>
+  <Fragment slot="meta">
+    <Badge kind="example">{w("Illustrative example · synthetic scene", "Exemplo ilustrativo · cena sintética")}</Badge>
+    <span class="il-reqs"><span class="lbl">{w("Extension", "Extensão")}</span><span class="il-badge paper">{w("ZONING and INFRASTRUCTURE", "ZONING e INFRASTRUCTURE")}</span></span>
+  </Fragment>
+
+  <Heights client:load lang={lang} title={page.title[lang]} />
+
+  <ExploreList lang={lang}>
+    <Explore lang={lang} id="types" title={w("Modalities and admissibility", "Modalidades e admissibilidade")} about={w("Which types may carry heights, and how.", "Que tipos podem ter alturas, e como.")}>
+      <Admissible client:visible lang={lang} />
+    </Explore>
+    <Explore lang={lang} id="order" title={w("Values follow the canonical order", "Os valores seguem a ordem canônica")} about={w("Rotating the ring rotates the values.", "Girar o anel gira os valores.")}>
+      <Order client:visible lang={lang} />
+    </Explore>
+  </ExploreList>
+
+  <Explain lang={lang} items={[
+    ["read", w("How to read", "Como ler"), w("Choose an object of the synthetic aerodrome. The side view marks it; the blocks below are its VerticalBlob, byte by byte; for the approach section, the record identity is shown without and with the heights.", "Escolha um objeto do aeródromo sintético. A vista lateral o destaca; os blocos abaixo são o seu VerticalBlob, byte a byte; para a seção de aproximação, a identidade do registro aparece sem as alturas e com elas."), w("One object at a time", "Um objeto por vez")],
+    ["why", w("Why", "Por quê"), w("Protection surfaces are defined by altitudes, heights and slopes, and objects projecting into the airspace by a base and a height; their two-dimensional footprint alone does not describe them.", "As superfícies de proteção são definidas por altitudes, alturas e rampas, e os objetos que se projetam no espaço aéreo, por uma base e uma altura; só a projeção bidimensional não os descreve."), w("Surfaces are defined by heights", "Superfícies são definidas por alturas")],
+    ["scope", w("Scope", "Escopo"), w("It adds no volume and no obstacle evaluation, and it creates no requirement of its own: it extends the registry for zoning and infrastructure.", "Ela não acrescenta volume nem avaliação de obstáculos, e não cria um requisito próprio: ela estende o registro para zoneamento e infraestrutura."), w("What the extension does not do", "O que a extensão não faz")],
+  ]} />
+  <p class="il-note"><b>{w("Sources.", "Fontes.")}</b> {w("Synthetic aerodrome, the scene of the Why opener (no restricted data); VerticalBlobs and record identities computed as an example, without registration on any network. Code, API and installation: ", "Aeródromo sintético, a cena da abertura do Por quê (sem dados restritos); VerticalBlobs e identidades de registro calculados como exemplo, sem registro em nenhuma rede. Código, API e instalação: ")}<a href={LINKS.documentation}>{w("itacart documentation", "documentação da itacart")}</a>.</p>
+</PartPage>

@@ -1,0 +1,60 @@
+---
+/** Quantization and uncertainty: what a written coordinate stands for, beside what a cell stands for. */
+import PartPage from "../../components/PartPage.astro";
+import stated from "../../generated/example/quantization-stated.json";
+import Documentation from "../../kit/Documentation.astro";
+import Explain from "../../kit/Explain.astro";
+import Explore from "../../kit/Explore.astro";
+import ExploreList from "../../kit/ExploreList.astro";
+import { Badge } from "../../kit/pieces";
+import Requirements from "../../kit/Requirements";
+import { answered } from "../../kit/requirement-list";
+import { num, words } from "../../site/format";
+import type { Lang, Page, Part } from "../../site/pages";
+import { LIBRARY } from "../../site/text";
+import Latitude from "./Latitude";
+import Nested from "./Nested";
+import Regions from "./Regions";
+import Survey from "./Survey";
+
+interface Props {
+  lang: Lang;
+  part: Part;
+  page: Page;
+}
+const { lang, part, page } = Astro.props;
+const w = words(lang);
+const library = `itacart ${LIBRARY.version}`;
+// Both have the same unit, which is written once.
+const [nearest, farthest] = [stated.nearest.split(" ")[0]!, stated.farthest];
+---
+<PartPage lang={lang} part={part} page={page}>
+  <p class="il-lede" slot="lede">{w("Writing a vertex with a fixed number of decimals, or as a cell, replaces a position with a region.", "Escrever um vértice com um número fixo de casas, ou como célula, troca a posição por uma região.")}</p>
+  <Fragment slot="meta">
+    <Badge kind="example">{w("Illustrative example", "Exemplo ilustrativo")} · {library}</Badge>
+    <Badge kind="ref">{w("Reference values · cited", "Valores de referência · citados")}</Badge>
+    <Requirements client:load lang={lang} requirements={answered(page, lang)} />
+  </Fragment>
+
+  <Regions client:load lang={lang} title={page.title[lang]} />
+
+  <ExploreList lang={lang}>
+    <Explore lang={lang} id="nested" title={w("Nested regions", "Regiões aninhadas")} about={w("Truncated digits nest; rounded ones need not.", "Dígitos truncados se aninham; arredondados, nem sempre.")}>
+      <Nested client:visible lang={lang} />
+    </Explore>
+    <Explore lang={lang} id="survey" columns title={w("Resolution, representation, survey", "Resolução, representação, levantamento")} about={w("Three quantities that are easy to conflate.", "Três grandezas fáceis de confundir.")}>
+      <Survey client:visible lang={lang} />
+    </Explore>
+    <Explore lang={lang} id="latitude" columns title={w("Equal area is not equal shape", "Área igual não é forma igual")} about={w("Walk a meridian from the equator to 85° N.", "Percorra um meridiano do equador até 85° N.")}>
+      <Latitude client:visible lang={lang} />
+    </Explore>
+  </ExploreList>
+
+  <Explain lang={lang} items={[
+    ["read", w("How to read", "Como ler"), w("A written coordinate stands for a box of possible positions, whose size depends on the decimals and on an assumption about how they were written. A cell stands for a unit of the grid, with a geometry, an area and a reach fixed by the specification.", "Uma coordenada escrita representa uma caixa de posições possíveis, cujo tamanho depende das casas e de uma hipótese sobre como foram escritas. Uma célula representa uma unidade da grade, com geometria, área e alcance fixados pela especificação."), w("Region and cell", "Região e célula")],
+    ["why", w("Why", "Por quê"), w("A rounding region answers “where could the value have been before it was written?”, and only under an assumption. A cell answers “which unit of the grid does this vertex belong to?”. Both are representation choices; neither is how well the vertex was surveyed.", "Uma região de arredondamento responde “onde o valor poderia estar antes de ser escrito?”, e só sob uma hipótese. Uma célula responde “a que unidade da grade este vértice pertence?”. As duas são escolhas de representação; nenhuma diz quão bem o vértice foi levantado."), w("Different questions", "Perguntas diferentes")],
+    ["data", w("Data", "Dados"), w(`The vertices are the zoo's OpenStreetMap coordinates, which have 7 decimals, as printed in Silva, Shiguemori and Dietzsch (2025), Fig. 8. Each falls in its level-13 cell of Fig. 7b, ${nearest} to ${farthest} from the centroid.`, `Os vértices são as coordenadas do zoológico no OpenStreetMap, com 7 casas decimais, impressas em Silva, Shiguemori e Dietzsch (2025), Fig. 8. Cada um cai na sua célula de nível 13 da Fig. 7b, entre ${num(nearest, lang)} e ${num(farthest, lang)} do centroide.`), w("The coordinates", "As coordenadas")],
+  ]} />
+  <p class="il-note"><b>{w("Example.", "Exemplo.")}</b> {w(`Central Park Zoo, New York; geometry © OpenStreetMap contributors (ODbL); vertex cells from Silva, Dietzsch and Shiguemori (2025), Fig. 7b (CC BY 4.0); computed with ${library}, UTM with ${stated.utm}. Coordinates: the OpenStreetMap vertices printed in Silva, Shiguemori and Dietzsch (2025), Fig. 8.`, `Zoológico do Central Park, Nova York; geometria © OpenStreetMap contributors (ODbL); células dos vértices de Silva, Dietzsch e Shiguemori (2025), Fig. 7b (CC BY 4.0); calculado com a ${library}, UTM com o ${stated.utm}. Coordenadas: os vértices do OpenStreetMap impressos em Silva, Shiguemori e Dietzsch (2025), Fig. 8.`)}</p>
+  <Documentation lang={lang} />
+</PartPage>

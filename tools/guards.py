@@ -12,7 +12,8 @@ data enter the history of the repository, which is permanent. What they look for
     codes         no internal code of the project and no internal file name
     addresses     only the contracts of the registry on the test network
     secrets       no key, token or password
-    geometries    no coordinates of a parcel, in any format, outside the declared public files
+    geometries    no coordinates of a parcel, in any format, outside the declared public files; of the illustrative example, only what its
+                  generator writes, and only while it is of the declared vertices
     wording       American English and one version of the library
 
 The lists they use are in guards.json. The names of the restricted items are there only as sha256.
@@ -26,9 +27,11 @@ import io
 import json
 import pathlib
 import re
+import struct
 import subprocess
 import sys
 import unicodedata
+from decimal import ROUND_HALF_EVEN, Decimal
 from fractions import Fraction
 
 WITHHELD = "withheld"
@@ -58,7 +61,7 @@ CODES = [
 ]
 PLACE = re.compile(r"(?i)^(?:[\w-]+[ _])?(?:lon|long|longitude|lat|latitude|easting|northing|coordinates?|coords?)(?![a-z])")
 ADDRESS = re.compile(r"(?<![0-9a-zA-Z])0x[0-9a-fA-F]{40}(?![0-9a-fA-F])")
-HEX64 = re.compile(r"(?<![0-9a-zA-Z])(?:0x)?[0-9a-fA-F]{64}(?![0-9a-zA-Z])")
+HEX64 = re.compile(r"(?<![0-9a-zA-Z])(?:0x)?[0-9a-fA-F]{64,}(?![0-9a-zA-Z])")
 LONG_HEX = re.compile(r"(?<!sha256 )(?<![0-9a-zA-Z])(?:0x)?(?=[0-9a-fA-F]*\d)(?=[0-9a-fA-F]*[a-fA-F])[0-9a-fA-F]{16,}(?![0-9a-zA-Z])")
 DIGEST = re.compile(r"(?:0x)?[0-9a-fA-F]{32,}|[A-Za-z0-9+/]{43,}={0,2}")
 SECRETS = [
@@ -92,6 +95,81 @@ BRITISH = re.compile(r"\b(?:centre|centimetre|millimetre|kilometre|micrometre|na
 class Findings(list):
     def add(self, check, where, what):
         self.append({"check": check, "where": str(where), "what": what})
+
+
+# In the pages, the codes of the levels of the grid, some of which look like the code of a phase, are in elements marked with data-code: one
+# code, or the codes of an identifier after the ones that two cells share, …3(A1(2. The name of such an element for a screen reader may say
+# its level and its code: Level 9: C3.
+GRID_CODES = re.compile(r"(<\w+\b[^>]*\sdata-code\b[^>]*>)(?:…|\(|[A-E][1-5]|[1-4]| )+(?=</)")
+GRID_NAME = re.compile(r"(<\w+\b(?=[^>]*\sdata-code\b)[^>]*\saria-label=\"(?:Level|Nível) \d{1,2}: )(?:[A-E][1-5]|[1-4])(?=\")")
+
+
+# ---------------------------------------------------------------- the illustrative example
+
+
+def points_of(text):
+    """The positions written in a text, as decimals: WKT, GeoJSON, or the bytes of a polygon in WKB."""
+    if re.fullmatch(r"(?:0x)?0(?:103000000|000000003)[0-9a-fA-F]+", text):
+        data = bytes.fromhex(text.removeprefix("0x"))
+        order = "<" if data[0] else ">"
+        rings, at = struct.unpack_from(order + "I", data, 5)[0], 9
+        for _ in range(rings):
+            count, at = struct.unpack_from(order + "I", data, at)[0], at + 4
+            for _ in range(count):
+                yield tuple(Decimal(repr(value)) for value in struct.unpack_from(order + "dd", data, at))
+                at += 16
+        return
+    for x, y in re.findall(r"(-?\d+\.\d+)\s*[\s,]\s*(-?\d+\.\d+)", text):
+        yield Decimal(x), Decimal(y)
+
+
+class Example:
+    """The texts of the example that a page may show: those that its generator wrote, each one looked at again here.
+
+    A geometry is accepted while all its points are vertices of the declared file, with the decimals that the text has. A cell, while it is in
+    the base cell of the example or beside it. A run of hexadecimal digits is a hash or a blob of what the generator read, which is that file.
+    A script has those texts as a bundler writes them, inside a string of JSON, itself inside a string of the script; and a page may write a
+    hash with 0x before it."""
+
+    def __init__(self, root, config, out):
+        declared, self.texts = config["example"], []
+        source = root / declared["source"]
+        known = config["declared_files"].get(declared["source"], {}).get("sha256")
+        if not source.is_file() or hashlib.sha256(source.read_bytes()).hexdigest() != known:
+            out.add("geometries", declared["source"], "the vertices of the example are not the declared ones")
+            return
+        rows = csv.DictReader(io.StringIO(source.read_text(encoding="utf-8"), newline=""))
+        self.vertices = [(Decimal(row["longitude"]), Decimal(row["latitude"])) for row in rows]
+        self.quadrant, self.column, self.row = re.fullmatch(r"([NS][EW])\((\d+)/(\d+)", declared["base_cell"]).groups()
+        for file in sorted((root / declared["generated"]).glob("*.json")):
+            for text in sorted(set(strings_of(json.loads(file.read_text(encoding="utf-8"))))):
+                if not (HEX64.search(text) or any(pattern.search(text) for _, pattern in GEOMETRIES)):
+                    continue
+                if self.of_the_example(text):
+                    once = json.dumps(text, ensure_ascii=False)[1:-1]
+                    self.texts.extend(dict.fromkeys((text, once, once.replace("\\", "\\\\"))))
+                else:
+                    out.add("geometries", f"{declared['generated']}/{file.name}", f"it is not of the example: {text[:60]}…")
+
+    def of_the_example(self, text):
+        points = list(points_of(text))
+        if not all(any(all(value == vertex_value.quantize(value, ROUND_HALF_EVEN) for value, vertex_value in zip(point, vertex)) for vertex in self.vertices) for point in points):
+            return False
+        cells = re.findall(r"\b([NS][EW])\((\d+)/(\d+)", text)
+        return all(quadrant == self.quadrant and abs(int(column) - int(self.column)) <= 1 and abs(int(row) - int(self.row)) <= 1 for quadrant, column, row in cells)
+
+    def has(self, text, match):
+        """Whether the match is inside one of the texts, written whole."""
+        start = match.start() + 2 * (text[match.start():match.start() + 2].lower() == "0x")
+        return any(text.find(known, max(0, match.end() - len(known)), start + len(known)) >= 0 for known in self.texts)
+
+
+def strings_of(value):
+    if isinstance(value, str):
+        yield value
+    elif isinstance(value, (dict, list)):
+        for part in value.values() if isinstance(value, dict) else value:
+            yield from strings_of(part)
 
 
 # ---------------------------------------------------------------- text, whatever the file
@@ -140,8 +218,9 @@ class _Shift:
         return self._end
 
 
-def scan_text(text, where, config, out, *, codes=True, wording=False, geometry=True, hashes=frozenset()):
+def scan_text(text, where, config, out, *, codes=True, wording=False, geometry=True, hashes=frozenset(), example=None):
     accepted = config["accepted_text"]
+    of_example = example.has if example else lambda _text, _match: False
     for match in ANONYMOUS_ID.finditer(text):
         out.add("visibility", where, f"anonymous id of an item: … {context(text, match)} …")
     for short in restricted_names(text, set(config["restricted_names_sha256"])):
@@ -161,12 +240,12 @@ def scan_text(text, where, config, out, *, codes=True, wording=False, geometry=T
     for match in HEX64.finditer(text):
         value = match.group(0).lower().removeprefix("0x")
         before = text[max(0, match.start() - 24):match.start()].lower()
-        if value not in hashes and "sha256" not in before:
-            out.add("secrets", where, f"64 hexadecimal digits that are no declared sha256 or transaction: {match.group(0)[:10]}…")
+        if value not in hashes and "sha256" not in before and not of_example(text, match):
+            out.add("secrets", where, f"{len(value)} hexadecimal digits that are no declared sha256 or transaction: {match.group(0)[:10]}…")
     if geometry:
         for label, pattern in GEOMETRIES:
             for match in pattern.finditer(text):
-                if not allowed(text, match, accepted):
+                if not allowed(text, match, accepted) and not of_example(text, match):
                     out.add("geometries", where, f"{label}: … {context(text, match, 20)[:90]} …")
                     break
     if wording:
@@ -513,6 +592,8 @@ def guard_repo(root, config, out, _required):
         if not check_file_kind(path, data, config, out):
             continue
         text = data.decode("utf-8", errors="replace")
+        if path.endswith(".csv") and any(PLACE.search(name) for name in next(csv.reader(io.StringIO(text, newline="")), [])):
+            out.add("geometries", path, "a table of positions that is not declared, with its source and what it shows")
         if path in config["lock_files"]:
             text = re.sub(r"\"integrity\": \"[^\"]*\"|--hash=sha256:[0-9a-f]{64}", " ", text)
             scan_text(text, path, config, out, codes=False)
@@ -535,7 +616,7 @@ def page_text(text):
     text = re.sub(r"<style\b.*?</style>", " ", text, flags=re.S | re.I)
     text = re.sub(r"\s(?:d|points|transform|viewBox|style|srcset|integrity)=(\"[^\"]*\"|'[^']*')", " ", text)
     text = re.sub(r"(/_astro/[\w.-]+?)\.[\w-]{8}(\.\w+)", r"\1\2", text)
-    return html.unescape(text)
+    return GRID_CODES.sub(r"\1 ", GRID_NAME.sub(r"\1 ", html.unescape(text)))
 
 
 def script_strings(text):
@@ -551,7 +632,7 @@ def guard_screens(root, config, out, _required):
         out.add("integrity", config["pages"], "no page was built")
         return "nothing"
     package = Package(root / config["package"])
-    hashes, pages = package.hashes(), 0
+    hashes, example, pages = package.hashes(), Example(root, config, out), 0
     declared = {d["sha256"] for d in config["declared_files"].values()} | set(config["package_files_sha256"].values())
     for file in files:
         path, data = file.relative_to(folder).as_posix(), file.read_bytes()
@@ -570,10 +651,10 @@ def guard_screens(root, config, out, _required):
             if suffix == ".css":
                 scan_text(" ".join(re.findall(r"/\*.*?\*/|content:\s*[\"'][^\"']*[\"']|url\([^)]*\)", text, flags=re.S)), path, config, out, hashes=hashes)
             elif suffix in (".js", ".mjs"):
-                scan_text(script_strings(text), path, config, out, hashes=hashes)
+                scan_text(script_strings(text), path, config, out, hashes=hashes, example=example)
             else:
                 text = page_text(text)
-                scan_text(path + "\n" + text, path, config, out, hashes=hashes, wording=not re.search(r"<html[^>]*\blang=\"pt", text))
+                scan_text(path + "\n" + text, path, config, out, hashes=hashes, example=example, wording=not re.search(r"<html[^>]*\blang=\"pt", text))
                 for rule in config["forbidden_on_pages"]:
                     for match in re.finditer(rule["pattern"], text):
                         if not allowed(text, match, config["accepted_text"]):

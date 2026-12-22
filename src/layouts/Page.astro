@@ -19,8 +19,12 @@ interface Props {
   title?: string;
   /** The opening of a part: the header stays, shrinks and says the step of the story. */
   story?: boolean;
+  /** The name of the first step of the story in the header, when it is not the title of the page. */
+  start?: string;
+  /** Where the reader is, in the header, when the page is in no part: the name of its story. */
+  where?: string;
 }
-const { lang, page, title, story } = Astro.props;
+const { lang, page, title, story, start, where } = Astro.props;
 const t = text[lang];
 const part = page && partOf(page);
 const names = page?.id === "home" ? [t.site] : [title ?? page?.title[lang], part?.name[lang], t.site];
@@ -50,7 +54,7 @@ const sheets = [fontsCss, tokensCss, componentsCss, ...(ofPart[part?.id ?? page?
   <body>
     <div class="pg">
       <a class="st-skip" href="#content">{t.skip}</a>
-      <SiteHeader lang={lang} page={page} story={story} />
+      <SiteHeader lang={lang} page={page} story={story} start={start} where={where} />
       <slot />
       <SiteFooter lang={lang} />
     </div>

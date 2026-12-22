@@ -1,0 +1,53 @@
+---
+/** Inside a cell: one identifier taken apart, level by level, with the parent, the neighbors and the children of each cell. */
+import PartPage from "../../components/PartPage.astro";
+import example from "../../generated/example/inside-a-cell.json";
+import Documentation from "../../kit/Documentation.astro";
+import Explain from "../../kit/Explain.astro";
+import Explore from "../../kit/Explore.astro";
+import ExploreList from "../../kit/ExploreList.astro";
+import { Badge } from "../../kit/pieces";
+import Requirements from "../../kit/Requirements";
+import { answered } from "../../kit/requirement-list";
+import { num, words } from "../../site/format";
+import type { Lang, Page, Part } from "../../site/pages";
+import { LIBRARY } from "../../site/text";
+import Levels from "./Levels";
+import Neighbors from "./Neighbors";
+
+interface Props {
+  lang: Lang;
+  part: Part;
+  page: Page;
+}
+const { lang, part, page } = Astro.props;
+const w = words(lang);
+const library = `itacart ${LIBRARY.version}`;
+const { quadrant, codes } = example.vertices.V1;
+const base = codes[0]!.slice(1);
+const side = num(example.levels[0]!.side, lang);
+const common = example.common;
+---
+<PartPage lang={lang} part={part} page={page}>
+  <p class="il-lede" slot="lede">{w("Take one identifier apart, level by level.", "Desmonte um identificador, nível por nível.")}</p>
+  <Fragment slot="meta">
+    <Badge kind="example">{w("Illustrative example", "Exemplo ilustrativo")} · {library}</Badge>
+    <Requirements client:load lang={lang} requirements={answered(page, lang)} />
+  </Fragment>
+
+  <Levels client:load lang={lang} title={page.title[lang]} />
+
+  <ExploreList lang={lang}>
+    <Explore lang={lang} id="nb" title={w("Neighbors: hierarchy is not distance", "Vizinhas: hierarquia não é distância")} about={w("Adjacent cells can share only the quadrant.", "Células adjacentes podem compartilhar só o quadrante.")}>
+      <Neighbors client:visible lang={lang} />
+    </Explore>
+  </ExploreList>
+
+  <Explain lang={lang} items={[
+    ["read", w("How to read", "Como ler"), w(`It starts with the quadrant (${quadrant}) and the ${side} base cell, written as column/row of the grid on the sinusoidal plane (${base}). Each code after it descends one level. The seven vertex cells of the zoo share levels 1 to ${common}, so one compositional string writes them all (Fig. 7b).`, `Começa pelo quadrante (${quadrant}) e pela célula-base de ${side}, escrita como coluna/linha da grade no plano sinusoidal (${base}). Cada código depois dela desce um nível. As sete células dos vértices do zoológico compartilham os níveis 1 a ${common}, e por isso uma só cadeia composicional escreve todas elas (Fig. 7b).`), w("Reading the identifier", "Como ler o identificador")],
+    ["why", w("Why", "Por quê"), w("The number of codes is the level, so the identifier states its own resolution: the size and the nominal area of its cell. Truncating codes gives the parents, and a shared prefix gives the level that two cells share.", "O número de códigos é o nível, e assim o identificador declara a sua própria resolução: o tamanho e a área nominal da sua célula. Cortar códigos dá os pais, e um prefixo comum dá o nível que duas células compartilham."), w("Resolution in the identifier", "A resolução no identificador")],
+    ["data", w("Data", "Dados"), w("The levels, their sizes and the two refinement ratios belong to the construction of the grid, in Proposal › The ITACaRT grid.", "Os níveis, os seus tamanhos e as duas razões de refinamento pertencem à construção da grade, em Proposta › A grade ITACaRT."), w("Where the levels come from", "De onde vêm os níveis")],
+  ]} />
+  <p class="il-note"><b>{w("Example.", "Exemplo.")}</b> {w(`Central Park Zoo, New York; geometry © OpenStreetMap contributors (ODbL); vertex cells from Silva, Dietzsch and Shiguemori (2025), Fig. 7b (CC BY 4.0); computed with ${library}. Coordinates: the OpenStreetMap vertices printed in Silva, Shiguemori and Dietzsch (2025), Fig. 8. Levels: the paper, section 3.1.`, `Zoológico do Central Park, Nova York; geometria © OpenStreetMap contributors (ODbL); células dos vértices de Silva, Dietzsch e Shiguemori (2025), Fig. 7b (CC BY 4.0); calculado com a ${library}. Coordenadas: os vértices do OpenStreetMap impressos em Silva, Shiguemori e Dietzsch (2025), Fig. 8. Níveis: o artigo, seção 3.1.`)}</p>
+  <Documentation lang={lang} />
+</PartPage>

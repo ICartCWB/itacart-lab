@@ -1,0 +1,64 @@
+---
+/** The opening of Why: a story told by the scroll, why it matters, and the pages of the part by facet. */
+import { Icon } from "../../kit/Icon";
+import { answered } from "../../kit/requirement-list";
+import Layout from "../../layouts/Page.astro";
+import { words } from "../../site/format";
+import { home, href, proposal, type Lang, type Page, type Part } from "../../site/pages";
+import { LIBRARY } from "../../site/text";
+import { Story } from "./Story";
+
+interface Props {
+  lang: Lang;
+  part: Part;
+  page: Page;
+}
+const { lang, part, page } = Astro.props;
+const w = words(lang);
+const start = w("Start", "Início");
+const questions: Partial<Record<string, string>> = {
+  "why/spatial-references": w("What does each reference carry?", "O que cada referência carrega?"),
+  "why/inside-a-cell": w("How much does one identifier say?", "Quanto diz um identificador?"),
+  "why/quantization": w("What region does a written vertex stand for?", "Que região um vértice escrito representa?"),
+  "why/cell-indexed-geometries": w("What does each model keep?", "O que cada modelo guarda?"),
+  "why/geometric-equivalence": w("Is one parcel one record?", "Uma parcela é um registro?"),
+  "why/implicit-choices": w("Can anyone recompute the area?", "Qualquer pessoa consegue recalcular a área?"),
+  "why/ledger-limits": w("What can a ledger record hold?", "O que um registro na rede comporta?"),
+};
+const reasons = [
+  [w("For the Air Force", "Para a Força Aérea"), w("Traceable records for real estate and zoning, each anchored to a title no single party can rewrite, and area as an accounting unit fine enough for partial exchanges of land. Replicating records across nodes also adds resilience to strategic data.", "Registros rastreáveis de imóveis e de zoneamento, cada um ancorado a um título que nenhuma parte sozinha pode reescrever, e a área como unidade contábil fina o bastante para trocas parciais de terreno. Replicar os registros entre os nós também dá resiliência a dados estratégicos.")],
+  [w("Beyond the Air Force", "Além da Força Aérea"), w("The grid and the encoding do not depend on the owner of the land: they apply to civil land administration, and the permissioned Rede Blockchain Brasil is a possible destination.", "A grade e a codificação não dependem do dono da terra: valem para a administração fundiária civil, e a Rede Blockchain Brasil, permissionada, é um destino possível.")],
+  [w("For research", "Para a pesquisa"), w("Three gaps: the spatial reference of land records, seldom examined; geometries kept off chain or as a hash; and no canonical binary encoding of geometries quantized on a grid.", "Três lacunas: a referência espacial dos registros de terra, pouco examinada; as geometrias mantidas fora da rede ou como hash; e nenhuma codificação binária canônica de geometrias quantizadas numa grade.")],
+] as const;
+---
+<Layout lang={lang} page={page} story start={start}>
+  <main id="content">
+    <Story lang={lang} start={start} />
+    <section class="il-section" id="after-story" aria-labelledby="why-m" data-place>
+      <div class="il-wrap">
+        <p class="il-eyebrow">{part.name[lang]}</p>
+        <h2 class="il-h2" id="why-m" style="margin-bottom:16px">{w("Why it matters", "Por que importa")}</h2>
+        <ul class="wy-why">
+          {reasons.map(([title, text]) => <li><h3>{title}</h3><p>{text}</p></li>)}
+        </ul>
+        <h2 class="il-h2" id="in-part" style="margin:40px 0 8px" data-place>{w("In this part", "Nesta parte")}</h2>
+        <p class="il-note" style="margin:0 0 8px">{w("Seven pages in three groups, one per facet. The numbers are the requirements each page motivates.", "Sete páginas em três grupos, um por faceta. Os números são os requisitos que cada página motiva.")}</p>
+        {part.groups.map((group) => (
+          <Fragment>
+            <h3 class="wy-grp"><span>{group.name![lang]}</span>{group.about![lang]}</h3>
+            <ul class="op-pages wy-pages">
+              {group.pages.map((item) => (
+                <li><a href={href(item, lang)}><span class="n">{item.number}</span><span class="t">{item.name[lang]}</span><span class="d">{questions[item.id]}</span><span class="rq">{answered(item, lang).map(({ number }) => <i>{number}</i>)}</span></a></li>
+              ))}
+            </ul>
+          </Fragment>
+        ))}
+        <p class="il-note" style="margin-top:20px"><b>{w("Sources.", "Fontes.")}</b> {w(`The scene is synthetic. The zoo example: values computed with itacart ${LIBRARY.version} and pyproj from its vertex cells (Silva, Dietzsch and Shiguemori, 2025, Fig. 7b, CC BY 4.0); geometry © OpenStreetMap contributors (ODbL); coordinates from Silva, Shiguemori and Dietzsch (2025), Fig. 8. Reference values: NBR 17047, INCRA, EIP-170 and ACP-176. No restricted item appears in this part.`, `A cena é sintética. O exemplo do zoológico: valores calculados com a itacart ${LIBRARY.version} e o pyproj a partir das células dos seus vértices (Silva, Dietzsch e Shiguemori, 2025, Fig. 7b, CC BY 4.0); geometria © OpenStreetMap contributors (ODbL); coordenadas de Silva, Shiguemori e Dietzsch (2025), Fig. 8. Valores de referência: NBR 17047, INCRA, EIP-170 e ACP-176. Nenhum item restrito aparece nesta parte.`)}</p>
+        <div class="op-pager"><a class="il-btn" href={href(home, lang)}>{w("Home", "Início")}</a><a class="il-btn primary" href={href(proposal.overview, lang)}>{proposal.name[lang]}<Icon name="arrowRight" size={16} /></a></div>
+      </div>
+    </section>
+  </main>
+</Layout>
+<script>
+  import "./scroll";
+</script>

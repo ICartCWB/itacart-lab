@@ -1,7 +1,4 @@
 ---
-import PartPage from "../components/PartPage.astro";
-import UnderConstruction from "../components/UnderConstruction.astro";
-import Layout from "../layouts/Page.astro";
 import Binary from "../results/binary/Binary.astro";
 import Contribution from "../results/contribution/Contribution.astro";
 import Data from "../results/data/Data.astro";
@@ -9,16 +6,46 @@ import Grid from "../results/grid/Grid.astro";
 import Library from "../results/library/Library.astro";
 import OnChain from "../results/on-chain/OnChain.astro";
 import Opening from "../results/opening/Opening.astro";
+import Blob from "../proposal/blob/Blob.astro";
+import Cells from "../proposal/cells/Cells.astro";
+import Registry from "../proposal/registry/Registry.astro";
+import Vertical from "../proposal/vertical/Vertical.astro";
+import ProposalOpening from "../proposal/opening/Opening.astro";
+import GridOfCells from "../proposal/grid/Grid.astro";
 import OtherGrids from "../results/other-grids/OtherGrids.astro";
-import { allPages, data, home, partOf, type Lang, type Page } from "../site/pages";
+import { about, allPages, data, home, partOf, type Lang, type Page } from "../site/pages";
+import Quantization from "../why/quantization/Quantization.astro";
+import Cell from "../why/cell/Cell.astro";
+import Area from "../why/area/Area.astro";
+import Equivalence from "../why/equivalence/Equivalence.astro";
+import Geometries from "../why/geometries/Geometries.astro";
+import Limits from "../why/limits/Limits.astro";
+import Spatial from "../why/spatial/Spatial.astro";
+import WhyOpening from "../why/opening/Opening.astro";
+import Home from "../home/Home.astro";
+import About from "../about/About.astro";
 
 export function getStaticPaths() {
   const languages: Lang[] = ["en", "pt"];
   return allPages.flatMap((page) => languages.map((lang) => ({ params: { path: page.path[lang] || undefined }, props: { page, lang } })));
 }
 
-/** The pages that have their content. The others still say that they are under construction. */
-const ready: Partial<Record<string, typeof OnChain>> = {
+/** The content of each page of a part. An address without one stops the build. */
+const contents: Partial<Record<string, typeof OnChain>> = {
+  why: WhyOpening,
+  proposal: ProposalOpening,
+  "why/spatial-references": Spatial,
+  "why/inside-a-cell": Cell,
+  "why/cell-indexed-geometries": Geometries,
+  "why/geometric-equivalence": Equivalence,
+  "why/implicit-choices": Area,
+  "why/ledger-limits": Limits,
+  "why/quantization": Quantization,
+  "proposal/grid": GridOfCells,
+  "proposal/canonicalization": Cells,
+  "proposal/geometryblob": Blob,
+  "proposal/registry": Registry,
+  "proposal/vertical": Vertical,
   results: Opening,
   "results/grid": Grid,
   "results/library": Library,
@@ -34,22 +61,15 @@ interface Props {
 }
 const { page, lang } = Astro.props;
 const part = partOf(page);
-const Content = ready[page.id];
+const Content = contents[page.id];
+if (![data, home, about].includes(page) && !(Content && part)) throw new Error(`There is no content for “${page.id}”`);
 ---
 {page === data ? (
   <Data lang={lang} page={page} />
-) : Content && part ? (
-  <Content lang={lang} part={part} page={page} />
-) : part ? (
-  <PartPage lang={lang} part={part} page={page} short><UnderConstruction lang={lang} /></PartPage>
+) : page === home ? (
+  <Home lang={lang} page={page} />
+) : page === about ? (
+  <About lang={lang} page={page} />
 ) : (
-  <Layout lang={lang} page={page}>
-    <main class="il-wrap" id="content">
-      <header class="il-pagehead">
-        {page !== home && <p class="il-eyebrow">{page.name[lang]}</p>}
-        <h1 class="il-h1">{page.title[lang]}</h1>
-      </header>
-      <div class="st-alone"><UnderConstruction lang={lang} /></div>
-    </main>
-  </Layout>
+  Content && part && <Content lang={lang} part={part} page={page} />
 )}

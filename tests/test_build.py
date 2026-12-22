@@ -42,8 +42,8 @@ class Build(unittest.TestCase):
 
     def test_a_restricted_item_in_a_page_stops_the_build(self):
         # The id is put together by the page, so the source does not have it and only the built page does.
-        component = self.copy.root / "src" / "components" / "UnderConstruction.astro"
-        component.write_text(component.read_text(encoding="utf-8").replace("</b>", '</b> {["T", "999"].join("-")}'), encoding="utf-8")
+        component = self.copy.root / "src" / "components" / "SiteFooter.astro"
+        component.write_text(component.read_text(encoding="utf-8").replace("</a>.</p>", '</a>. {["T", "999"].join("-")}</p>'), encoding="utf-8")
         code, said = self.copy.node(*BUILD)
         self.assertNotEqual(code, 0, said)
         self.assertIn("stopped at “screens”", said)

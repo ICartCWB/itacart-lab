@@ -1,0 +1,46 @@
+---
+/** Area and implicit choices: the same vertices give different areas, by the method and by the reading of the edges. */
+import PartPage from "../../components/PartPage.astro";
+import software from "../../generated/example/implicit-software.json";
+import Explain from "../../kit/Explain.astro";
+import Explore from "../../kit/Explore.astro";
+import ExploreList from "../../kit/ExploreList.astro";
+import { Badge } from "../../kit/pieces";
+import Requirements from "../../kit/Requirements";
+import { answered } from "../../kit/requirement-list";
+import { words } from "../../site/format";
+import type { Lang, Page, Part } from "../../site/pages";
+import Edges from "./Edges";
+import Methods from "./Methods";
+
+interface Props {
+  lang: Lang;
+  part: Part;
+  page: Page;
+}
+const { lang, part, page } = Astro.props;
+const w = words(lang);
+const { geodesics, projections, planar } = software;
+---
+<PartPage lang={lang} part={part} page={page}>
+  <p class="il-lede" slot="lede">{w("The same vertices can yield different areas. The method and the reading of edges have to travel with the record.", "Os mesmos vértices podem dar áreas diferentes. O método e a leitura das arestas precisam viajar com o registro.")}</p>
+  <Fragment slot="meta">
+    <Badge kind="example">{w("Illustrative example · computed at build", "Exemplo ilustrativo · calculado na construção do site")}</Badge>
+    <Requirements client:load lang={lang} requirements={answered(page, lang)} />
+  </Fragment>
+
+  <Methods client:load lang={lang} title={page.title[lang]} />
+
+  <ExploreList lang={lang}>
+    <Explore lang={lang} id="edges" columns title={w("Long edges", "Arestas longas")} about={w("A parallel or a geodesic between two distant vertices.", "Um paralelo ou uma geodésica entre dois vértices distantes.")}>
+      <Edges client:visible lang={lang} />
+    </Explore>
+  </ExploreList>
+
+  <Explain lang={lang} items={[
+    ["read", w("How to read", "Como ler"), w("The geodesic area on the ellipsoid is the reference. Each other method is a common choice in GIS software; the square shows the difference at the scale of the map. Equivalents divide an area by 1 cm².", "A área geodésica no elipsoide é a referência. Cada um dos outros métodos é uma escolha comum nos programas de SIG; o quadrado mostra a diferença na escala do mapa. Os equivalentes dividem uma área por 1 cm²."), w("Methods and equivalents", "Métodos e equivalentes")],
+    ["why", w("Why", "Por quê"), w("Fungible tokens are integer counts of an indivisible unit. If the tokens of a property are its area, every party has to reach the same count from the same record, which needs the method, the edges and the software versions declared.", "Tokens fungíveis são contagens inteiras de uma unidade indivisível. Se os tokens de um imóvel são a sua área, cada parte precisa chegar à mesma contagem a partir do mesmo registro, o que pede o método, as arestas e as versões dos programas declarados."), w("Tokens are counts", "Tokens são contagens")],
+    ["data", w("Data", "Dados"), w("In the federal record, the platform computes the area of the polygon, but the area adopted is typed into a field of its own. Protection surfaces have edges about 15 km long.", "No registro federal, a plataforma calcula a área do polígono, mas a área adotada é digitada num campo próprio. As superfícies de proteção têm arestas de cerca de 15 km."), w("The typed area", "A área digitada")],
+  ]} />
+  <p class="il-note"><b>{w("Example.", "Exemplo.")}</b> {w(`Central Park Zoo, New York; geometry © OpenStreetMap contributors (ODbL); vertex cells from Silva, Dietzsch and Shiguemori (2025), Fig. 7b (CC BY 4.0); coordinates with 7 decimals from Silva, Shiguemori and Dietzsch (2025), Fig. 8. Areas with ${geodesics}, ${projections} and ${planar}, computed at build; long edges are synthetic.`, `Zoológico do Central Park, Nova York; geometria © OpenStreetMap contributors (ODbL); células dos vértices de Silva, Dietzsch e Shiguemori (2025), Fig. 7b (CC BY 4.0); coordenadas com 7 casas decimais de Silva, Shiguemori e Dietzsch (2025), Fig. 8. Áreas com ${geodesics}, ${projections} e ${planar}, calculadas na construção do site; as arestas longas são sintéticas.`)}</p>
+</PartPage>

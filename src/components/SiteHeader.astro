@@ -8,8 +8,12 @@ interface Props {
   page?: Page | undefined;
   /** In the opening of a part. The step and the progress come from kit/story.ts. */
   story?: boolean | undefined;
+  /** The name of the first step of the story, when it is not the title of the page: “Start”. */
+  start?: string | undefined;
+  /** Where the reader is, when the page is in no part: the name of its story. */
+  where?: string | undefined;
 }
-const { lang, page, story } = Astro.props;
+const { lang, page, story, start, where } = Astro.props;
 const t = text[lang];
 const part = page && partOf(page);
 const other = page ?? home;
@@ -21,7 +25,7 @@ const languages: Lang[] = ["en", "pt"];
       <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#172540"/><path d="M14 46 L26 18 H50 L38 46 Z" fill="#087F75"/><path d="M26 18 L38 46 M20 32 H44" stroke="#172540" stroke-width="3"/><circle cx="35" cy="27" r="4.5" fill="#E8692D"/></svg>
       <span class="il-brand-name">{t.site}</span>
     </a>
-    {story && <p class="il-rh-where"><span class="sec">{part?.name[lang]}</span><span class="k" data-count></span><b data-step-name>{page?.title[lang]}</b></p>}
+    {story && <p class="il-rh-where"><span class="sec">{part?.name[lang] ?? where}</span><span class="k" data-count></span><b data-step-name>{start ?? page?.title[lang]}</b></p>}
     <nav class="st-nav" aria-label={t.main}>
       <ul class="il-nav">
         {parts.map((item) => <li><a href={href(item.overview, lang)} aria-current={item === part ? "page" : undefined}>{item.name[lang]}</a></li>)}

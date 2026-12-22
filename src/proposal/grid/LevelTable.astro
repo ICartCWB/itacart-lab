@@ -1,0 +1,24 @@
+---
+/** The levels of the grid, from the library, as Table 1 of the paper shows them. */
+import example from "../../generated/example/grid.json";
+import { num, words } from "../../site/format";
+import type { Lang } from "../../site/pages";
+import { LIBRARY } from "../../site/text";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const w = words(lang);
+const head = [w("Level", "Nível"), w("Base and height", "Base e altura"), w("Area", "Área"), w("Codes", "Códigos"), w("Split", "Divisão"), w("Visualization", "Visualização"), w("Analysis", "Análise")];
+const meters = example.squareMeters.map((text) => num(text, lang)).join(w(" and ", " e "));
+const plain = (code: string) => code.replace("(", "");
+const rows = example.levels.map(({ level, side, area, ratio, visualization, analysis }) => [level, num(side, lang), num(area, lang).replace(" ", "\u00a0"), "", ratio || "—", num(visualization, lang), num(analysis, lang)]);
+---
+<div class="il-table-wrap" tabindex="0"><table class="il-table stack"><thead><tr>{head.map((name) => <th scope="col">{name}</th>)}</tr></thead><tbody>
+  <tr>{[0, w("quadrant", "quadrante"), "—", "", "—", "—", "—"].map((cell, i) => <td data-label={head[i]}>{i === 3 ? <code>NE NW SE SW</code> : cell}</td>)}</tr>
+  {rows.map((row, k) => <tr>{row.map((cell, i) => <td data-label={head[i]}>{i === 3 ? <code><span data-code>{plain(example.levels[k]!.codes[0]!)}</span>–<span data-code>{plain(example.levels[k]!.codes[1]!)}</span></code> : cell}</td>)}</tr>)}
+</tbody></table></div><p class="il-note" style="margin:6px 0 0">{w(
+  `Adapted from Silva, Dietzsch and Shiguemori (2025), Table 1, CC BY 4.0: levels 4 and 5 in hectares (${meters} in the paper); rows 0000–0999 as in itacart ${LIBRARY.version}, where row 1000, the polar caps, is not serialized, and column 2004 only spells the extra children of the antimeridian trapezoids.`,
+  `Adaptado de Silva, Dietzsch e Shiguemori (2025), Tabela 1, CC BY 4.0: níveis 4 e 5 em hectares (${meters} no artigo); linhas 0000–0999 como na itacart ${LIBRARY.version}, em que a linha 1000, das calotas polares, não é serializada, e a coluna 2004 só escreve as filhas a mais dos trapézios do antimeridiano.`,
+)}</p>

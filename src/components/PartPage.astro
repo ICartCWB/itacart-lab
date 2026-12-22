@@ -9,10 +9,8 @@ interface Props {
   lang: Lang;
   part: Part;
   page: Page;
-  /** Still without content: shorter than its list of pages. */
-  short?: boolean;
 }
-const { lang, part, page, short } = Astro.props;
+const { lang, part, page } = Astro.props;
 // In the parts whose groups have a subject, the line over the title names the group too.
 const group = part.groups.find((item) => item.about && item.pages.includes(page));
 const place = [part.name, group?.name, group?.about].filter((name) => name !== undefined).map((name) => name[lang]);
@@ -25,7 +23,7 @@ const place = [part.name, group?.name, group?.about].filter((name) => name !== u
       <slot name="lede" />
       {Astro.slots.has("meta") && <div class="il-headmeta"><slot name="meta" /></div>}
     </header>
-    <div class:list={["pp-layout", { "st-short": short }]}>
+    <div class="pp-layout">
       <PartNav lang={lang} part={part} page={page} />
       <div class="pp-main">
         <slot />

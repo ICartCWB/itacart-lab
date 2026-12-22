@@ -1,0 +1,47 @@
+---
+/** Geometric equivalence: one polygon written in many ways; some change only the representation, others move the vertices. */
+import PartPage from "../../components/PartPage.astro";
+import example from "../../generated/example/geometric-equivalence.json";
+import Explain from "../../kit/Explain.astro";
+import Explore from "../../kit/Explore.astro";
+import ExploreList from "../../kit/ExploreList.astro";
+import { Badge } from "../../kit/pieces";
+import Requirements from "../../kit/Requirements";
+import { answered } from "../../kit/requirement-list";
+import { num, words } from "../../site/format";
+import type { Lang, Page, Part } from "../../site/pages";
+import Conventions from "./Conventions";
+import Spellings from "./Spellings";
+
+interface Props {
+  lang: Lang;
+  part: Part;
+  page: Page;
+}
+const { lang, part, page } = Astro.props;
+const w = words(lang);
+const spellings = Object.keys(example.spellings).length;
+const farthest = num(Object.values(example.moved).find((one) => one !== null)!.distance, lang);
+---
+<PartPage lang={lang} part={part} page={page}>
+  <p class="il-lede" slot="lede">{w("One polygon can be written in many ways. Some only change the representation; others move the vertices.", "Um polígono pode ser escrito de muitas maneiras. Algumas só mudam a representação; outras movem os vértices.")}</p>
+  <Fragment slot="meta">
+    <Badge kind="example">{w("Illustrative example · computed at build", "Exemplo ilustrativo · calculado na construção do site")}</Badge>
+    <Requirements client:load lang={lang} requirements={answered(page, lang)} />
+  </Fragment>
+
+  <Spellings client:load lang={lang} title={page.title[lang]} />
+
+  <ExploreList lang={lang}>
+    <Explore lang={lang} id="conv" columns title={w("Each format, its own convention", "Cada formato, a sua convenção")} about={w("Ring direction and coordinates, format by format.", "Sentido do anel e coordenadas, formato por formato.")}>
+      <Conventions client:visible lang={lang} />
+    </Explore>
+  </ExploreList>
+
+  <Explain lang={lang} items={[
+    ["read", w("How to read", "Como ler"), w("The reference spelling is GeoJSON, from V1, counter-clockwise, compact, with 8 decimals. Change one control at a time: the three answers compare the new spelling with the reference.", "A grafia de referência é GeoJSON, a partir do V1, no sentido anti-horário, compacta, com 8 casas decimais. Mude um controle de cada vez: as três respostas comparam a nova grafia com a referência."), w("Reference and changes", "Referência e mudanças")],
+    ["why", w("Why", "Por quê"), w("Simple Features calls two geometries equal when each contains the other, so the same polygon can start at any vertex and run either way. A ledger identifies data by the hash of its bytes, and a cadastre gives each spatial unit one identifier.", "O Simple Features chama duas geometrias de iguais quando cada uma contém a outra, e assim o mesmo polígono pode começar em qualquer vértice e seguir em qualquer sentido. Uma rede imutável identifica os dados pelo hash dos seus bytes, e um cadastro dá a cada unidade espacial um identificador."), w("Equal is not identical", "Igual não é idêntico")],
+    ["data", w("Data", "Dados"), w(`Start, direction, format and writer keep every coordinate, and so do 8 and 7 decimals: the coordinates have 7. Rounding to 6 decimals moves a vertex up to ${farthest}. ${spellings} spellings, ${example.hashes} different hashes: in WKB, 8 and 7 decimals write the same bytes.`, `Início, sentido, formato e escrita mantêm cada coordenada, e o mesmo fazem 8 e 7 casas decimais: as coordenadas têm 7. Arredondar para 6 casas move um vértice até ${farthest}. ${spellings} grafias, ${example.hashes} hashes diferentes: em WKB, 8 e 7 casas escrevem os mesmos bytes.`), w("What moves and what does not", "O que se move e o que não se move")],
+  ]} />
+  <p class="il-note"><b>{w("Example.", "Exemplo.")}</b> {w("Central Park Zoo, New York; geometry © OpenStreetMap contributors (ODbL); vertex cells from Silva, Dietzsch and Shiguemori (2025), Fig. 7b (CC BY 4.0); coordinates with 7 decimals from Silva, Shiguemori and Dietzsch (2025), Fig. 8. Hashes: keccak256, computed at build.", "Zoológico do Central Park, Nova York; geometria © OpenStreetMap contributors (ODbL); células dos vértices de Silva, Dietzsch e Shiguemori (2025), Fig. 7b (CC BY 4.0); coordenadas com 7 casas decimais de Silva, Shiguemori e Dietzsch (2025), Fig. 8. Hashes: keccak256, calculados na construção do site.")}</p>
+</PartPage>

@@ -20,7 +20,7 @@ const names: Record<SetId, string> = {
 /** The number of each page of the results, by its id: 0 is the opening. */
 const NUMBERS: Record<string, number> = { results: 0, "results/grid": 1, "results/library": 2, "results/other-grids": 3, "results/binary": 4, "results/grid-contribution": 5, "results/on-chain": 6 };
 
-/** Which pages read a set, such as “opening, 02 and 04 to 06”. */
+/** Which pages read a set, such as “opening, home, 02 and 04 to 06”. */
 function readBy(pages: readonly string[]): Both {
   const numbers = pages.map((page) => NUMBERS[page]!).filter((number) => number > 0);
   const runs: number[][] = [];
@@ -30,11 +30,11 @@ function readBy(pages: readonly string[]): Both {
     else runs.push([number]);
   }
   const two = (number: number) => `0${number}`;
-  const list = (opening: string, to: string, and: string) => {
-    const items = [...(pages.includes("results") ? [opening] : []), ...runs.flatMap((run) => (run.length > 2 ? [`${two(run[0]!)}${to}${two(run.at(-1)!)}`] : run.map(two)))];
+  const list = (opening: string, home: string, to: string, and: string) => {
+    const items = [...(pages.includes("results") ? [opening] : []), ...(pages.includes("home") ? [home] : []), ...runs.flatMap((run) => (run.length > 2 ? [`${two(run[0]!)}${to}${two(run.at(-1)!)}`] : run.map(two)))];
     return items.length > 1 ? `${items.slice(0, -1).join(", ")}${and}${items.at(-1)}` : items.join("");
   };
-  return { en: list("opening", " to ", " and "), pt: list("abertura", " a ", " e ") };
+  return { en: list("opening", "home", " to ", " and "), pt: list("abertura", "início", " a ", " e ") };
 }
 
 export const frozen = sets.sets.map((entry) => {

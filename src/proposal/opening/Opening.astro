@@ -1,0 +1,60 @@
+---
+/** The opening of Proposal: a story told by the scroll, what each component gives, and the pages of the part. */
+import { Icon } from "../../kit/Icon";
+import { answered } from "../../kit/requirement-list";
+import Layout from "../../layouts/Page.astro";
+import { words } from "../../site/format";
+import { href, results, why, type Lang, type Page, type Part } from "../../site/pages";
+import { LIBRARY } from "../../site/text";
+import { Story } from "./Story";
+
+interface Props {
+  lang: Lang;
+  part: Part;
+  page: Page;
+}
+const { lang, part, page } = Astro.props;
+const w = words(lang);
+const start = w("Start", "Início");
+const questions: Partial<Record<string, string>> = {
+  "proposal/grid": w("What does the grid give a record?", "O que a grade dá a um registro?"),
+  "proposal/canonicalization": w("How does a polygon become one sequence of cells?", "Como um polígono vira uma sequência de células?"),
+  "proposal/geometryblob": w("How is the sequence written in bytes?", "Como a sequência é escrita em bytes?"),
+  "proposal/registry": w("What does the contract keep?", "O que o contrato guarda?"),
+  "proposal/vertical": w("Where do heights go in a two-dimensional grid?", "Onde ficam as alturas numa grade bidimensional?"),
+};
+const gives = [
+  [w("Grid", "Grade"), w("A spatial reference of its own, the unit of area and the hierarchy. Not compactness, not one spelling.", "Uma referência espacial própria, a unidade de área e a hierarquia. Não a compacidade, nem a grafia única.")],
+  [w("Cells as vertices", "Células como vértices"), w("Each vertex becomes a level-13 cell: a representation uncertainty of the order of a centimeter.", "Cada vértice vira uma célula de nível 13: uma incerteza de representação da ordem de um centímetro.")],
+  [w("Canonicalization", "Canonização"), w("One sequence for start, direction and order of parts. It would work for any quantization.", "Uma só sequência para início, sentido e ordem das partes. Funcionaria com qualquer quantização.")],
+  ["GeometryBlob", w("Compactness, by compression of shared prefixes, and a header that declares edges and densification.", "Compacidade, pela compressão dos prefixos comuns, e um cabeçalho que declara arestas e densificação.")],
+  [w("Registration", "Registro"), w("One record per geometry, type, subtype and vertical data; the bytes inline or as contract code.", "Um registro por geometria, tipo, subtipo e dados verticais; os bytes nele mesmo ou como código de contrato.")],
+] as const;
+---
+<Layout lang={lang} page={page} story start={start}>
+  <main id="content">
+    <Story lang={lang} start={start} />
+    <section class="il-section" id="after-story" aria-labelledby="pz-gives-h" data-place>
+      <div class="il-wrap">
+        <p class="il-eyebrow">{part.name[lang]}</p>
+        <h2 class="il-h2" id="pz-gives-h" style="margin-bottom:16px">{w("What each component gives", "O que cada componente dá")}</h2>
+        <ul class="pz-gives">
+          {gives.map(([title, text]) => <li><span class="k">{w("Gives", "Dá")}</span><h3>{title}</h3><p>{text}</p></li>)}
+        </ul>
+        <p class="il-note" style="margin:10px 0 0"><b>{w("Extension.", "Extensão.")}</b> {w("The VerticalBlob adds heights to zoning and infrastructure beside the geometry; the grid stays two-dimensional.", "O VerticalBlob acrescenta alturas ao zoneamento e à infraestrutura, ao lado da geometria; a grade continua bidimensional.")}</p>
+        <h2 class="il-h2" id="in-part" style="margin:40px 0 8px" data-place>{w("In this part", "Nesta parte")}</h2>
+        <p class="il-note" style="margin:0 0 8px">{w("Five pages, one per component. The numbers are the requirements each page addresses.", "Cinco páginas, uma por componente. Os números são os requisitos que cada página atende.")}</p>
+        <ul class="op-pages wy-pages">
+          {part.groups.flatMap((group) => group.pages).map((item) => (
+            <li><a href={href(item, lang)}><span class="n">{item.number}</span><span class="t">{item.name[lang]}</span><span class="d">{questions[item.id]}</span><span class="rq">{answered(item, lang).length > 0 ? answered(item, lang).map(({ number }) => <i>{number}</i>) : <i>ext.</i>}</span></a></li>
+          ))}
+        </ul>
+        <p class="il-note" style="margin-top:20px"><b>{w("Sources.", "Fontes.")}</b> {w(`Grid: Silva, Dietzsch and Shiguemori (2025), CC BY 4.0. Formats and interfaces: itacart ${LIBRARY.version} and the GeometryBlob, VerticalBlob and registry specifications. No restricted item appears in this part.`, `Grade: Silva, Dietzsch e Shiguemori (2025), CC BY 4.0. Formatos e interfaces: itacart ${LIBRARY.version} e as especificações do GeometryBlob, do VerticalBlob e do registro. Nenhum item restrito aparece nesta parte.`)}</p>
+        <div class="op-pager"><a class="il-btn" href={href(why.overview, lang)}>{why.name[lang]}</a><a class="il-btn primary" href={href(results.overview, lang)}>{results.name[lang]}<Icon name="arrowRight" size={16} /></a></div>
+      </div>
+    </section>
+  </main>
+</Layout>
+<script>
+  import "./scroll";
+</script>

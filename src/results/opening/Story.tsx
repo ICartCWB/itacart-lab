@@ -32,7 +32,7 @@ export function Story({ lang }: { lang: Lang }) {
           <Figure lang={lang} steps={all} />
         </div>
         <div class="il-story-tools">
-          <button class="il-story-btn" type="button" aria-pressed="false" aria-label={w("Turn animations off", "Desligar as animações")} data-motion>
+          <button class="il-story-btn" type="button" aria-pressed="false" aria-label={w("Turn animations off", "Desligar animações")} data-motion>
             <Icon name="pause" />
             <Icon name="play" />
           </button>

@@ -1,0 +1,61 @@
+---
+/** The ITACaRT grid: how a cell is divided level by level, the plane it is built on, its borders, and its shape across a quadrant. */
+import PartPage from "../../components/PartPage.astro";
+import Explain from "../../kit/Explain.astro";
+import Explore from "../../kit/Explore.astro";
+import ExploreList from "../../kit/ExploreList.astro";
+import { Badge } from "../../kit/pieces";
+import Requirements from "../../kit/Requirements";
+import { answered } from "../../kit/requirement-list";
+import { words } from "../../site/format";
+import type { Lang, Page, Part } from "../../site/pages";
+import { LIBRARY, LINKS } from "../../site/text";
+import Borders from "./Borders";
+import LevelTable from "./LevelTable.astro";
+import OddCodes from "./OddCodes.astro";
+import Plane from "./Plane";
+import Refinement from "./Refinement";
+import Shapes from "./Shapes";
+
+interface Props {
+  lang: Lang;
+  part: Part;
+  page: Page;
+}
+const { lang, part, page } = Astro.props;
+const w = words(lang);
+const library = `itacart ${LIBRARY.version}`;
+---
+<PartPage lang={lang} part={part} page={page}>
+  <p class="il-lede" slot="lede">{w("A grid built directly on the WGS 84 ellipsoid gives a record its own spatial reference, a unit of area and a hierarchy.", "Uma grade construída diretamente sobre o elipsoide WGS 84 dá ao registro uma referência espacial própria, uma unidade de área e uma hierarquia.")}</p>
+  <Fragment slot="meta">
+    <Badge kind="example">{w("Illustrative example", "Exemplo ilustrativo")} · {library}</Badge>
+    <span class="il-badge paper"><svg class="il-icon" style="width:14px;height:14px" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8" /></svg>{w("Paper", "Artigo")} · CC BY 4.0</span>
+    <Requirements client:load lang={lang} requirements={answered(page, lang)} />
+  </Fragment>
+
+  <Refinement client:load lang={lang} title={page.title[lang]} />
+
+  <ExploreList lang={lang}>
+    <Explore lang={lang} id="plane" title={w("From the ellipsoid to the plane", "Do elipsoide ao plano")} about={w("Quadrants, the parallelogram and the projection.", "Os quadrantes, o paralelogramo e a projeção.")}>
+      <Plane client:visible lang={lang} />
+    </Explore>
+    <Explore lang={lang} id="borders" title={w("Borders", "Bordas")} about={w("Triangles at the prime meridian, trapezoids at the antimeridian.", "Triângulos no meridiano de Greenwich, trapézios no antimeridiano.")}>
+      <Borders client:visible lang={lang} />
+    </Explore>
+    <Explore lang={lang} id="shape" title={w("Shape changes, area does not", "A forma muda, a área não")} about={w("The same parallelogram across the quadrant.", "O mesmo paralelogramo ao longo do quadrante.")}>
+      <Shapes client:visible lang={lang} />
+    </Explore>
+  </ExploreList>
+
+  <Explain lang={lang} items={[
+    ["read", w("How to read", "Como ler"), "", w("Refinement, level by level", "O refinamento, nível por nível")],
+    ["why", w("Why", "Por quê"), w("Because the projection keeps areas, a level-13 cell has 1 cm² at any latitude, except in the antimeridian trapezoids and the polar caps: a count of cells is an area. The prefix of an identifier is the cell of 1 m², 1 ha or 1 km² that contains the vertex. Reading an identifier: Why › Inside a cell.", "Como a projeção conserva as áreas, uma célula de nível 13 tem 1 cm² em qualquer latitude, menos nos trapézios do antimeridiano e nas calotas polares: uma contagem de células é uma área. O prefixo de um identificador é a célula de 1 m², 1 ha ou 1 km² que contém o vértice. Como ler um identificador: Por quê › Dentro da célula."), w("A unit of area and a hierarchy", "Uma unidade de área e uma hierarquia")],
+    ["outside", w("Outside", "Fora"), w(`The definition of the grid, fixed by the version of the library (${library}), and the reference frame of the source coordinates, with its realization and epoch, declared with the data. The survey’s accuracy is not in the cell either.`, `A definição da grade, fixada pela versão da biblioteca (${library}), e o referencial das coordenadas de origem, com a sua realização e época, declarado com os dados. A acurácia do levantamento também não está na célula.`), w("What the identifier does not carry", "O que o identificador não carrega")],
+    ["data", w("Data", "Dados"), "", w("The 14 levels", "Os 14 níveis")],
+  ]}>
+    <Fragment slot="read">{w("The slider shows one parent cell and its children on the projection plane, where all cells of a level are the same parallelogram. Even levels split 1:4 (codes 1–4), odd levels 1:25 (codes ", "O controle mostra uma célula-pai e as suas filhas no plano da projeção, em que todas as células de um nível são o mesmo paralelogramo. Os níveis pares dividem em 1:4 (códigos 1–4) e os ímpares em 1:25 (códigos ")}<OddCodes />{w("). In the NW quadrant the codes grow westward and northward.", "). No quadrante NW os códigos crescem para oeste e para norte.")}</Fragment>
+    <Fragment slot="data"><LevelTable lang={lang} /></Fragment>
+  </Explain>
+  <p class="il-note"><b>{w("Sources.", "Fontes.")}</b> {w(`Refinement drawn with ${library} for V1 of the zoo: an illustrative example, with coordinates from Silva, Shiguemori and Dietzsch (2025), Fig. 8; vertex cells from Silva, Dietzsch and Shiguemori (2025), Fig. 7b, CC BY 4.0; geometry © OpenStreetMap contributors (ODbL). Levels and figures: the same paper, Table 1 and Figs. 1, 4, 5, 6 and 8, drawn again; land of the maps: Natural Earth, public domain. Code, API and installation: `, `Refinamento desenhado com a ${library} para o V1 do zoológico: um exemplo ilustrativo, com coordenadas de Silva, Shiguemori e Dietzsch (2025), Fig. 8; células dos vértices de Silva, Dietzsch e Shiguemori (2025), Fig. 7b, CC BY 4.0; geometria © OpenStreetMap contributors (ODbL). Níveis e figuras: o mesmo artigo, Tabela 1 e Figs. 1, 4, 5, 6 e 8, redesenhadas; terras dos mapas: Natural Earth, domínio público. Código, API e instalação: `)}<a href={LINKS.documentation}>{w("itacart documentation", "documentação da itacart")}</a>.</p>
+</PartPage>

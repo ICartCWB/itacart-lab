@@ -1,0 +1,51 @@
+---
+/** Spatial references: the same vertex of the zoo written as latitude and longitude, as UTM and as a cell. */
+import PartPage from "../../components/PartPage.astro";
+import example from "../../generated/example/spatial-references.json";
+import Documentation from "../../kit/Documentation.astro";
+import Explain from "../../kit/Explain.astro";
+import Explore from "../../kit/Explore.astro";
+import ExploreList from "../../kit/ExploreList.astro";
+import { Badge } from "../../kit/pieces";
+import Requirements from "../../kit/Requirements";
+import { answered } from "../../kit/requirement-list";
+import { words } from "../../site/format";
+import type { Lang, Page, Part } from "../../site/pages";
+import { LIBRARY } from "../../site/text";
+import Grids from "./Grids";
+import Matrix from "./Matrix";
+import References from "./References";
+
+interface Props {
+  lang: Lang;
+  part: Part;
+  page: Page;
+}
+const { lang, part, page } = Astro.props;
+const w = words(lang);
+const library = `itacart ${LIBRARY.version}`;
+---
+<PartPage lang={lang} part={part} page={page}>
+  <p class="il-lede" slot="lede">{w("The same zoo vertex written three ways: what each value carries, and what has to travel beside it.", "O mesmo vértice do zoológico escrito de três maneiras: o que cada valor carrega e o que precisa viajar ao lado dele.")}</p>
+  <Fragment slot="meta">
+    <Badge kind="example">{w("Illustrative example", "Exemplo ilustrativo")} · {library}</Badge>
+    <Requirements client:load lang={lang} requirements={answered(page, lang)} />
+  </Fragment>
+
+  <References client:load lang={lang} title={page.title[lang]} />
+  <Matrix client:visible lang={lang} />
+
+  <ExploreList lang={lang}>
+    <Explore lang={lang} id="grids" title={w("Existing grids as the reference", "Grades existentes como referência")} about={w("Six grids, against what a cadastre asks.", "Seis grades, diante do que um cadastro pede.")}>
+      <Grids client:visible lang={lang} />
+    </Explore>
+  </ExploreList>
+
+  <Explain lang={lang} items={[
+    ["read", w("How to read", "Como ler"), w("Each row is a property a GIS may need. The chip says where it comes from for the selected vertex: written in the value, derived with the CRS or the grid rules, supplied by metadata or a convention, or not available. The last two rows belong to the survey, whatever the notation.", "Cada linha é uma propriedade de que um SIG pode precisar. O selo diz de onde ela vem para o vértice escolhido: escrita no valor, derivada com o SRC ou com as regras da grade, dada por metadados ou por uma convenção, ou indisponível. As duas últimas linhas são do levantamento, qualquer que seja a notação."), w("The chips in the table", "Os selos da tabela")],
+    ["why", w("Why", "Por quê"), w("An identifier means something only with the grid specification, as coordinates need their CRS. The identifier selects one cell; the specification turns it into geometry, area and relations. So the index identifies a spatial unit of a defined, global reference system, not only a rounded coordinate.", "Um identificador só significa algo com a especificação da grade, como as coordenadas precisam do seu SRC. O identificador escolhe uma célula; a especificação a transforma em geometria, área e relações. Assim, o índice identifica uma unidade espacial de um sistema de referência global e definido, não só uma coordenada arredondada."), w("Identifier plus specification", "Identificador mais especificação")],
+    ["data", w("Data", "Dados"), w("How well the vertex was surveyed, the realization and epoch of the frame, and the lineage. EPSG:4326 is a datum ensemble of about 2 m; centimeter work needs a realization and an epoch, such as NAD83(2011) in the United States or SIRGAS 2000 in Brazil.", "Quão bem o vértice foi levantado, a realização e a época do referencial, e a linhagem. O EPSG:4326 é um conjunto de realizações de cerca de 2 m; o trabalho centimétrico pede uma realização e uma época, como o NAD83(2011) nos Estados Unidos ou o SIRGAS 2000 no Brasil."), w("What none of the three records", "O que nenhuma das três registra")],
+  ]} />
+  <p class="il-note"><b>{w("Example.", "Exemplo.")}</b> {w(`Central Park Zoo, New York; geometry © OpenStreetMap contributors (ODbL); vertex cells from Silva, Dietzsch and Shiguemori (2025), Fig. 7b (CC BY 4.0); computed with ${library}, UTM with ${example.utm}. Coordinates: the OpenStreetMap vertices printed in Silva, Shiguemori and Dietzsch (2025), Fig. 8.`, `Zoológico do Central Park, Nova York; geometria © OpenStreetMap contributors (ODbL); células dos vértices de Silva, Dietzsch e Shiguemori (2025), Fig. 7b (CC BY 4.0); calculado com a ${library}, UTM com o ${example.utm}. Coordenadas: os vértices do OpenStreetMap impressos em Silva, Shiguemori e Dietzsch (2025), Fig. 8.`)}</p>
+  <Documentation lang={lang} />
+</PartPage>

@@ -1,0 +1,54 @@
+---
+/** Ledger limits: what one transaction can write, by the gas of a block and the size of a contract, and what a hash on the ledger can say. */
+import PartPage from "../../components/PartPage.astro";
+import example from "../../generated/example/ledger-polygons.json";
+import Explain from "../../kit/Explain.astro";
+import Explore from "../../kit/Explore.astro";
+import ExploreList from "../../kit/ExploreList.astro";
+import { Badge } from "../../kit/pieces";
+import Requirements from "../../kit/Requirements";
+import { answered } from "../../kit/requirement-list";
+import { num, words } from "../../site/format";
+import type { Lang, Page, Part } from "../../site/pages";
+import Custody from "./Custody";
+import Record from "./Record";
+import Works from "./Works";
+
+interface Props {
+  lang: Lang;
+  part: Part;
+  page: Page;
+}
+const { lang, part, page } = Astro.props;
+const w = words(lang);
+const synthetic = example.polygons.slice(1);
+const [fewest, most] = [num(synthetic[0]!.count, lang), num(synthetic[synthetic.length - 1]!.count, lang)];
+const limit = num(example.contractText, lang);
+const word = num(example.hash.wordsText, lang);
+---
+<PartPage lang={lang} part={part} page={page}>
+  <p class="il-lede" slot="lede">{w("Every byte written on a ledger has a cost, and two limits bound what one transaction can write: the gas of a block and the size of a contract.", "Cada byte gravado numa rede imutável tem um custo, e dois limites restringem o que uma transação pode gravar: o gas de um bloco e o tamanho de um contrato.")}</p>
+  <Fragment slot="meta">
+    <Badge kind="example">{w("Illustrative example · computed at build", "Exemplo ilustrativo · calculado na construção do site")}</Badge>
+    <Badge kind="ref">{w("Reference values · cited", "Valores de referência · citados")}</Badge>
+    <Requirements client:load lang={lang} requirements={answered(page, lang)} />
+  </Fragment>
+
+  <Record client:load lang={lang} title={page.title[lang]} />
+
+  <ExploreList lang={lang}>
+    <Explore lang={lang} id="cust" columns title={w("Hash on chain, file elsewhere", "Hash na rede, arquivo em outro lugar")} about={w("Edit or lose the file and see what the record can still say.", "Edite ou perca o arquivo e veja o que o registro ainda pode dizer.")}>
+      <Custody client:visible lang={lang} />
+    </Explore>
+    <Explore lang={lang} id="works" title={w("What others put on chain", "O que outros põem na rede")} about={w("Four works on land and location, side by side.", "Quatro trabalhos sobre terra e localização, lado a lado.")}>
+      <Works client:visible lang={lang} />
+    </Explore>
+  </ExploreList>
+
+  <Explain lang={lang} items={[
+    ["read", w("How to read", "Como ler"), w(`The first meter compares the bytes with the ${limit} bytes that one contract's code can hold. The second shows the gas to store those bytes, which must fit, with the rest of the transaction, in the gas capacity of a block.`, `O primeiro medidor compara os bytes com os ${limit} bytes que o código de um contrato comporta. O segundo mostra o gas para gravar esses bytes, que precisa caber, com o resto da transação, na capacidade de gas de um bloco.`), w("Two limits, two meters", "Dois limites, dois medidores")],
+    ["why", w("Why", "Por quê"), w(`Gas turns the size of what a transaction writes into a cost, and the block limit turns it into a ceiling. Writing a new 32-byte storage word costs ${word} gas; placing code costs 200 gas per byte.`, `O gas transforma o tamanho do que uma transação grava num custo, e o limite do bloco o transforma num teto. Gravar uma nova palavra de armazenamento de 32 bytes custa ${word} de gas; pôr código custa 200 de gas por byte.`), w("Every byte has a cost", "Cada byte tem um custo")],
+    ["data", w("Data", "Dados"), w(`The zoo has 7 vertices; the others are synthetic polygons with ${fewest} to ${most} vertices around it, written with 7 decimals in text and as doubles in WKB.`, `O zoológico tem 7 vértices; os outros são polígonos sintéticos com ${fewest} a ${most} vértices ao redor dele, escritos com 7 casas decimais em texto e em precisão dupla no WKB.`), w("Polygons", "Polígonos")],
+  ]} />
+  <p class="il-note"><b>{w("Example.", "Exemplo.")}</b> {w("Central Park Zoo, New York; geometry © OpenStreetMap contributors (ODbL); vertex cells from Silva, Dietzsch and Shiguemori (2025), Fig. 7b (CC BY 4.0); coordinates with 7 decimals from Silva, Shiguemori and Dietzsch (2025), Fig. 8. Synthetic polygons; bytes and hashes computed at build. Fee schedule and limits: Wood (2022), EIP-170, ACP-176.", "Zoológico do Central Park, Nova York; geometria © OpenStreetMap contributors (ODbL); células dos vértices de Silva, Dietzsch e Shiguemori (2025), Fig. 7b (CC BY 4.0); coordenadas com 7 casas decimais de Silva, Shiguemori e Dietzsch (2025), Fig. 8. Polígonos sintéticos; bytes e hashes calculados na construção do site. Tabela de taxas e limites: Wood (2022), EIP-170, ACP-176.")}</p>
+</PartPage>

@@ -8,7 +8,6 @@
 /* One document for every width. The design has two: at 1080 px and below, the menu and the chips; above, the bar and the list. */
 .st-nav { margin-left: auto; }
 @media (max-width: 350px) { .il-brand-name { font-size: 15px; } }
-.st-alone { margin: 28px 0 56px; }
 @media (max-width: 1080px) {
   .st-nav, .pp-side { display: none; }
   .st-rh .il-tools { margin-left: auto; }
@@ -34,13 +33,6 @@
 /* Straight to the content, for who uses the keyboard. */
 .st-skip { position: absolute; left: 8px; top: 8px; z-index: 50; padding: 10px 14px; border-radius: var(--radius-md); background: var(--surface); color: var(--ink); font-weight: 600; transform: translateY(-200%); }
 .st-skip:focus { transform: none; }
-
-/* A page that is still to come: shorter than its list of pages. */
-.st-short { margin-bottom: 56px; }
-@media (max-width: 1080px) { .st-short { margin-bottom: 0; } .st-short .st-soon { margin-top: 20px; } }
-.st-soon .il-icon { margin-top: 2px; color: var(--orange-ink); }
-.st-soon p { margin: 0; }
-.st-soon b { color: var(--ink); }
 
 /* Targets of 44 px: the buttons of the header have 36 px in the Design System. What is seen keeps its size. */
 .il-iconbtn { position: relative; }
@@ -75,6 +67,14 @@
   .il-stage .panel .il-facts > div:last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
 
+/* In the sections, the facts with long names have two in a row for the same reason. */
+@media (min-width: 1081px) and (max-width: 1300px), (max-width: 480px) {
+  .pg .il-facts.st-two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pg .il-facts.st-two > div:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+@media (max-width: 1080px) { .pg .ex-latgrid .il-facts.st-two { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 380px) { .pg .ex-nest { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
 /* The same words in two places: beside the figure on a wide screen, and under it on the phone. One of them is out of the page, also for who
    listens to it. */
 @media (min-width: 1081px) { .only-narrow { display: none !important; } }
@@ -82,12 +82,19 @@
 .st-plain { display: contents; }
 @media (max-width: 1080px) { .st-split { display: contents; } }
 
+/* In Why and Proposal, the question about the figure is in its corner, and the answer opens under it. */
+.vis:not(.rs-vis) > .stage-tip { position: absolute; top: 12px; right: 12px; }
+.vis:not(.rs-vis) > .il-pop { top: 48px; right: 12px; }
+/* The box of the answer, with its margins, is never wider than the figure: on the phone it left the window. */
+.il-stage .vis > .il-pop { box-sizing: border-box; width: min(376px, calc(100% - 24px)); }
+
 /* Below 1081 px the figure stays under the header while its controls pass below it. They always have 170 px: where the window is low for the
-   two, the top of the figure leaves it. kit/stage.ts gives the height of the figure. Between the phone and that width it has a largest size. */
+   two, the top of the figure leaves it. A slider too comes out from under the figure when it gets the focus. kit/stage.ts gives the height of
+   the figure. Between the phone and that width it has a largest size. */
 @media (max-width: 1080px) {
   .il-stage { --stick: min(var(--nav-height), calc(100svh - var(--figure, 0px) - 170px)); }
   .pg .il-stage:not(.rs-mapstage) > .vis { top: var(--stick); }
-  .il-stage:not(.rs-mapstage) > .panel :is(button, a, summary) { scroll-margin-top: calc(var(--stick) + var(--figure, 0px) + 10px); }
+  .il-stage:not(.rs-mapstage) > .panel :is(button, a, summary, input, select) { scroll-margin-top: calc(var(--stick) + var(--figure, 0px) + 10px); }
 }
 @media (min-width: 681px) and (max-width: 1080px) {
   .il-stage .rs-vis .rs-fig { max-width: 600px; margin-inline: auto; }
@@ -241,3 +248,114 @@ h2[data-place] { scroll-margin-top: calc(var(--header-compact) + 24px); }
     .pg .rs-map .il-rmap .evd i { min-height: 20px; font-size: 11.5px; }
   }
 }
+
+/* A button that has nothing to do at an end of the steps. */
+.il-steps .il-btn[aria-disabled="true"] { opacity: .45; cursor: default; }
+
+/* Proposal: what is chosen in a section, beside what is not. */
+.pz-pair figure { padding-bottom: 5px; border-radius: 10px; }
+.pz-pair figure[data-on] { box-shadow: inset 0 0 0 1.5px var(--map-orange); }
+.il-table td[data-on] { background: var(--orange-wash); }
+.pz-cbar span[data-on] { box-shadow: inset 0 0 0 2px var(--orange); }
+/* The line at the top of the bits leaves the corner of the figure to its question; and the name of a level of two digits fits in a block of two bits. */
+.pz-bitfig > .cap:first-child { padding-right: 36px; }
+@media (max-width: 1080px) { .pz-bitfig > .cap:first-child { min-height: 28px; } }
+.pz-zoom .il-bits .il-bit[data-bits="2"] { padding-inline: 2px; }
+.pz-panel[data-on] { border-color: var(--orange); box-shadow: 0 0 0 1px var(--orange); }
+.pz-half [data-faded] { opacity: .25; }
+/* Dimmed, and still legible (4.5 to 1). */
+.pz-card dd.dim { color: #8b9bb2; }
+.pz-light-flow li.skip { opacity: 1; color: var(--ink-3); }
+.pz-light-flow li.skip.on { color: var(--on-accent); }
+/* The figure of the long edges is taller than half of a phone: what has the focus stops under it, and in a low window the figure goes up with the page. */
+@media (max-width: 1080px) {
+  #m-edges .side :is(button, a) { scroll-margin-top: 520px; }
+  @media (max-height: 780px) { .pg #m-edges .vis { position: relative; top: auto; } #m-edges .side :is(button, a) { scroll-margin-top: 80px; } }
+}
+.pz-vals-l li[data-on] { box-shadow: inset 0 0 0 1.5px var(--orange); }
+/* In the opening of Proposal, a layer that is not there yet is not there for the keyboard either. */
+.il-story.pz .il-story-stage .pz-ly { visibility: hidden; }
+.il-story.pz.s1 .pz-stack.on .l1, .il-story.pz.s2 .pz-stack.on .l2, .il-story.pz.s3 .pz-stack.on .l3, .il-story.pz.s4 .pz-stack.on .l4, .il-story.pz.s5 .pz-stack.on .l5, .il-story.pz.s6 .pz-stack.on .l6 { visibility: visible; }
+/* The opening of Proposal in a window lower than the one of the frame: the layers share the height that there is, and the map gets denser. */
+.il-story.pz { --story-stage: max(52svh, 372px); }
+@media (max-width: 340px) { .il-story.pz { --story-stage: max(52svh, 382px); } }
+@media (min-width: 1081px) {
+  @container figure (max-height: 740px) {
+    .pz-stage .pz-scene { inset: 56px 60px 40px 18px; }
+    .pz-stage .pz-stack { gap: 6px; }
+    .pz-stage .pz-ly { flex: 0 1 84px; min-height: 0; padding-block: 4px; }
+    .pz-stage .pz-ly svg { height: 48px; }
+    .pz-map .il-rmap { gap: 4px; }
+    .pz-map .il-rmap :is(.hd, section) { gap: 3px 8px; }
+    .pz-map .il-rmap h3 { padding: 5px 9px; font-size: 13px; line-height: 16px; }
+    .pz-map .il-rmap section > button { min-height: 0; padding: 4px 9px; }
+    .pz-map .il-rmap .cmp { min-height: 0; padding: 3px; gap: 3px; }
+    .pz-map.filled .il-rmap .cmp i { min-height: 17px; font-size: 10.5px; line-height: 13px; }
+    .pz-map .ext { padding: 4px 10px; }
+  }
+  @container figure (max-height: 620px) {
+    .pz-stage .pz-ly .g { margin-top: 0; font-size: 12px; line-height: 15px; }
+    .pz-stage .pz-ly .t { font-size: 15px; line-height: 18px; }
+    .pz-stage .pz-ly .n { font-size: 10px; line-height: 12px; }
+    .pz-map .il-rmap .hd { display: none; }
+    .pz-map .full { display: none; }
+    .pz-map .il-rmap .short { display: inline; }
+    .pz-map .il-rmap section > button { padding-block: 3px; }
+  }
+}
+@media (max-width: 1080px) {
+  @container figure (max-height: 430px) {
+    .pg .pz-stage .pz-scene, .pg .pz-stage .pz-scene.pz-map { inset: 36px 46px 38px 10px; }
+    .pg .pz-stage .pz-stack { gap: 4px; }
+    .pg .pz-stage .pz-ly { flex: 0 1 58px; min-height: 0; padding-block: 3px; }
+    .pg .pz-stage .pz-ly .g { display: none; }
+    .pg .pz-stage .pz-ly svg { height: 30px; }
+    .pg .pz-map .il-rmap { gap: 2px; }
+    .pg .pz-map .il-rmap .hd { display: none; }
+    .pg .pz-map .il-rmap section { gap: 2px 5px; }
+    .pg .pz-map .il-rmap h3 { padding: 0 6px; line-height: 13px; }
+    .pg .pz-map .il-rmap section > button { min-height: 24px; padding: 1px 6px; line-height: 11.5px; }
+    .pg .pz-map .ext { padding: 2px 7px; font-size: 10px; line-height: 12px; }
+    .pg .pz-map .ext .full { display: none; }
+    .pg .pz-map.filled .il-rmap .cmp { gap: 2px; }
+    .pg .pz-map.filled .il-rmap .cmp i { min-height: 14px; font-size: 9.5px; line-height: 11px; padding: 0 5px; }
+  }
+  @container figure (min-height: 431px) and ((max-height: 438px) or ((max-height: 460px) and (max-width: 380px))) {
+    .pg .pz-stage .pz-scene.pz-map { inset: 38px 44px 38px 10px; }
+    .pg .pz-stage .pz-stack { inset: 36px 46px 38px 10px; gap: 4px; }
+    .pg .pz-stage .pz-ly { min-height: 0; padding-block: 3px; }
+    .pg .pz-stage .pz-ly .g { margin-top: 0; font-size: 10.5px; line-height: 12px; }
+    .pg .pz-stage .pz-ly .t { line-height: 16px; }
+    .pg .pz-stage .pz-ly .n { line-height: 11px; }
+  }
+}
+/* The full map is a little taller than its room in the frame of the phone. */
+@media (max-width: 1080px) {
+  @container figure (min-height: 438.1px) and (max-height: 460px) { .pg .pz-stage .pz-scene.pz-map.filled { bottom: 35px; } }
+}
+/* The still figures of the opening of Proposal: the layers so far, or the map, in the flow of the page. */
+.st-still .pz-stage { position: static; padding: 16px; border-radius: var(--radius-lg); background: var(--map); print-color-adjust: exact; }
+.st-still .pz-scene, .pg .st-still .pz-scene.pz-map { position: static; inset: auto; overflow: visible; }
+.st-still .pz-stage { box-sizing: border-box; min-height: 160px; }
+.pg .st-still .pz-rr .lb { display: inline; }
+.st-still .pz-rr { position: static; margin-bottom: 12px; }
+.st-still .pz-rr .lit { background: var(--map-teal); color: #0c1526; box-shadow: none; }
+.st-still .pz-ly { opacity: 1; transform: none; cursor: default; }
+.st-still .pz-ly.now { box-shadow: inset 0 0 0 2px var(--map-orange); }
+.pz-said { font-size: 14px; line-height: 22px; }
+/* The maps of the paper drawn again: always on white, as the plate that holds them. */
+.pz-atlas { display: block; width: 100%; height: auto; background: #fff; border: 1px solid #c9d1dc; box-sizing: border-box; }
+.pz-paper figure[data-on] .pz-atlas { border-color: #c2410c; box-shadow: 0 0 0 1px #c2410c; }
+.pz-paper figure[data-on] figcaption { color: #14233b; font-weight: 600; }
+.pz-atlas .land { fill: #cfd6df; }
+.pz-atlas .grid { fill: none; stroke: #087f75; stroke-width: 1.1; }
+.pz-atlas .one { fill: #f28a55; }
+.pz-atlas .zone { fill: rgba(242, 138, 85, .38); }
+.pz-atlas .edge { fill: none; stroke: #172540; stroke-width: 3; stroke-dasharray: 10 6; }
+.pz-atlas text { fill: #172540; font: 500 19px var(--font-mono); paint-order: stroke; stroke: rgba(255, 255, 255, .85); stroke-width: 4px; stroke-linejoin: round; }
+.pz-atlas .name { font: italic 500 19px var(--font-sans); }
+.pz-atlas .quad { font-weight: 600; fill: #3b4a62; }
+.pz-atlas .big { fill: #a33a0a; font: 600 21px var(--font-sans); }
+.pz-tree mark { color: var(--orange-ink); background: var(--orange-wash); font-weight: 600; }
+/* A phrase of the takeaway that needs two lines starts both at the left, like the text around it. */
+.rs-tk { text-align: left; }

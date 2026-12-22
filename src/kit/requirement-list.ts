@@ -91,8 +91,19 @@ export const requirement = (number: number, lang: Lang): Requirement => {
   return { number, ...found };
 };
 
-/** The requirements that the results of each page answer. */
+/** The requirements that each page leads to, in Why, that its component addresses, in Proposal, and that its results answer, in Results. */
 const answers: Partial<Record<string, readonly number[]>> = {
+  "why/spatial-references": [1, 2],
+  "why/inside-a-cell": [2],
+  "why/cell-indexed-geometries": [2, 7],
+  "why/geometric-equivalence": [3, 4],
+  "why/implicit-choices": [4, 5, 6],
+  "why/ledger-limits": [7],
+  "why/quantization": [1],
+  "proposal/grid": [1, 2],
+  "proposal/canonicalization": [1, 3, 6],
+  "proposal/geometryblob": [3, 4, 6, 7],
+  "proposal/registry": [2, 3, 4, 5, 7],
   "results/grid": [1, 2],
   "results/library": [2, 4, 5, 6],
   "results/other-grids": [2],
