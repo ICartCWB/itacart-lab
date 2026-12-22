@@ -16,6 +16,8 @@ const withoutComments = {
 // Static HTML, one file for each address: /why is why.html. Scripts and styles stay in their own files, so that they can be read and checked.
 // The sheets are not minified: a minifier writes the values in another way, and the computed style would no longer be the one of the design.
 export default defineConfig({
+  // The public address of the site, written only here: the canonical address, the other language, the site map and the cards of a shared link read it.
+  site: "https://itacart-lab.vercel.app",
   output: "static",
   trailingSlash: "never",
   build: { format: "file", inlineStylesheets: "never" },

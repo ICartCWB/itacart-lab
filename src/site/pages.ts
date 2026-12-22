@@ -131,3 +131,10 @@ export const allPages: Page[] = [home, ...parts.flatMap(pagesOf), about, data];
 export const partOf = (target: Page): Part | undefined => parts.find((part) => pagesOf(part).includes(target));
 
 export const href = (target: Page, lang: Lang): string => `/${target.path[lang]}`;
+
+/** The same page in each language, as a search engine reads it, with the one of who speaks neither; “site” is the public address. */
+export const alternates = (target: Page, site: URL): [language: string, address: string][] => [
+  ["en", new URL(href(target, "en"), site).href],
+  ["pt-BR", new URL(href(target, "pt"), site).href],
+  ["x-default", new URL(href(target, "en"), site).href],
+];

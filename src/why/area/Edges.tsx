@@ -79,13 +79,19 @@ export default function Edges({ lang }: { lang: Lang }) {
             <text class="m-lbl" x="48" y="66">
               {w("along the parallel", "ao longo do paralelo")}
             </text>
-            <text class="m-lbl" x="296" y="236">
+            <text class="m-lbl ae-low" x="296" y="236">
               {w("geodesic", "geodésica")}
             </text>
             <text class="m-lbl" x="296" y="156">
               {num(edge.offset)}
             </text>
-            <text class="m-lbl b" x="40" y="286">
+            <text class="m-lbl b ae-two" x="40" y="264">
+              {w(`offset exaggerated ×${edge.exaggeration}`, `afastamento exagerado ×${num(edge.exaggeration)}`)}
+            </text>
+            <text class="m-lbl b ae-two" x="40" y="286">
+              {w(`${edge.segments} segment(s) drawn as chords`, `${edge.segments} segmento(s) em cordas`)}
+            </text>
+            <text class="m-lbl b ae-one" x="40" y="286">
               {w(`offset exaggerated ×${edge.exaggeration} · ${edge.segments} segment(s) drawn as chords`, `afastamento exagerado ×${num(edge.exaggeration)} · ${edge.segments} segmento(s) em cordas`)}
             </text>
           </svg>

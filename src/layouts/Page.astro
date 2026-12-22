@@ -9,7 +9,7 @@ import tokensCss from "../styles/tokens.css?url";
 import whyCss from "../styles/why.css?url";
 import SiteFooter from "../components/SiteFooter.astro";
 import SiteHeader from "../components/SiteHeader.astro";
-import { href, partOf, type Lang, type Page } from "../site/pages";
+import { alternates, href, partOf, type Lang, type Page } from "../site/pages";
 import { LANGUAGE_TAG, text } from "../site/text";
 
 interface Props {
@@ -28,7 +28,11 @@ const { lang, page, title, story, start, where } = Astro.props;
 const t = text[lang];
 const part = page && partOf(page);
 const names = page?.id === "home" ? [t.site] : [title ?? page?.title[lang], part?.name[lang], t.site];
-const languages: Lang[] = ["en", "pt"];
+const heading = names.filter(Boolean).join(", ");
+// Every address is complete: a search engine and a network that shows a card of the page read them out of the site.
+const site = Astro.site!;
+const address = page && new URL(href(page, lang), site).href;
+const LOCALE: Record<Lang, string> = { en: "en_US", pt: "pt_BR" };
 
 // The order is part of the design: the Design System, then the sheet of the part, then what the site adds.
 const ofPart: Record<string, string[]> = { why: [exploreCss, whyCss], proposal: [exploreCss], results: [resultsCss], data: [resultsCss] };
@@ -39,12 +43,29 @@ const sheets = [fontsCss, tokensCss, componentsCss, ...(ofPart[part?.id ?? page?
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{names.filter(Boolean).join(", ")}</title>
+    <title>{heading}</title>
     <meta name="description" content={t.description} />
-    <meta name="robots" content="noindex" />
+    {!page && <meta name="robots" content="noindex" />}
     <meta name="author" content="Israel Nunes" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    {page && languages.map((code) => <link rel="alternate" hreflang={LANGUAGE_TAG[code]} href={href(page, code)} />)}
+    {address && <link rel="canonical" href={address} />}
+    {page && alternates(page, site).map(([code, url]) => <link rel="alternate" hreflang={code} href={url} />)}
+    {address && (
+      <Fragment>
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content={t.site} />
+        <meta property="og:title" content={heading} />
+        <meta property="og:description" content={t.description} />
+        <meta property="og:url" content={address} />
+        <meta property="og:locale" content={LOCALE[lang]} />
+        <meta property="og:locale:alternate" content={LOCALE[lang === "en" ? "pt" : "en"]} />
+        <meta property="og:image" content={new URL("/card.png", site).href} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content={t.card} />
+        <meta name="twitter:card" content="summary_large_image" />
+      </Fragment>
+    )}
     {sheets.map((url) => <link rel="stylesheet" href={url} />)}
     <script is:inline src="/theme.js"></script>
     <link rel="stylesheet" href="/open.css" media="print" />

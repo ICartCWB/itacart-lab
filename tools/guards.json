@@ -196,6 +196,11 @@
       "sha256": "51d853be1640b205f8392d9aaf0932b422083787d3838e5ec757b9f43bbb1f12",
       "source": "Drawn from the public table cell-reach-map, with the land outline of Natural Earth 1:110m (public domain, by world-atlas 2.0.2)",
       "shows": "The reach of the level-13 cell over the whole globe: no item of the base and no private geometry"
+    },
+    "public/card.png": {
+      "sha256": "85c5b0fa70da1d59a64d854e512f0edef22ac343405092738592d1754cfdcfb0",
+      "source": "Drawn from the figure of Proposal, The ITACaRT grid, with the fonts of the site",
+      "shows": "The card of a shared link: the name of the site beside a cell split into 25; no coordinate, no item of the base and no private geometry"
     }
   },
   "package_files_sha256": {

@@ -359,3 +359,6 @@ h2[data-place] { scroll-margin-top: calc(var(--header-compact) + 24px); }
 .pz-tree mark { color: var(--orange-ink); background: var(--orange-wash); font-weight: 600; }
 /* A phrase of the takeaway that needs two lines starts both at the left, like the text around it. */
 .rs-tk { text-align: left; }
+
+/* On a phone, the codes inside the cells of Proposal, The ITACaRT grid, at 9 px or more: the drawing shrinks, and they grow to make up for it. */
+@media (max-width: 480px) { .pg .pz-klbl { font-size: 16px; } }

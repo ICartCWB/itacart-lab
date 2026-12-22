@@ -1,4 +1,5 @@
 /** Texts of the frame of the pages: header, navigation, footer and the notice of a page that is still to come. */
+import deposit from "./deposit.json";
 import type { Lang } from "./pages";
 
 export const AUTHOR = { name: "Israel Nunes", url: "https://github.com/ICartCWB" };
@@ -25,6 +26,7 @@ const en = {
   citeLibrary: ["Library: Silva, I. N.", ", version {version}, {date}. PyPI."],
   citeData: "Data and results: Silva, I. N. ITACaRT Web Lab deposit, doi:",
   reserved: "[reserved]",
+  card: "ITACaRT Web Lab, beside a cell of the grid split into 25 equal parallelograms",
   resources: "Resources",
   documentation: "Documentation",
   package: "Python package on PyPI",
@@ -54,6 +56,7 @@ const pt: Text = {
   citeLibrary: ["Biblioteca: Silva, I. N.", ", versão {version}, de {date}. PyPI."],
   citeData: "Dados e resultados: Silva, I. N. Depósito do ITACaRT Web Lab, doi:",
   reserved: "[reservado]",
+  card: "ITACaRT Web Lab, ao lado de uma célula da grade dividida em 25 paralelogramos iguais",
   resources: "Recursos",
   documentation: "Documentação",
   package: "Pacote Python no PyPI",
@@ -71,6 +74,10 @@ export const PAPER = {
   journal: "Revista Brasileira de Cartografia",
   after: ", v. 77, 2025. doi:10.14393/rbcv77n0a-79281",
 };
+
+/** The deposit with the data and the results, from the file that writes the deposit too: null until it has a DOI. */
+const doi = deposit.doi as string | null;
+export const DEPOSIT = doi === null ? null : { ...deposit, doi };
 
 /** Of the texts, the figures and the data. The code is under the MIT license, in the file LICENSE. */
 export const LICENSE = { name: "CC BY 4.0", url: "https://creativecommons.org/licenses/by/4.0/" };

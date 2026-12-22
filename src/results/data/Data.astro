@@ -5,7 +5,7 @@ import { FoldedTable, FrozenBadge, Term } from "../../kit/pieces";
 import Layout from "../../layouts/Page.astro";
 import { num as write, words } from "../../site/format";
 import type { Lang, Page } from "../../site/pages";
-import { AUTHOR, LIBRARY, LICENSE, LINKS, PAPER, text } from "../../site/text";
+import { AUTHOR, DEPOSIT, LIBRARY, LICENSE, LINKS, PAPER, text } from "../../site/text";
 import * as data from "./data";
 
 interface Props {
@@ -43,8 +43,8 @@ const bibtex = {
   author    = {Silva, Israel Nunes da},
   title     = {{ITACaRT Web Lab}: data and results},
   publisher = {Zenodo},
-  version   = {[reserved]},
-  doi       = {[reserved]},
+${DEPOSIT ? `  year      = {${DEPOSIT.date.slice(0, 4)}},\n` : ""}  version   = {${DEPOSIT?.version ?? "[reserved]"}},
+  doi       = {${DEPOSIT?.doi ?? "[reserved]"}},
   note      = {ORCID ${ORCID}}
 }`,
 };
@@ -151,10 +151,10 @@ const heads = {
         </div>
         <div class="rs-card">
           <h3>{w("The data and the results", "Os dados e os resultados")}</h3>
-          <p>Silva, I. N. <i>ITACaRT Web Lab: data and results</i>. Zenodo, {w("version", "versão")} <span class="rs-pending">{reserved}</span>. doi:<span class="rs-pending">{reserved}</span>. ORCID <a href={`https://orcid.org/${ORCID}`}>{ORCID}</a>.</p>
+          <p>Silva, I. N. <i>ITACaRT Web Lab: data and results</i>. Zenodo, {w("version", "versão")} {DEPOSIT ? <Fragment>{DEPOSIT.version}, <span class="rs-nw">{DEPOSIT.date}</span></Fragment> : <span class="rs-pending">{reserved}</span>}. doi:{DEPOSIT ? <a href={`https://doi.org/${DEPOSIT.doi}`}>{DEPOSIT.doi}</a> : <span class="rs-pending">{reserved}</span>}. ORCID <a href={`https://orcid.org/${ORCID}`}>{ORCID}</a>.</p>
           <p style="margin:0">BibTeX <Copy lang={lang} from="bibtex-data" what={w("the BibTeX of the data", "o BibTeX dos dados")} /></p>
           <pre class="rs-bib" id="bibtex-data">{bibtex.data}</pre>
-          <p class="il-note" style="margin:8px 0 0">{w("The deposit holds the same public package the site reads; its DOI is reserved until publication.", "O depósito guarda o mesmo pacote público que o site lê; o DOI fica reservado até a publicação.")}</p>
+          <p class="il-note" style="margin:8px 0 0">{DEPOSIT ? w("The deposit holds the same public package the site reads.", "O depósito guarda o mesmo pacote público que o site lê.") : w("The deposit holds the same public package the site reads; its DOI is reserved until publication.", "O depósito guarda o mesmo pacote público que o site lê; o DOI fica reservado até a publicação.")}</p>
         </div>
       </div>
     </section>

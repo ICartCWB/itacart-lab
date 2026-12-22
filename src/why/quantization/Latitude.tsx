@@ -84,7 +84,7 @@ export default function Latitude({ lang }: { lang: Lang }) {
         </Takeaway>
       </div>
       <div class="chartw">
-        <div class="il-chart">
+        <div class="il-chart ex-chart">
           <p class="ttl">{w("Area against latitude", "Área conforme a latitude")}</p>
           <p class="sub">{said.chart}</p>
           <svg viewBox="0 0 520 230" style="width:100%;height:auto" role="img" aria-label={said.chart}>
@@ -102,10 +102,10 @@ export default function Latitude({ lang }: { lang: Lang }) {
                 {degrees}°
               </text>
             ))}
-            <text x={s.right} y={s.height - 2} text-anchor="end">
+            <text class="ax-x" x={s.right} y={s.height - 2} text-anchor="end">
               latitude, ° N
             </text>
-            <text x="4" y="10">
+            <text class="ax-y" x="4" y="10">
               {w("area, cm²", "área, cm²")}
             </text>
             <path d={`M${regions.map(({ area }, i) => `${s.x(i).toFixed(1)} ${s.y(area).toFixed(1)}`).join(" L")}`} fill="none" stroke="var(--series-1)" stroke-width="2.5" />

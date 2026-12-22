@@ -1,6 +1,6 @@
 ---
 import type { Lang } from "../site/pages";
-import { AUTHOR, LIBRARY, LICENSE, LINKS, PAPER, text } from "../site/text";
+import { AUTHOR, DEPOSIT, LIBRARY, LICENSE, LINKS, PAPER, text } from "../site/text";
 
 interface Props {
   lang: Lang;
@@ -27,7 +27,7 @@ const links = [
         <h4 aria-level="2">{t.cite}</h4>
         <p class="il-cite">{PAPER.before} <i>{PAPER.journal}</i>{PAPER.after}</p>
         <p class="il-cite">{t.citeLibrary[0]} <i>itacart</i>{versioned}</p>
-        <p class="il-cite">{t.citeData}<span class="il-ph">{t.reserved}</span></p>
+        <p class="il-cite">{t.citeData}{DEPOSIT ? <a href={`https://doi.org/${DEPOSIT.doi}`}>{DEPOSIT.doi}</a> : <span class="il-ph">{t.reserved}</span>}</p>
       </div>
       <div>
         <h4 aria-level="2">{t.resources}</h4>

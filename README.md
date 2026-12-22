@@ -64,6 +64,12 @@ What the reader chooses is in the address, as in `/results/on-chain?limit=8&open
 `/results#step-3`: a link, a reload and the other language show the same view. All the content is in the HTML. On paper and without scripts,
 everything is open, and each step of a story has a figure of its own; so it is in a window too low for the figure and the steps.
 
+## The address
+
+The public address is written once, as `site`, in `astro.config.mjs`: the canonical address of each page, the link to the other language, the site map,
+`robots.txt` and the card of a shared link read it. `tests/test_pages.py` and the deposit repeat it on purpose. Only the page of an address that does not
+exist asks search engines to leave it out.
+
 ## The guards
 
 `tools/guards.py` stops the build and the commit. It looks at the package, at the repository and at the built pages, for: files that are not
@@ -83,6 +89,15 @@ python -I tools/export_public.py --frozen DIR --map MAP.json --out public-data
 
 The rules of the export, table by table, are a private file: they are not in this repository. With `--check`, nothing is written, and the
 package on disk has to be equal to the one the rules give.
+
+## The deposit
+
+```
+python -I tools/deposit.py --out FILE.zip
+```
+
+Writes the zip for the repository of data: `public-data/`, byte by byte, with a README, a citation file and the fields of the form. Its version, its date
+and its DOI are in `src/site/deposit.json`, which the footer and the page of data read too. While the DOI is `null`, the pages say “[reserved]”.
 
 ## License
 

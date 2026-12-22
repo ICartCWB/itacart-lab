@@ -41,7 +41,7 @@ export default function Count({ lang }: { lang: Lang }) {
 
   return (
     <>
-      <div class="il-chart">
+      <div class="il-chart ex-chart">
         <p class="ttl">{w("Cells per level, log scale", "Células por nível, escala logarítmica")}</p>
         <p class="sub">{w("Vertex cells stay at seven; coverage multiplies by 4 or 25 per level.", "As células dos vértices ficam em sete; a cobertura se multiplica por 4 ou 25 a cada nível.")}</p>
         <Spots scale={PLACE} label={w("Levels", "Níveis")} spots={spots} chosen={String(level)} choose={(id) => chooseLevel(Number(id))}>
@@ -69,7 +69,7 @@ export default function Count({ lang }: { lang: Lang }) {
                 </text>
               </>
             ))}
-            <text x="8" y="8" text-anchor="start">
+            <text class="ax-y" x="8" y="8" text-anchor="start">
               {w("cells", "células")}
             </text>
             <path class="axis" d={`M${LEFT} ${BOTTOM} H${RIGHT}`} />
@@ -78,7 +78,7 @@ export default function Count({ lang }: { lang: Lang }) {
                 {one.level}
               </text>
             ))}
-            <text x={RIGHT} y="238" text-anchor="end">
+            <text class="ax-x" x={RIGHT} y="238" text-anchor="end">
               {w("level", "nível")}
             </text>
             <path d={line(counted)} fill="none" stroke="var(--series-1)" stroke-width="2.5" />

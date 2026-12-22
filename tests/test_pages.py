@@ -69,6 +69,8 @@ NAMES = {"1,000", "1,023", "1,024", "4,095", "4,096", "24,576", "1,200", "3.5"}
 # The only image of the site: the reach of the cell, drawn from the grid itself.
 IMAGES = {"/results/grid": ["reach-of-the-cell"]}
 
+SITE = "https://itacart-lab.vercel.app"
+
 NUMBER = re.compile(r"\d[\d.,]*\d|\d")
 # Dates, versions and addresses of documents are written in the same way in the two languages, and are not results.
 FIXED = re.compile(r"\d{4}-\d\d-\d\d|(?<![\d.])\d{1,2}\.\d{1,2}\.\d{1,2}(?!\d|\.\d)|\b10\.\d{4,5}/[\w./-]+|(?:Python|GeographicLib) \d\.\d+|CC BY 4\.0|Open Font License 1\.1|ODbL 1\.0")
@@ -162,6 +164,39 @@ class Pages(unittest.TestCase):
                 pair = [(english, "en", "true" if language == "en" else None), (portuguese, "pt-BR", "true" if language == "pt-BR" else None)]
                 self.assertEqual(links, pair * 2, address)
 
+    def test_the_public_address(self):
+        """The canonical address, the two languages and the card of a shared link, all complete, and the same pages in the site map."""
+        for english, portuguese in PAIRS.items():
+            same = [("en", SITE + english), ("pt-BR", SITE + portuguese), ("x-default", SITE + english)]
+            for address in (english, portuguese):
+                page = self.pages[address]
+                self.assertEqual([a["href"] for a, _ in page.all("link", rel="canonical")], [SITE + address], address)
+                self.assertEqual([(a["hreflang"], a["href"]) for a, _ in page.all("link", rel="alternate")], same, address)
+                card = {a["property"]: a["content"] for a, _ in page.all("meta") if "property" in a}
+                self.assertEqual((card["og:url"], card["og:title"]), (SITE + address, page.all("title")[0][1]), address)
+                self.assertTrue((self.dist / card["og:image"].removeprefix(SITE + "/")).is_file(), address)
+        listed = re.findall(r"<loc>(.*?)</loc>", (self.dist / "sitemap.xml").read_text(encoding="utf-8"))
+        self.assertEqual(sorted(listed), sorted(SITE + address for address in self.pages))
+        robots = (self.dist / "robots.txt").read_text(encoding="utf-8")
+        self.assertIn(f"Sitemap: {SITE}/sitemap.xml", robots)
+        self.assertNotIn("Disallow", robots)
+        self.assertNotIn("noindex", (ROOT / "vercel.json").read_text(encoding="utf-8"))
+
+    def test_the_page_of_no_address_is_not_listed(self):
+        page = Reader((self.dist / "404.html").read_text(encoding="utf-8"))
+        self.assertEqual(page.all("meta", name="robots")[0][0]["content"], "noindex")
+        self.assertEqual(page.all("link", rel="canonical") + page.all("link", rel="alternate"), [])
+
+    def test_the_deposit_is_cited_in_the_same_way_everywhere(self):
+        doi = json.loads((ROOT / "src" / "site" / "deposit.json").read_text(encoding="utf-8"))["doi"]
+        for address in self.pages:
+            text = self.file(address).read_text(encoding="utf-8")
+            if doi is None:
+                self.assertRegex(text, r"\[(?:reserved|reservado)\]", address)
+            else:
+                self.assertEqual(len(self.pages[address].all("a", href="https://doi.org/" + doi)), 2 if address in ("/data", "/pt/dados") else 1, address)
+                self.assertNotRegex(text, r"\[(?:reserved|reservado)\]", address)
+
     def test_every_address_of_the_site_exists(self):
         for address, page in self.pages.items():
             for tag, attribute in (("a", "href"), ("link", "href"), ("script", "src")):
@@ -178,7 +213,7 @@ class Pages(unittest.TestCase):
             with self.subTest(address):
                 self.assertEqual(len(page.all("h1")), 1)
                 titles.add((page.all("html")[0][0]["lang"], page.all("title")[0][1]))
-                self.assertEqual(page.all("meta", name="robots")[0][0]["content"], "noindex")
+                self.assertEqual(page.all("meta", name="robots"), [], "a page that search engines may not list")
                 # The credit of the author, in the footer; the page About has his profile before it.
                 self.assertIn("Israel Nunes", [text for _, text in page.all("a", href="https://github.com/ICartCWB")])
                 self.assertEqual(len(page.all("div", role="note")), 0, "a page says that it is not finished")

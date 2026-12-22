@@ -31,3 +31,18 @@
 @media (min-width: 1301px) { .pg .side .il-facts.st-two:not(.ex-facts4) { grid-template-columns: repeat(3, minmax(min-content, 1fr)); } }
 /* The labels of the drawing of the long edges have the color of the map around their letters, as the names of a map: the chords cross them. */
 .ae-par ~ text.m-lbl { paint-order: stroke; stroke: var(--map); stroke-width: 4px; stroke-linejoin: round; }
+/* On a phone a drawing shrinks to about half its units, and its words with it: there they are larger, so that they are read at 9 px or more.
+   The words under the long edges, which would not fit in one line, take two. */
+.ae-two { display: none; }
+@media (max-width: 480px) {
+  .pg .il-stage .ex-map > .m-svg .m-lbl { font-size: 20px; }
+  .pg .figs > .vis > .m-svg .m-lbl { font-size: 20px; }
+  .ae-low { transform: translateY(6px); }
+  .ae-one { display: none; }
+  .ae-two { display: inline; }
+  .pg .ex-chart svg { overflow: visible; }
+  .pg .ex-chart svg text { font-size: 18px; }
+  /* The names of the axes step away from the values beside them, which are larger too. */
+  .pg .ex-chart .ax-y { transform: translateY(-12px); }
+  .pg .ex-chart .ax-x { transform: translateY(8px); }
+}
