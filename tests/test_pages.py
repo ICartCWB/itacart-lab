@@ -1,5 +1,6 @@
 """The pages of the site: 24 in each language, each one with its pair, its navigation and its credits. The numbers come from the tables, and
 those of the illustrative example, from its generator."""
+import html
 import json
 import re
 import unittest
@@ -188,7 +189,8 @@ class Pages(unittest.TestCase):
         self.assertEqual(page.all("link", rel="canonical") + page.all("link", rel="alternate"), [])
 
     def test_the_deposit_is_cited_in_the_same_way_everywhere(self):
-        doi = json.loads((ROOT / "src" / "site" / "deposit.json").read_text(encoding="utf-8"))["doi"]
+        deposit = json.loads((ROOT / "src" / "site" / "deposit.json").read_text(encoding="utf-8"))
+        doi = deposit["doi"]
         for address in self.pages:
             text = self.file(address).read_text(encoding="utf-8")
             if doi is None:
@@ -196,6 +198,9 @@ class Pages(unittest.TestCase):
             else:
                 self.assertEqual(len(self.pages[address].all("a", href="https://doi.org/" + doi)), 2 if address in ("/data", "/pt/dados") else 1, address)
                 self.assertNotRegex(text, r"\[(?:reserved|reservado)\]", address)
+                words = " ".join(html.unescape(re.sub(r"<[^>]+>", "", text)).split())
+                cited = f"Silva, I. N. ({deposit['date'][:4]}). {deposit['title']} (Version {deposit['version']}) [Dataset]. Zenodo. https://doi.org/{doi}"
+                self.assertEqual(words.count(cited), 2 if address in ("/data", "/pt/dados") else 1, address)
 
     def test_every_address_of_the_site_exists(self):
         for address, page in self.pages.items():

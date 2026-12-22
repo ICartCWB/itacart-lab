@@ -1,0 +1,9 @@
+---
+/** The citation of the deposit, word for word as the repository of data gives it, and so the same in both languages. */
+import deposit from "../site/deposit.json";
+import { DEPOSIT } from "../site/text";
+
+const { reserved } = Astro.props;
+const address = DEPOSIT && `https://doi.org/${DEPOSIT.doi}`;
+---
+Silva, I. N. ({deposit.date.slice(0, 4)}). <i>{deposit.title}</i> (Version {deposit.version}) [Dataset]. Zenodo. {address ? <a href={address}>{address}</a> : <span class="rs-pending">{reserved}</span>}
