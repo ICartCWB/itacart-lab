@@ -222,7 +222,10 @@ export default function Reach({ lang, title, numbers, map }: Props) {
               <path class="ang" d={cell.arc} />
               <line class="rad" x1={cell.center} y1={cell.center} x2={cell.farX} y2={cell.farY} />
               <circle class="ctr" cx={cell.center} cy={cell.center} r="4" />
-              <text x={cell.nameX} y={cell.nameY} style="font:600 11px var(--font-mono);fill:var(--ink)">
+              <text class="only-wide" x={cell.nameX} y={cell.nameY} style="font:600 11px var(--font-mono);fill:var(--ink)">
+                θ
+              </text>
+              <text class="only-narrow st-theta" x={cell.middleX} y={cell.middleY}>
                 θ
               </text>
             </svg>

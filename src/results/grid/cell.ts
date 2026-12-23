@@ -36,5 +36,8 @@ export function drawing(angle: number, reach: number, lon: number, lat: number) 
     arc: `M${px(flipX(base.x + ARC))} ${px(flipY(base.y))} A${ARC} ${ARC} 0 0 ${across !== down ? 1 : 0} ${px(flipX(end.x))} ${px(flipY(end.y))}`,
     nameX: px(flipX(base.x - 16) - (across ? 7 : 0)),
     nameY: px(down ? 2 * CENTER - (base.y + 16) + 11 : base.y + 16),
+    // The middle of the same name where the drawing is small and the name is large.
+    middleX: px(flipX(base.x - 16)),
+    middleY: px(flipY(base.y + 16)),
   };
 }

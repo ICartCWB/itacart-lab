@@ -117,12 +117,12 @@ const drawings = (lang: Lang) => [
   </>,
   <>
     {SEQUENCE.map((name, i) => (
-      <>
+      <g key={name} class="chip" style={`--i:${i}`}>
         <rect class={i ? "blk" : "blk h"} x={4 + 20 * i} y="16" width="17" height="22" rx="4" />
         <text class="lbl" x={12.5 + 20 * i} y="31" text-anchor="middle">
           {name}
         </text>
-      </>
+      </g>
     ))}
     <path class="mark" d="M12 44 Q75 58 136 44" />
     <path class="hot" d="M136 44 l-6 -4 l1 7 z" />

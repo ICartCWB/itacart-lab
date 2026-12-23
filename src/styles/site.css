@@ -362,3 +362,15 @@ h2[data-place] { scroll-margin-top: calc(var(--header-compact) + 24px); }
 
 /* On a phone, the codes inside the cells of Proposal, The ITACaRT grid, at 9 px or more: the drawing shrinks, and they grow to make up for it. */
 @media (max-width: 480px) { .pg .pz-klbl { font-size: 16px; } }
+
+/* Up to 1080 px two more drawings shrink, and their words grow to 8 px or more: the layers of the opening of Proposal, where the seven names of the
+   sequence get wider boxes, and the angle of the cell in Results, Grid properties, with an outline that cuts the line under it. */
+@media (max-width: 1080px) {
+  .pg .pz-ly .lbl { font-size: 14px; }
+  .pg .pz-ly.l1 .lbl { font-size: 13.5px; transform: translateX(5px); }
+  .pg .pz-ly.l4 .lbl { transform: translateY(1.6px); }
+  .pg .pz-ly.l5 .lbl { font-size: 13.5px; }
+  .pg .pz-ly .chip { transform-box: fill-box; transform-origin: center; transform: translateX(calc(var(--i) * 1px - 1.3px)) scale(1.15); }
+  .pg .pz-ly .chip .lbl { font-size: 12.2px; }
+}
+.st-theta { font: 600 25px var(--font-mono); fill: var(--ink); text-anchor: middle; dominant-baseline: central; paint-order: stroke; stroke: var(--surface); stroke-width: 6px; stroke-linejoin: round; }
